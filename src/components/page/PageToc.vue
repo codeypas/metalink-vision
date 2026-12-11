@@ -31,7 +31,8 @@ watch(active, async (id) => {
   const chip = strip.value?.querySelector(`[data-id="${id}"]`)
   if (!chip) return
   const s = strip.value
-  s.scrollTo({ left: chip.offsetLeft - s.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
+  const left = chip.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft
+  s.scrollTo({ left: left - s.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
 })
 
 function go(id) {
@@ -44,7 +45,10 @@ function go(id) {
 <template>
   <div ref="bar" class="sticky top-16 z-40 border-y border-line/80 bg-white/85 backdrop-blur-xl lg:top-[72px]">
     <nav aria-label="On this page" class="container-x">
-      <ul ref="strip" class="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 py-2 sm:mx-0 sm:px-0 lg:justify-center">
+      <!-- The list is centred only when it fits (mx-auto + w-max). Centring with justify-center
+           pushed the first chips off the left edge, where they could not be scrolled back. -->
+      <div ref="strip" class="no-scrollbar -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+      <ul class="mx-auto flex w-max gap-1 py-2">
         <li v-for="s in sections" :key="s.id" :data-id="s.id" class="shrink-0">
           <!-- .stop keeps the smooth-scroll library from also handling this anchor -->
           <a
@@ -64,6 +68,7 @@ function go(id) {
           </a>
         </li>
       </ul>
+      </div>
     </nav>
   </div>
 </template>

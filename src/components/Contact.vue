@@ -10,12 +10,14 @@ const field =
 const selectCls = `${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23063f46%22 stroke-width=%222%22><path d=%22m4 6 4 4 4-4%22/></svg>')] bg-[right_0.75rem_center] bg-no-repeat pr-10`
 const label = 'block text-sm font-medium text-teal-900'
 
+// Length limits and a loose phone pattern stop junk or oversized submissions in the browser.
+// The server that receives the form must still validate everything again.
 const inputs = [
-  { id: 'name', label: 'Full Name', autocomplete: 'name' },
-  { id: 'email', label: 'Business Email', type: 'email', autocomplete: 'email' },
-  { id: 'company', label: 'Company Name', autocomplete: 'organization' },
-  { id: 'title', label: 'Job Title', autocomplete: 'organization-title' },
-  { id: 'phone', label: 'Phone Number', type: 'tel', autocomplete: 'tel' },
+  { id: 'name', label: 'Full Name', autocomplete: 'name', max: 100 },
+  { id: 'email', label: 'Business Email', type: 'email', autocomplete: 'email', max: 254 },
+  { id: 'company', label: 'Company Name', autocomplete: 'organization', max: 150 },
+  { id: 'title', label: 'Job Title', autocomplete: 'organization-title', max: 100 },
+  { id: 'phone', label: 'Phone Number', type: 'tel', autocomplete: 'tel', max: 25, pattern: '[0-9+\\(\\)\\-. ]{6,25}', hint: 'Digits, spaces and + ( ) - only' },
 ]
 
 // Each Features page preselects its own product.
@@ -99,7 +101,17 @@ function reset() {
             >
               <div v-for="f in inputs" :key="f.id">
                 <label :for="f.id" :class="label">{{ f.label }} <span class="text-red-600">*</span></label>
-                <input :id="f.id" :name="f.id" :type="f.type || 'text'" required :autocomplete="f.autocomplete" :class="field" />
+                <input
+                  :id="f.id"
+                  :name="f.id"
+                  :type="f.type || 'text'"
+                  required
+                  :maxlength="f.max"
+                  :pattern="f.pattern"
+                  :title="f.hint"
+                  :autocomplete="f.autocomplete"
+                  :class="field"
+                />
               </div>
 
               <div>
@@ -120,7 +132,7 @@ function reset() {
 
               <div class="sm:col-span-2">
                 <label for="requirements" :class="label">Business Requirements</label>
-                <textarea id="requirements" name="requirements" rows="4" :class="field" />
+                <textarea id="requirements" name="requirements" rows="4" maxlength="2000" :class="field" />
               </div>
 
               <!-- Honeypot -->

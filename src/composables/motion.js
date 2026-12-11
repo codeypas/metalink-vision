@@ -38,12 +38,25 @@ export function scrollToTop() {
  */
 export function scrollToTarget(target, { immediate = false, offset = -76 } = {}) {
   const top = target === 0
-  const el = top ? null : typeof target === 'string' ? document.querySelector(target) : target
+  const el = top ? null : typeof target === 'string' ? findHash(target) : target
   if (!top && !el) return
   if (window.__lenis) {
     window.__lenis.scrollTo(top ? 0 : el, { offset: top ? 0 : offset, immediate, force: true })
   } else {
     const y = top ? 0 : el.getBoundingClientRect().top + window.scrollY + offset
     window.scrollTo({ top: y, behavior: immediate ? 'instant' : 'smooth' })
+  }
+}
+
+/**
+ * Look up "#id" safely. Hashes come from the address bar, so anything can be in them:
+ * "#123" or "#a[b" would make querySelector throw and break the page.
+ */
+export function findHash(hash) {
+  try {
+    const id = decodeURIComponent(hash.replace(/^#/, ''))
+    return id ? document.getElementById(id) : null
+  } catch {
+    return null
   }
 }

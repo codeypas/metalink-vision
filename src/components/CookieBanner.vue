@@ -13,13 +13,22 @@ const optional = [
 const show = ref(false)
 const settings = ref(false)
 const prefs = reactive({ functional: false, analytics: false, marketing: false })
+// Storage can be blocked (private browsing, strict settings): never let that break the page.
+const store = {
+  get: (k) => {
+    try { return localStorage.getItem(k) } catch { return null }
+  },
+  set: (k, v) => {
+    try { localStorage.setItem(k, v) } catch { /* not saved; banner shows again next visit */ }
+  },
+}
 const gpc = typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true
 let timer
 
 // Footer "Cookie settings" reopens the banner with the saved choices.
 function openSettings() {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || '{}')
+    const saved = JSON.parse(store.get(KEY) || '{}')
     Object.assign(prefs, { functional: !!saved.functional, analytics: !!saved.analytics, marketing: !!saved.marketing })
   } catch {
     /* ignore bad stored value */
@@ -29,7 +38,7 @@ function openSettings() {
 }
 
 onMounted(() => {
-  if (!localStorage.getItem(KEY)) timer = setTimeout(() => (show.value = true), 1200)
+  if (!store.get(KEY)) timer = setTimeout(() => (show.value = true), 1200)
   window.addEventListener('mlv:cookie-settings', openSettings)
 })
 onBeforeUnmount(() => {
@@ -39,7 +48,7 @@ onBeforeUnmount(() => {
 
 const all = (v) => ({ functional: v, analytics: v, marketing: v })
 function save(value) {
-  localStorage.setItem(KEY, JSON.stringify({ ...value, version: '2026-11-17', at: Date.now() }))
+  store.set(KEY, JSON.stringify({ ...value, version: '2026-11-17', at: Date.now() }))
   show.value = false
 }
 </script>

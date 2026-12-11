@@ -16,7 +16,7 @@ export const DEMO_VIDEO_URL =
 export const nav = [
   { label: 'Home', href: '/', match: ['/'] },
   { label: 'Features', href: '/features', menu: 'features', match: ['/features', '/ai-sales', '/ai-sales-intelligence', '/marketing-ai'] },
-  { label: 'Solutions', href: '/solutions', menu: 'industries', match: ['/solutions'] },
+  { label: 'Solutions', href: '/solutions', match: ['/solutions'] },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about', match: ['/about'] },
@@ -28,7 +28,7 @@ export const hero = {
   titleStart: 'AI-Powered CRM, Sales & Marketing Automation Platform for',
   titleHighlight: 'Revenue Growth',
   description:
-    'METALINK VISION helps businesses capture leads, automate customer engagement, streamline sales, and optimize marketing through one AI-powered platform. Increase conversions, improve productivity, and accelerate revenue growth with intelligent automation.',
+    'METALINK VISION helps businesses capture leads, automate customer follow-up, run sales and improve marketing from one AI-powered platform. Convert more leads, save your team time and grow revenue.',
 }
 
 export const channels = [
@@ -46,11 +46,11 @@ export const trusted = {
 export const features = [
   { icon: Magnet, title: 'AI-Powered Lead Management', text: 'Capture leads from websites, ads, WhatsApp, email, and social channels. Automatically score, qualify, and prioritize prospects to improve conversion rates.' },
   { icon: Zap, title: 'Smart Sales Automation', text: 'Automate lead assignments, follow-ups, reminders, and pipeline workflows. Help your sales team close more deals with less manual effort.' },
-  { icon: MessagesSquare, title: 'Omnichannel Customer Engagement', text: 'Manage WhatsApp, Email, SMS, Calls, and Live Chat from one platform. Deliver seamless customer experiences across every touchpoint.' },
-  { icon: ChartNoAxesCombined, title: 'Real-Time Business Intelligence', text: 'Track sales, marketing performance, revenue, and customer engagement through powerful dashboards and actionable insights.' },
-  { icon: BrainCircuit, title: 'AI Sales Intelligence', text: 'Analyze customer conversations, detect sentiment, identify objections, and predict deal outcomes with advanced AI-powered insights.' },
-  { icon: Megaphone, title: 'Marketing Automation & Growth Engine', text: 'Create automated campaigns, nurture leads, and optimize customer journeys to generate more qualified opportunities and revenue.' },
-  { icon: InfinityIcon, title: 'End-to-End Revenue Management', text: 'Manage the complete customer lifecycle from lead acquisition to deal closure, revenue tracking, and business growth.' },
+  { icon: MessagesSquare, title: 'Omnichannel Customer Engagement', text: 'Manage WhatsApp, Email, SMS, Calls, and Live Chat from one platform. Give customers quick, consistent replies on every channel.' },
+  { icon: ChartNoAxesCombined, title: 'Real-Time Business Intelligence', text: 'Track sales, marketing performance, revenue, and customer engagement on live dashboards that show what to do next.' },
+  { icon: BrainCircuit, title: 'AI Sales Intelligence', text: 'Analyze customer conversations, detect sentiment, identify objections, and predict which deals will close.' },
+  { icon: Megaphone, title: 'Marketing Automation', text: 'Run automated campaigns, nurture leads, and improve customer journeys to win more qualified opportunities and revenue.' },
+  { icon: InfinityIcon, title: 'Complete Revenue Management', text: 'Manage the complete customer lifecycle from lead acquisition to deal closure, revenue tracking, and business growth.' },
 ]
 
 

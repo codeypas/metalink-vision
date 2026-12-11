@@ -69,3 +69,12 @@ Pricing, Resources and the legal pages are not built yet; their links open the h
 ## Previous React version
 
 `react-version-backup.tar.gz` holds the React source this was converted from. Delete it once you no longer need it.
+
+## Security & privacy notes
+
+- **Fonts** are served from this site (`@fontsource`), not Google Fonts, so no visitor data goes to Google before cookie consent.
+- **Content Security Policy** is added to the production build in `vite.config.js`. If you add a new outside service (real video host, analytics, chat widget), add its domain there or it will be blocked.
+- **Also set these as server headers when hosting** (they can't be set from the page): `X-Frame-Options: DENY` (or CSP `frame-ancestors 'none'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`.
+- **Contact form** limits field lengths in the browser. When it is connected to the CRM, the server must validate every field again and rate-limit submissions.
+- **Before launch:** build the Privacy Policy, Terms and Cookie Policy pages. The form's consent box links to them, and right now they show "coming soon".
+- Check dependencies any time with `npm audit` (currently 0 known vulnerabilities).

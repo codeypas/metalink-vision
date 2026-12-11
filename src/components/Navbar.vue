@@ -2,14 +2,11 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion-v'
-import { ArrowRight, ChevronDown, Menu, Play, X } from 'lucide-vue-next'
-import { nav, industries } from '../data/content'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-vue-next'
+import { nav } from '../data/content'
 import { featureMenu } from '../data/pages'
 import { easeOut, easeInOut, scrollToTop } from '../composables/motion'
 import AppLink from './AppLink.vue'
-
-// Solutions dropdown: industries (on the home page) + the Problems-we-solve page.
-const solutionsMenu = { heading: 'Industries We Serve', href: '/#industries', items: industries }
 
 const route = useRoute()
 
@@ -190,7 +187,7 @@ function onLogo() {
         @pointerenter="openMenu(menu)"
       >
         <div class="container-x pt-2">
-          <div class="mx-auto overflow-hidden rounded-2xl border border-line bg-white shadow-2xl shadow-teal-900/10" :class="menu === 'features' ? 'max-w-6xl' : 'max-w-5xl'">
+          <div class="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-line bg-white shadow-2xl shadow-teal-900/10">
             <AnimatePresence mode="wait" :initial="false">
               <motion.div
                 :key="menu"
@@ -254,49 +251,6 @@ function onLogo() {
                   </div>
                 </div>
 
-                <!-- Solutions: industries + problems we solve -->
-                <div v-else class="grid gap-6 p-5 lg:grid-cols-[1fr_15rem] lg:p-6">
-                  <div>
-                    <p class="px-3 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ solutionsMenu.heading }}</p>
-                    <ul class="mt-3 grid gap-1 sm:grid-cols-2">
-                      <motion.li
-                        v-for="(it, i) in solutionsMenu.items"
-                        :key="it.title"
-                        :initial="{ opacity: 0, y: 8 }"
-                        :animate="{ opacity: 1, y: 0 }"
-                        :transition="{ duration: 0.4, delay: 0.03 * i, ease: easeOut }"
-                      >
-                        <AppLink :to="solutionsMenu.href" class="group flex gap-3 rounded-xl p-3 transition-colors duration-300 hover:bg-teal-50" @click="close">
-                          <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-teal-50 text-teal-900 transition-colors duration-300 group-hover:bg-teal-900 group-hover:text-white">
-                            <component :is="it.icon" class="size-4.5" aria-hidden="true" />
-                          </span>
-                          <span>
-                            <span class="block text-sm font-semibold text-teal-900">{{ it.title }}</span>
-                            <span class="mt-0.5 line-clamp-2 block text-[13px] leading-5 text-muted">{{ it.text }}</span>
-                          </span>
-                        </AppLink>
-                      </motion.li>
-                    </ul>
-                  </div>
-                  <div class="hidden flex-col gap-3 lg:flex">
-                    <AppLink to="/solutions" class="group relative overflow-hidden rounded-xl bg-teal-900 p-4 text-white" @click="close">
-                      <span class="block font-display text-sm font-semibold">Problems we solve</span>
-                      <span class="mt-1 block text-xs leading-5 text-white/70">Sales and marketing problems that turn into lost revenue, and how we fix them.</span>
-                      <span class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-teal-400">
-                        See solutions <ArrowRight class="size-3 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                      </span>
-                    </AppLink>
-                    <AppLink to="/#demo-video" class="group relative overflow-hidden rounded-xl border border-line p-3" @click="close">
-                      <img src="/images/crm-dashboard.png" alt="" class="aspect-[16/9] w-full rounded-lg object-cover object-left-top transition duration-700 ease-out group-hover:scale-105" />
-                      <span class="absolute top-[38%] left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-600 text-white shadow-lg">
-                        <Play class="ml-0.5 size-4 fill-current" aria-hidden="true" />
-                      </span>
-                      <span class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-teal-900">
-                        Watch the demo <ArrowRight class="size-3 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                      </span>
-                    </AppLink>
-                  </div>
-                </div>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -358,18 +312,6 @@ function onLogo() {
                     <li v-for="x in featureMenu.extra" :key="x.title">
                       <AppLink :to="x.to" class="flex items-center gap-2 py-2 pl-8 text-sm font-medium text-brand-600" @click="close">
                         {{ x.title }} <ArrowRight class="size-3.5" aria-hidden="true" />
-                      </AppLink>
-                    </li>
-                  </template>
-                  <template v-else>
-                    <li>
-                      <AppLink to="/solutions" class="flex items-center gap-2 py-2.5 pl-1 text-[15px] font-semibold text-brand-600" @click="close">
-                        Problems we solve <ArrowRight class="size-3.5" aria-hidden="true" />
-                      </AppLink>
-                    </li>
-                    <li v-for="it in solutionsMenu.items" :key="it.title">
-                      <AppLink :to="solutionsMenu.href" class="flex items-center gap-3 py-2.5 pl-1 text-[15px] text-ink/80" @click="close">
-                        <component :is="it.icon" class="size-4 text-teal-600" aria-hidden="true" /> {{ it.title }}
                       </AppLink>
                     </li>
                   </template>

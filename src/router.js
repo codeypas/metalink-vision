@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './pages/HomePage.vue'
 import FeaturePage from './pages/FeaturePage.vue'
+import ComingSoonPage from './pages/ComingSoonPage.vue'
 import { pages } from './data/pages'
 
 // Home page title/description come from index.html.
@@ -26,8 +27,13 @@ export const router = createRouter({
     page('/marketing-ai', 'marketingAi'),
     page('/solutions', 'solutions'),
     page('/about', 'about'),
-    // Pages not built yet (pricing, resources, legal) fall back to the home page.
-    { path: '/:pathMatch(.*)*', name: 'not-found', redirect: '/' },
+    // Pages not built yet (pricing, resources, legal) and unknown links.
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: ComingSoonPage,
+      meta: { title: 'Coming soon | MetaLink Vision', description: homeMeta.description },
+    },
   ],
   // Scrolling is handled in App.vue so it works with smooth scrolling and page transitions.
   scrollBehavior: () => false,
