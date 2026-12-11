@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: taken from the current metalink.vision palette */
+  /* Palette taken from the METALINK VISION logo:
+     deep teal ("METALINK" + the M) and bright cyan ("VISION" + the eye). */
+  --color-ink: #0b3a45;        /* body text */
+  --color-teal-950: #003440;   /* video frame */
+  --color-teal-900: #00404d;   /* headings, dark sections, footer */
+  --color-teal-800: #005463;   /* hover on dark */
+  --color-teal-600: #00727e;   /* small labels, icons */
+  --color-teal-400: #00c2d1;   /* logo cyan: accents on dark */
+  --color-teal-100: #d5f3f5;
+  --color-teal-50: #f0fafb;    /* light section background */
+  --color-brand-700: #00626c;  /* button hover */
+  --color-brand-600: #007a86;  /* buttons & highlights (white text passes AA) */
+  --color-brand-400: #00c2d1;  /* logo cyan */
+  --color-brand-100: #ccf4f7;
+  --color-brand-50: #e6fafb;
+  --color-line: #d6e4e7;
+  --color-muted: #4a6670;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  html:not(.lenis) { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display; text-wrap: balance; }
+  /* Justified paragraphs: both edges line up. Hyphenation avoids big gaps on narrow screens. */
+  p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  /* Inside centred blocks, short lines and the last line stay centred. */
+  .text-center p, p.text-center { text-align-last: center; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-400; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-float { animation: none; }
+}
+
+/* One consistent, compact vertical rhythm for every section */
+@utility section-y {
+  @apply py-10 sm:py-12 lg:py-14;
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] active:scale-[0.97];
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white shadow-md shadow-brand-600/25 hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-600/30;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:border-ink/40 hover:bg-teal-50;
+}
+@utility btn-ghost-dark {
+  @apply btn border border-white/25 text-white hover:bg-white/10;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-teal-600 uppercase;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(6 63 70 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(6 63 70 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+/* Cursor spotlight for cards: set --mx/--my via useSpotlight() */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(43 181 196 / 0.12), transparent 70%);
+}
+.spotlight:hover::before { opacity: 1; }
+.spotlight-dark::before {
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.08), transparent 70%);
+}
+
+/* Page-to-page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.35s cubic-bezier(0.65, 0, 0.35, 1), transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.page-enter-from { opacity: 0; transform: translateY(12px); }
+.page-leave-to { opacity: 0; }
+
+/* Hide the scrollbar on horizontally scrolling chip rows */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
