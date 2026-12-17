@@ -2,6 +2,7 @@
 import { motion } from 'motion-v'
 import { ArrowRight, Mail, MessageCircle, Phone, Play, Sparkles } from 'lucide-vue-next'
 import { hero, heroFlow } from '../data/content'
+import { featureMenu } from '../data/pages'
 import { easeOut, fadeUp } from '../composables/motion'
 import Magnetic from './Magnetic.vue'
 import AppLink from './AppLink.vue'
@@ -24,6 +25,19 @@ const outPaths = [
   'M590 210 C 660 210, 650 300, 712 300',
 ]
 const ports = [150, 180, 210]
+
+// Cards: the Features menu. Products on the left, explore links on the right.
+const tones = [
+  'from-teal-900 to-teal-600',
+  'from-brand-600 to-brand-400',
+  'from-teal-600 to-teal-400',
+  'from-brand-600 to-brand-400',
+  'from-teal-900 to-teal-600',
+  'from-[#c2412c] to-[#e0664f]',
+]
+const cards = featureMenu.items.map((it, i) => ({ ...it, tone: tones[i % tones.length] }))
+const inputs = cards.slice(0, 3)
+const outputs = cards.slice(3, 6)
 
 const proofIcons = [
   { icon: MessageCircle, tone: 'bg-teal-900' },
@@ -82,10 +96,10 @@ const proofIcons = [
       </motion.div>
 
       <!-- Diagram: desktop -->
-      <div class="relative mx-auto mt-14 hidden aspect-[1000/360] max-w-6xl lg:block">
+      <div class="relative mx-auto mt-14 hidden aspect-[1000/360] max-w-6xl xl:block">
         <!-- Input cards -->
         <motion.div
-          v-for="(n, i) in heroFlow.inputs"
+          v-for="(n, i) in inputs"
           :key="n.title"
           class="absolute left-0 w-[26%] -translate-y-1/2"
           :style="{ top: pct(rows[i]) }"
@@ -98,7 +112,7 @@ const proofIcons = [
 
         <!-- Hub + labels -->
         <span class="absolute top-0 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-xs font-semibold text-teal-900 shadow-xs">
-          <span aria-hidden="true" class="size-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_rgb(0_194_209)]" />{{ heroFlow.hub }}
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_rgb(0_194_209)]" />{{ featureMenu.title }}
         </span>
         <div class="absolute top-1/2 left-1/2 aspect-square w-[19%] -translate-x-1/2 -translate-y-1/2">
           <HeroEngine />
@@ -163,7 +177,7 @@ const proofIcons = [
 
         <!-- Output cards -->
         <motion.div
-          v-for="(n, i) in heroFlow.outputs"
+          v-for="(n, i) in outputs"
           :key="n.title"
           class="absolute right-0 w-[26%] -translate-y-1/2"
           :style="{ top: pct(rows[i]) }"
@@ -175,24 +189,33 @@ const proofIcons = [
         </motion.div>
       </div>
 
-      <!-- Diagram: phones and tablets, stacked top to bottom -->
-      <motion.div v-bind="fadeUp(0.45)" class="mx-auto mt-12 max-w-3xl lg:hidden">
+      <!-- Diagram: phones, tablets and small laptops (below 1280px), stacked top to bottom -->
+      <motion.div v-bind="fadeUp(0.45)" class="mx-auto mt-12 max-w-4xl xl:hidden">
         <ul class="grid gap-3 sm:grid-cols-3">
-          <li v-for="n in heroFlow.inputs" :key="n.title"><HeroFlowCard :node="n" class="h-full" /></li>
+          <li v-for="n in inputs" :key="n.title"><HeroFlowCard :node="n" class="h-full" /></li>
         </ul>
         <div class="flex flex-col items-center">
           <span aria-hidden="true" class="h-8 w-0.5 bg-gradient-to-b from-teal-900 to-brand-600" />
           <span class=" inline-flex items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-xs font-semibold text-teal-900 shadow-xs">
-          <span aria-hidden="true" class="size-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_rgb(0_194_209)]" />{{ heroFlow.hub }}
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_rgb(0_194_209)]" />{{ featureMenu.title }}
         </span>
           <div class="my-6 size-40"><HeroEngine /></div>
           <HeroTicker :tasks="heroFlow.tasks" />
           <span aria-hidden="true" class="h-8 w-0.5 bg-gradient-to-b from-brand-600 to-brand-400" />
         </div>
         <ul class="grid gap-3 sm:grid-cols-3">
-          <li v-for="n in heroFlow.outputs" :key="n.title"><HeroFlowCard :node="n" class="h-full" /></li>
+          <li v-for="n in outputs" :key="n.title"><HeroFlowCard :node="n" class="h-full" /></li>
         </ul>
       </motion.div>
+
+      <!-- Platform summary + overview link (same as the Features menu) -->
+      <motion.p v-bind="fadeUp(0.5)" class="mx-auto mt-8 max-w-xl text-sm leading-6 text-muted [hyphens:none] [text-align:center] xl:mt-10">
+        {{ featureMenu.text }}
+        <AppLink :to="featureMenu.overview.to" class="group ml-1 inline-flex items-center gap-1 font-semibold text-brand-600 hover:text-teal-900">
+          {{ featureMenu.overview.label }}
+          <ArrowRight class="size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+        </AppLink>
+      </motion.p>
     </div>
   </section>
 </template>

@@ -4,7 +4,7 @@ import {
   Magnet, Zap, MessagesSquare, ChartNoAxesCombined, BrainCircuit, Megaphone, Infinity as InfinityIcon,
   Building2, Briefcase, Rocket, Cpu, GraduationCap, Stethoscope, Factory,
   Filter, Users, Workflow, LineChart, Target, Bot, TrendingUp,
-  Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb, Globe, Network,
+  Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb,
 } from 'lucide-vue-next'
 
 // Placeholder demo video: swap for your real product walkthrough when ready.
@@ -33,10 +33,9 @@ export const hero = {
   proof: 'Websites, ads, WhatsApp, email, SMS and calls in one place',
 }
 
-// Hero diagram: where leads come from -> MetaLink AI -> what you get.
-// Every item is a real METALINK VISION feature (see the Features pages in pages.js).
+// Hero diagram: the six Features-menu items (featureMenu in pages.js) around the MetaLink hub.
+// Only the hub ticker lives here; the cards come straight from the menu so they always match.
 export const heroFlow = {
-  hub: 'MetaLink AI',
   // Rotates under the hub: the platform's AI features at work.
   tasks: [
     'Scoring a lead: HOT',
@@ -46,16 +45,6 @@ export const heroFlow = {
     'Predicting win probability',
     'Suggesting the next-best action',
     'Forecasting this month’s revenue',
-  ],
-  inputs: [
-    { icon: Globe, title: 'Lead Capture', sub: 'Website, forms and ads', tone: 'from-teal-900 to-teal-600' },
-    { icon: MessagesSquare, title: 'Omnichannel Inbox', sub: 'WhatsApp, email, SMS, calls', tone: 'from-brand-600 to-brand-400' },
-    { icon: Network, title: 'LinkedIn & Events', sub: 'Outreach and webinars', tone: 'from-teal-600 to-teal-400' },
-  ],
-  outputs: [
-    { icon: Gauge, title: 'AI Lead Scoring', sub: 'Hot, warm or cold', tone: 'from-brand-600 to-brand-400' },
-    { icon: Zap, title: 'Sales Automation', sub: 'Follow-ups and reminders', tone: 'from-teal-900 to-teal-600' },
-    { icon: TrendingUp, title: 'Revenue Forecasting', sub: 'Pipeline and win probability', tone: 'from-[#c2412c] to-[#e0664f]' },
   ],
 }
 

@@ -49,7 +49,7 @@ npm run lint       # oxlint
 
 | Section | Component | What it does |
 |---|---|---|
-| Hero | `Hero.vue` (+ `HeroEngine`, `HeroFlowCard`, `HeroTicker`) | Headline, CTAs, and an animated diagram: lead sources → **MetaLink AI** hub (logo mark) → outcomes. A live ticker under the hub cycles what the AI is doing. Stacks vertically below 1024px. |
+| Hero | `Hero.vue` (+ `HeroEngine`, `HeroFlowCard`, `HeroTicker`) | Headline, CTAs, and an animated diagram around the **MetaLink Vision Platform** hub (logo mark). The six cards are the Features-menu items (`featureMenu` in `pages.js`) and link to their pages. A live ticker under the hub cycles the AI features at work (`heroFlow.tasks` in `content.js`). Side-by-side from 1280px, stacked below. |
 | Less manual work | `Trusted.vue` | Copy + benefits on the left; "Today: five tools" vs "One platform" before/after on the right. |
 | Demo video | `VideoShowcase.vue` | Poster + play button; loads the video only on click. |
 | Why choose | `Features.vue` | Feature cards. |
@@ -141,7 +141,7 @@ On another host, the same rules apply: build with `npm run build`, serve `dist/`
 Run on `npm run build && npm run preview`:
 
 1. **Responsive**: 375, 390, 768, 1024, 1440 px. No sideways scrolling.
-2. **Hero**: cards slide in, lines draw into the MetaLink AI hub, pulses flow out to the result cards, the ticker under the hub changes every ~2.6 s. On phones and tablets the diagram is stacked.
+2. **Hero**: the six Features-menu cards slide in, lines draw into the hub and pulses flow out, the ticker under the hub changes every ~2.6 s, and each card opens its page. Below 1280px the diagram is stacked.
 3. **Navigation**: Features dropdown (desktop hover / click, Esc closes), mobile menu opens, locks scroll and closes on navigation. Page changes fade without a reload.
 4. **Anchors**: every "Book a free demo" / "Talk to sales" glides to the form, including from a feature page and from a "Coming soon" page (goes to the home page form).
 5. **Feature pages**: sticky "on this page" bar highlights the section in view; the contact form has that page's product preselected.
