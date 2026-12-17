@@ -17,7 +17,7 @@ onBeforeUnmount(() => clearInterval(timer))
 <template>
   <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white/90 py-1 pr-3.5 pl-3 text-xs font-medium text-ink/80 shadow-xs">
     <span aria-hidden="true" class="relative flex size-2"><span class="absolute inset-0 animate-ping rounded-full bg-brand-400/60" /><span class="relative size-2 rounded-full bg-brand-400" /></span>
-    <span class="relative h-5 w-48 overflow-hidden text-left">
+    <span class="relative h-5 w-56 overflow-hidden text-left">
       <AnimatePresence mode="wait" :initial="false">
         <motion.span
           :key="i"

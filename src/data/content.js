@@ -4,7 +4,7 @@ import {
   Magnet, Zap, MessagesSquare, ChartNoAxesCombined, BrainCircuit, Megaphone, Infinity as InfinityIcon,
   Building2, Briefcase, Rocket, Cpu, GraduationCap, Stethoscope, Factory,
   Filter, Users, Workflow, LineChart, Target, Bot, TrendingUp,
-  Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb, Globe, PhoneCall, Send,
+  Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb, Globe, Network,
 } from 'lucide-vue-next'
 
 // Placeholder demo video: swap for your real product walkthrough when ready.
@@ -34,19 +34,28 @@ export const hero = {
 }
 
 // Hero diagram: where leads come from -> MetaLink AI -> what you get.
+// Every item is a real METALINK VISION feature (see the Features pages in pages.js).
 export const heroFlow = {
   hub: 'MetaLink AI',
-  // Rotates under the hub to show the AI at work.
-  tasks: ['Scoring a new lead', 'Routing it to the right rep', 'Sending a WhatsApp follow-up', 'Updating your forecast'],
+  // Rotates under the hub: the platform's AI features at work.
+  tasks: [
+    'Scoring a lead: HOT',
+    'Assigning it to the right rep',
+    'Reading customer sentiment',
+    'Detecting a price objection',
+    'Predicting win probability',
+    'Suggesting the next-best action',
+    'Forecasting this month’s revenue',
+  ],
   inputs: [
-    { icon: Globe, title: 'Website & Ads', sub: 'Forms, landing pages, ad clicks', tone: 'from-teal-900 to-teal-600' },
-    { icon: MessagesSquare, title: 'WhatsApp, Email & SMS', sub: 'Every message in one inbox', tone: 'from-brand-600 to-brand-400' },
-    { icon: PhoneCall, title: 'Calls & Social', sub: 'Calls logged, DMs captured', tone: 'from-teal-600 to-teal-400' },
+    { icon: Globe, title: 'Lead Capture', sub: 'Website, forms and ads', tone: 'from-teal-900 to-teal-600' },
+    { icon: MessagesSquare, title: 'Omnichannel Inbox', sub: 'WhatsApp, email, SMS, calls', tone: 'from-brand-600 to-brand-400' },
+    { icon: Network, title: 'LinkedIn & Events', sub: 'Outreach and webinars', tone: 'from-teal-600 to-teal-400' },
   ],
   outputs: [
-    { icon: Target, title: 'Qualified Leads', sub: 'Hot, warm or cold, instantly', tone: 'from-brand-600 to-brand-400' },
-    { icon: Send, title: 'Smart Follow-ups', sub: 'Right message, right channel', tone: 'from-teal-900 to-teal-600' },
-    { icon: TrendingUp, title: 'Revenue Growth', sub: 'Live pipeline and forecast', tone: 'from-[#c2412c] to-[#e0664f]' },
+    { icon: Gauge, title: 'AI Lead Scoring', sub: 'Hot, warm or cold', tone: 'from-brand-600 to-brand-400' },
+    { icon: Zap, title: 'Sales Automation', sub: 'Follow-ups and reminders', tone: 'from-teal-900 to-teal-600' },
+    { icon: TrendingUp, title: 'Revenue Forecasting', sub: 'Pipeline and win probability', tone: 'from-[#c2412c] to-[#e0664f]' },
   ],
 }
 
