@@ -44,9 +44,34 @@ npm run lint       # oxlint
 | `/solutions` | Problems we solve | `FeaturePage.vue` + `pages.solutions` |
 | `/about` | About METALINK VISION | `FeaturePage.vue` + `pages.about` |
 | `/pricing` | Starter, Growth and Scale plans (price on request) with a feature comparison and the contact form | `PricingPage.vue` + `pricing` in `content.js` |
-| anything else | "Coming soon" (legal pages) or "Page not found" | `src/pages/ComingSoonPage.vue` |
+| `/privacy`, `/cookies`, `/terms`, `/acceptable-use`, `/dpa`, `/security`, `/legal/data-protection`, `/legal/integrations` | Legal pages, word for word from metalink.vision (17-18 Nov 2026 versions) | `LegalPage.vue` + `src/data/legal/*.json` |
+| `/privacy-policy`, `/cookie-policy`, `/terms-of-service`, `/gdpr`, `/contact` | Redirects (same as the live site; `/contact` goes to the home page form) | `router.js` |
+| anything else | "Page not found" | `src/pages/NotFoundPage.vue` |
 
 The main menu has no links to unbuilt pages. **Insights** opens the MetaLink blog in a new tab.
+
+### Legal pages
+
+`LegalPage.vue` renders all eight policies from `src/data/legal/<slug>.json` (each section is plain HTML: p, ul, li, h3, table, dl, a, mark). Text was copied from metalink.vision and checked word for word. Each policy's text is loaded only when its page opens. Desktop has a sticky contents list that follows the section in view; phones get an "On this page" drop-down. Links like `/privacy#13-data-retention` open at that section. The Cookie Policy has a "Manage cookie settings" button that opens the cookie banner. Page titles and descriptions match the live site (`src/data/legal/index.js`).
+
+### Scroll animations
+
+Each home section enters differently so scrolling never repeats the same move. All of it is toned down for visitors with "reduce motion" on (motion-v `MotionConfig` plus CSS media queries).
+
+| Where | Effect | Code |
+|---|---|---|
+| Section headings | Words rise out of a blur one by one | `SectionHeading.vue` |
+| Less manual work | Tool chips drop in scattered; platform card slides in; pillars spring in; arrow nudges | `Trusted.vue` |
+| Demo video | Grows from 85% to full size as it scrolls into view | `VideoShowcase.vue` |
+| Features | Cards tip up from a 3D tilt | `SwipeRow effect="tilt"` |
+| How it works | Timeline fills on scroll (desktop); auto-advancing stepper (phones) | `HowItWorks.vue` |
+| Industries | Spring pop-in | `SwipeRow effect="pop"` |
+| Results | Stat cards flip in, counters run, a scan light sweeps the panel | `Results.vue` |
+| Insights | Cards come into focus; images wipe up and settle from a zoom | `SwipeRow effect="focus"`, `Insights.vue` |
+| Closing banner | Grows as it scrolls in, with a light sheen | `CtaBand.vue` |
+| Contact | Text and form slide in from opposite sides | `Reveal from="left/right"` |
+
+Card effects live in `effects` in `src/composables/motion.js`; `Reveal` takes `from="up|left|right|zoom|blur"`.
 
 ### Home page sections (in order)
 
@@ -82,7 +107,7 @@ src/
   data/
     content.js             ALL home page copy (hero, sections, nav, contact options)
     pages.js               ALL Features-menu page copy + the Features dropdown
-  pages/                   HomePage, FeaturePage (template for all feature pages), ComingSoonPage
+  pages/                   HomePage, FeaturePage (template for all feature pages), PricingPage, LegalPage, NotFoundPage
   components/              Home sections, Navbar, Footer, CookieBanner, shared helpers
     page/                  Building blocks for FeaturePage (hero, sticky table of contents, sections, blocks, timeline)
   composables/motion.js    Shared easing, fade/stagger presets, scroll helpers
@@ -126,7 +151,7 @@ On another host, the same rules apply: build with `npm run build`, serve `dist/`
 1. **Connect the contact form.** `src/components/Contact.vue` (`onSubmit`, marked `TODO`) currently fakes a 700 ms delay and shows "Thank you". POST the form data to the CRM lead endpoint. The server must validate every field again and rate-limit; the browser only checks lengths and a honeypot (`website` field).
    If the endpoint is on another domain, add it to `connect-src` (and `form-action` if posting directly) in the CSP in `vite.config.js`.
 2. **Consider hosting the demo video on a CDN.** The real walkthrough is in `public/videos/` (~65 MB, under GitHub's 100 MB limit). It works as is; for faster starts, a video host or CDN is better. If moved, update `DEMO_VIDEO_URL` in `src/data/content.js` and `media-src` in the CSP (`vite.config.js`).
-3. **Build the legal pages.** Privacy Policy, Cookie Policy, Terms, DPA, etc. currently show "Coming soon". The contact form's consent checkbox and the cookie banner link to them.
+3. **Legal pages: resolve the `[TO CONFIRM]` markers.** The eight policies are copied word for word from metalink.vision, including 10 `[TO CONFIRM]` placeholders the live site still shows (highlighted in yellow). Get them confirmed by whoever owns the policies, then edit `src/data/legal/<slug>.json`. If the live wording changes, update these files to match.
 4. **Pricing amounts.** `/pricing` shows "Price on request" for every plan, as the live site does. Add figures in `pricing.plans` in `content.js` if that changes.
 5. **Analytics / marketing tags.** None are loaded. The cookie banner stores consent in `localStorage` (`mlv-cookie-consent`: `{ functional, analytics, marketing, version, at }`) and treats Global Privacy Control as a refusal of analytics and marketing. Load any tag only after checking that value, and add its domains to the CSP.
 
@@ -149,7 +174,7 @@ Run on `npm run build && npm run preview`:
 1. **Responsive**: 320, 360, 375, 414, 768, 1024, 1280, 1440, 1920 px on every page. No sideways scrolling (checked automatically at handover).
 2. **Hero**: the six Features-menu cards slide in, lines draw into the hub and pulses flow out, the ticker under the hub changes every ~2.6 s, and each card opens its page. Below 1280px the diagram is stacked.
 3. **Navigation**: Features dropdown (desktop hover / click, Esc closes), mobile menu opens, locks scroll and closes on navigation. Page changes fade without a reload.
-4. **Anchors**: every "Book a free demo" / "Talk to sales" glides to the form, including from a feature page and from a "Coming soon" page (goes to the home page form).
+4. **Anchors**: every "Book a free demo" / "Talk to sales" glides to the form, including from a feature page and from a legal or not-found page (goes to the home page form).
 5. **Feature pages**: sticky "on this page" bar highlights the section in view; the contact form has that page's product preselected.
 6. **Form**: empty submit is blocked; a full submit shows "Thank you!"; "Send another request" resets it.
 7. **Cookie banner**: appears after ~1 s on first visit; Accept / Reject / Settings work; footer "Cookie settings" reopens it. Reset with `localStorage.removeItem('mlv-cookie-consent')`.

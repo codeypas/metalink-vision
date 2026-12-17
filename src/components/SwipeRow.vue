@@ -1,10 +1,11 @@
 <script setup>
 // Phones: a horizontal swipe row (cards snap into place, the next one peeks in, dots below).
 // From `from` up (sm or md): a normal grid, using the `grid` classes passed in.
+// Each section passes its own `effect` so the entrances differ as you scroll.
 // Usage: <SwipeRow :items="list" grid="sm:grid-cols-2 xl:grid-cols-3" v-slot="{ item, index }">…</SwipeRow>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
-import { stagger, staggerItem } from '../composables/motion'
+import { effects, stagger } from '../composables/motion'
 
 const props = defineProps({
   items: { type: Array, required: true },
@@ -13,6 +14,7 @@ const props = defineProps({
   itemClass: { type: Function, default: () => '' },
   label: { type: String, default: 'Items' },
   dark: { type: Boolean, default: false },
+  effect: { type: String, default: 'rise' }, // rise | tilt | pop | focus | flip (see composables/motion.js)
 })
 
 // Tailwind needs literal class names, so each breakpoint is spelled out.
@@ -62,7 +64,7 @@ function go(i) {
       <motion.li
         v-for="(item, index) in items"
         :key="item.title || item.href || index"
-        :variants="staggerItem"
+        :variants="effects[effect] || effects.rise"
         class="w-[82%] shrink-0 snap-start"
         :class="[m.item, itemClass(index)]"
       >

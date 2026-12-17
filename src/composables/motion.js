@@ -19,6 +19,34 @@ export const staggerItem = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeOut } },
 }
 
+/**
+ * Per-section entrance styles for staggered card lists (SwipeRow `effect`).
+ * Each one feels different so scrolling the page never repeats the same move.
+ */
+export const effects = {
+  rise: staggerItem,
+  // Cards tip up from a 3D tilt (needs a perspective on the parent).
+  tilt: {
+    hidden: { opacity: 0, y: 40, rotateX: 22, transformPerspective: 900 },
+    show: { opacity: 1, y: 0, rotateX: 0, transformPerspective: 900, transition: { duration: 0.9, ease: easeOut } },
+  },
+  // Springy pop, slightly rotated.
+  pop: {
+    hidden: { opacity: 0, scale: 0.82, rotate: -3 },
+    show: { opacity: 1, scale: 1, rotate: 0, transition: { type: 'spring', stiffness: 260, damping: 20 } },
+  },
+  // Rises out of a blur, like an image coming into focus.
+  focus: {
+    hidden: { opacity: 0, y: 24, filter: 'blur(12px)' },
+    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: easeOut } },
+  },
+  // Flips in around the vertical axis.
+  flip: {
+    hidden: { opacity: 0, rotateY: -60, transformPerspective: 900 },
+    show: { opacity: 1, rotateY: 0, transformPerspective: 900, transition: { duration: 0.8, ease: easeOut } },
+  },
+}
+
 /** Pointer handler: sets --mx / --my so the .spotlight CSS can paint a glow at the cursor. */
 export function spotlight(e) {
   const r = e.currentTarget.getBoundingClientRect()

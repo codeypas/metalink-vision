@@ -3,7 +3,6 @@
 import { motion } from 'motion-v'
 import { ArrowDown, ArrowRight, Check, Play, X } from 'lucide-vue-next'
 import { trusted } from '../data/content'
-import { easeOut } from '../composables/motion'
 import Reveal from './Reveal.vue'
 import AppLink from './AppLink.vue'
 
@@ -65,10 +64,10 @@ const tilt = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2']
                 :key="t"
                 class="flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[13px] text-muted shadow-xs"
                 :class="tilt[i % tilt.length]"
-                :initial="{ opacity: 0, y: 10 }"
-                :whileInView="{ opacity: 1, y: 0 }"
+                :initial="{ opacity: 0, y: -36, rotate: i % 2 ? 14 : -14 }"
+                :whileInView="{ opacity: 1, y: 0, rotate: 0 }"
                 :inViewOptions="{ once: true }"
-                :transition="{ duration: 0.5, delay: 0.2 + i * 0.07, ease: easeOut }"
+                :transition="{ type: 'spring', stiffness: 220, damping: 14, delay: 0.25 + i * 0.09 }"
               >
                 <X class="size-3 shrink-0 text-[#c2412c]" :stroke-width="3" aria-hidden="true" />
                 <span class="line-through decoration-muted/40">{{ t }}</span>
@@ -79,15 +78,15 @@ const tilt = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2']
         </Reveal>
 
         <!-- Arrow -->
-        <Reveal :delay="0.2" class="flex justify-center">
-          <span class="grid size-11 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-600/30">
+        <Reveal from="zoom" :delay="0.45" class="flex justify-center">
+          <span class="animate-nudge grid size-11 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-600/30">
             <ArrowRight class="hidden size-5 sm:block" aria-hidden="true" />
             <ArrowDown class="size-5 sm:hidden" aria-hidden="true" />
           </span>
         </Reveal>
 
         <!-- After: one platform -->
-        <Reveal :delay="0.3" class="h-full">
+        <Reveal from="right" :delay="0.55" class="h-full">
           <div class="relative flex h-full flex-col overflow-hidden rounded-3xl bg-teal-900 p-5 text-white shadow-2xl shadow-teal-900/25">
             <div aria-hidden="true" class="absolute -top-16 -right-16 size-48 rounded-full bg-teal-400/20 blur-2xl" />
             <div class="relative flex items-center gap-2.5">
@@ -100,10 +99,10 @@ const tilt = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2']
                 v-for="(p, i) in trusted.pillars"
                 :key="p.title"
                 class="rounded-xl border border-white/10 bg-white/[0.06] p-3 transition-colors duration-300 hover:bg-white/[0.12]"
-                :initial="{ opacity: 0, scale: 0.92 }"
+                :initial="{ opacity: 0, scale: 0.6 }"
                 :whileInView="{ opacity: 1, scale: 1 }"
                 :inViewOptions="{ once: true }"
-                :transition="{ duration: 0.5, delay: 0.4 + i * 0.08, ease: easeOut }"
+                :transition="{ type: 'spring', stiffness: 300, damping: 18, delay: 0.7 + i * 0.1 }"
               >
                 <component :is="p.icon" class="size-5 text-teal-400" aria-hidden="true" />
                 <span class="mt-2 block text-[13px] leading-snug font-semibold">{{ p.title }}</span>

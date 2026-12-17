@@ -1,0 +1,28 @@
+{
+ "slug": "acceptable-use",
+ "path": "/acceptable-use",
+ "title": "Acceptable Use",
+ "eyebrow": "Legal",
+ "lead": "You agree to use MetaLink Vision lawfully and responsibly.",
+ "meta": [
+  "Effective 17 November 2026",
+  "Updated 17 November 2026",
+  "MetaLink Vision Limited"
+ ],
+ "seo": {
+  "title": "Acceptable Use — MetaLink Vision",
+  "description": "Acceptable use rules from section 5 of the Terms of Service, in the client wording, followed by an additional note on outreach outside the United Kingdom."
+ },
+ "sections": [
+  {
+   "id": "5-acceptable-use",
+   "title": "5. Acceptable Use",
+   "html": "<p>You agree to use MetaLink Vision lawfully and responsibly.</p><p>You must not:</p><ul><li>Violate applicable laws or regulations.</li><li>Infringe intellectual property or privacy rights.</li><li>Send unlawful spam or unauthorised marketing communications.</li><li>Upload viruses, malicious software or harmful code.</li><li>Attempt unauthorised access to systems or accounts.</li><li>Interfere with platform security or functionality.</li><li>Reverse engineer, copy or exploit our software except where legally permitted.</li><li>Use the Services for fraudulent, deceptive or unlawful activities.</li><li>Collect or process personal information without an appropriate lawful basis.</li><li>Misuse AI features to generate unlawful, deceptive or harmful content.</li></ul><p>We may investigate suspected violations and take appropriate action, including restricting or suspending access.</p><dl><div><dt>Company</dt><dd>MetaLink Vision Limited</dd></div><div><dt>Company Number</dt><dd>17330389</dd></div><div><dt>Email</dt><dd><a href=\"mailto:info@metalink.vision\">info@metalink.vision</a></dd></div><div><dt>Support</dt><dd><a href=\"mailto:support@metalink.vision\">support@metalink.vision</a></dd></div><div><dt>Location</dt><dd>Norwich, United Kingdom</dd></div><div><dt>ICO Registration</dt><dd>ZC276671</dd></div><div><dt>Data Protection Contact</dt><dd>MetaLink Vision Limited – info@metalink.vision</dd></div><div><dt>UK Supervisory Authority</dt><dd>Information Commissioner's Office (ICO)</dd></div></dl>"
+  },
+  {
+   "id": "additional-outreach",
+   "title": "Additional: outreach outside the United Kingdom",
+   "html": "<p>The list above is the client acceptable-use wording and is also set out in the Terms of Service. This section is additional. It does not change that list.</p><p>Before you send an email, WhatsApp message, SMS, voice call or LinkedIn message through the platform, you must have a lawful basis to use the recipient's personal information and to contact them through that channel. Depending on where the person is, that can include UK PECR, EU ePrivacy rules, the India DPDP Act, Canada's CASL, the US CAN-SPAM Act and TCPA, Australia's Spam Act, and Brazil's rules on marketing. Consent, a soft opt-in, or another permitted ground has to be real. A checkbox buried in your own signup, a purchased list, or \"they are on LinkedIn\" is not automatically enough.</p><ul><li>Identify yourself and provide a working way to opt out of marketing messages.</li><li>Honour opt-outs promptly, including channel by channel where the law requires it.</li><li>Do not hide the sender, falsify headers, or mislead someone about why you are writing.</li><li>Keep the evidence of your basis. We do not keep it for you unless you store it in your own workspace.</li></ul>"
+  }
+ ]
+}

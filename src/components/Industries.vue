@@ -15,7 +15,7 @@ const tiles = [...industries, { title: 'Talk to Sales', cta: true }]
     <div class="container-x">
       <SectionHeading title="Industries We Serve" />
 
-      <SwipeRow :items="tiles" label="Industries" grid="mt-7 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4" v-slot="{ item: it }">
+      <SwipeRow effect="pop" :items="tiles" label="Industries" grid="mt-7 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4" v-slot="{ item: it }">
         <AppLink v-if="it.cta" to="#contact" class="group flex h-full min-h-40 flex-col justify-between rounded-3xl bg-brand-600 p-6 text-white transition hover:bg-brand-700">
           <span class="font-ui text-base font-semibold">Talk to Sales</span>
           <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white/90">

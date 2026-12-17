@@ -3,7 +3,7 @@
 // and pauses when it scrolls away above or below. "Tap for sound" unmutes.
 // No autoplay for visitors with reduced motion or data saver on: they get a play button.
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { motion } from 'motion-v'
+import { motion, useScroll, useSpring, useTransform } from 'motion-v'
 import { Play, Volume2, VolumeX } from 'lucide-vue-next'
 import { DEMO_VIDEO_URL, DEMO_VIDEO_POSTER, DEMO_VIDEO_LENGTH } from '../data/content'
 import SectionHeading from './SectionHeading.vue'
@@ -17,6 +17,11 @@ const canAutoplay =
   typeof window !== 'undefined' &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
   !navigator.connection?.saveData
+
+// Scroll-linked zoom: the player grows to full size as it scrolls up into view.
+const zoomWrap = ref(null)
+const { scrollYProgress: zoomP } = useScroll({ target: zoomWrap, offset: ['start end', 'center center'] })
+const zoom = useSpring(useTransform(zoomP, [0, 1], [0.85, 1]), { stiffness: 140, damping: 30 })
 
 let pausedByUs = false // a pause we caused (scrolling away), not the visitor's own
 let userPaused = false // visitor pressed pause: don't restart it until they scroll away and back
@@ -87,11 +92,9 @@ onBeforeUnmount(() => {
       <SectionHeading dark title="METALINK VISION IN ACTION" />
 
       <motion.div
+        ref="zoomWrap"
         class="relative mx-auto mt-6 max-w-6xl sm:mt-8"
-        :initial="{ opacity: 0, y: 32 }"
-        :whileInView="{ opacity: 1, y: 0 }"
-        :inViewOptions="{ once: true, margin: '-60px' }"
-        :transition="{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }"
+        :style="{ scale: zoom }"
       >
         <div ref="frame" class="relative aspect-video overflow-hidden rounded-2xl border border-white/15 bg-teal-950 shadow-2xl shadow-black/40 sm:rounded-3xl">
           <video

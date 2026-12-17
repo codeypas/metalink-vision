@@ -1,0 +1,148 @@
+{
+ "slug": "dpa",
+ "path": "/dpa",
+ "title": "Data Processing Agreement",
+ "eyebrow": "Legal",
+ "lead": "This Data Processing Agreement (\"DPA\") forms part of the agreement between MetaLink Vision Limited (\"MetaLink Vision\", \"Processor\", \"we\", \"our\" or \"us\") and the customer (\"Controller\", \"you\" or \"your\").",
+ "meta": [
+  "Effective 17 November 2026",
+  "Updated 17 November 2026",
+  "MetaLink Vision Limited"
+ ],
+ "seo": {
+  "title": "Data Processing Agreement — MetaLink Vision",
+  "description": "Data Processing Agreement for MetaLink Vision Limited, in the wording provided by the client, including the processing schedules."
+ },
+ "sections": [
+  {
+   "id": "dates",
+   "title": "",
+   "html": "<p>Effective Date: 17 November 2026</p><p>Last Updated: 17 November 2026</p>"
+  },
+  {
+   "id": "1-introduction",
+   "title": "1. Introduction",
+   "html": "<p>This Data Processing Agreement (\"DPA\") forms part of the agreement between MetaLink Vision Limited (\"MetaLink Vision\", \"Processor\", \"we\", \"our\" or \"us\") and the customer (\"Controller\", \"you\" or \"your\") for the provision of our software, CRM, marketing automation, AI sales intelligence, analytics, communication and related services (the \"Services\").</p><p>This DPA governs MetaLink Vision's processing of Personal Data on behalf of the Controller.</p><p>It is intended to support compliance with:</p><ul><li>UK General Data Protection Regulation (UK GDPR).</li><li>Data Protection Act 2018.</li><li>EU General Data Protection Regulation (EU GDPR), where applicable.</li><li>Other applicable data protection and privacy laws.</li></ul><p>This DPA applies only to processing activities where MetaLink Vision acts as a Processor on behalf of the Controller.</p><p>Where MetaLink Vision processes Personal Data for its own purposes as a Controller, those activities are governed by its Privacy Policy and applicable data protection laws.</p><p>In the event of a conflict concerning the processing of Personal Data, this DPA will take precedence over the relevant provisions of the general Terms of Service, to the extent of that conflict.</p>"
+  },
+  {
+   "id": "2-definitions",
+   "title": "2. Definitions",
+   "html": "<p>For the purposes of this DPA:</p><ul><li>Personal Data: Any information relating to an identified or identifiable natural person.</li><li>Processing: Any operation performed on Personal Data, including collection, recording, storage, use, disclosure, transmission, alteration, restriction or deletion.</li><li>Controller: The organisation that determines the purposes and means of processing Personal Data.</li><li>Processor: The organisation that processes Personal Data on behalf of the Controller.</li><li>Data Subject: The individual to whom Personal Data relates.</li><li>Sub-Processor: A third-party organisation engaged by MetaLink Vision to process Personal Data on behalf of the Controller.</li><li>Customer Data: Data submitted, uploaded, generated or otherwise made available by or on behalf of the Controller through the Services, including Personal Data.</li><li>Personal Data Breach: A breach of security leading to accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to Personal Data.</li></ul>"
+  },
+  {
+   "id": "3-scope-and-duration-of-processing",
+   "title": "3. Scope and Duration of Processing",
+   "html": "<p>MetaLink Vision provides technology services that may include:</p><ul><li>Customer Relationship Management (CRM).</li><li>Lead and Contact Management.</li><li>Marketing Automation.</li><li>Email Marketing and Communication.</li><li>WhatsApp Business integrations.</li><li>AI Sales Intelligence.</li><li>Business Analytics and Reporting.</li><li>Customer Communication Tools.</li><li>SEO and Marketing Intelligence.</li><li>Revenue and Sales Intelligence.</li></ul><p>In providing these Services, MetaLink Vision may process Personal Data on behalf of the Controller.</p><p>The processing will continue for the duration of the customer's subscription or service agreement and any additional period required for secure data return, deletion, backup expiry or compliance with applicable legal obligations.</p><p>The detailed processing activities are described in Schedule 1 of this DPA.</p>"
+  },
+  {
+   "id": "4-nature-and-purpose-of-processing",
+   "title": "4. Nature and Purpose of Processing",
+   "html": "<p>MetaLink Vision may process Personal Data for the following purposes:</p><ul><li>Storing and managing customer and prospect records.</li><li>Managing leads, contacts and business relationships.</li><li>Supporting sales and marketing activities.</li><li>Operating customer communication workflows.</li><li>Generating reports and business analytics.</li><li>Providing AI-powered insights and assistance.</li><li>Managing tasks, activities and sales pipelines.</li><li>Providing technical support and troubleshooting.</li><li>Maintaining, securing and improving the Services in accordance with the Controller's documented instructions and applicable law.</li></ul><p>MetaLink Vision will not process Customer Personal Data for unrelated purposes or use it for its own independent purposes unless authorised by the Controller or required by applicable law.</p>"
+  },
+  {
+   "id": "5-categories-of-personal-data",
+   "title": "5. Categories of Personal Data",
+   "html": "<p>Depending on how the Controller uses the Services, Personal Data may include:</p><ul><li>Names and contact details.</li><li>Email addresses and telephone numbers.</li><li>Job titles and employment details.</li><li>Company and business contact information.</li><li>Customer and prospect identifiers.</li><li>Communication records and correspondence.</li><li>Marketing engagement and campaign data.</li><li>Website enquiry and interaction information.</li><li>CRM records and sales activities.</li><li>Customer support information.</li><li>Meeting, call and interaction records.</li><li>Other information uploaded or generated by the Controller.</li></ul><p>The Controller is responsible for determining which Personal Data is uploaded to or processed through the Services and ensuring that it is appropriate and lawful.</p>"
+  },
+  {
+   "id": "6-categories-of-data-subjects",
+   "title": "6. Categories of Data Subjects",
+   "html": "<p>Depending on the Controller's use of the Services, Data Subjects may include:</p><ul><li>Existing customers.</li><li>Prospective customers and leads.</li><li>Business contacts.</li><li>Employees and contractors.</li><li>Suppliers and business partners.</li><li>Website visitors.</li><li>Marketing subscribers.</li><li>Other individuals whose information is submitted to the platform.</li></ul>"
+  },
+  {
+   "id": "7-controller-responsibilities",
+   "title": "7. Controller Responsibilities",
+   "html": "<p>The Controller agrees to:</p><ul><li>Ensure that Personal Data is collected and processed lawfully.</li><li>Establish an appropriate legal basis for processing.</li><li>Provide required privacy notices to Data Subjects.</li><li>Obtain consent where legally required.</li><li>Ensure that its instructions to MetaLink Vision comply with applicable data protection laws.</li><li>Ensure that Personal Data submitted to the Services is relevant and accurate.</li><li>Respond to Data Subject requests and regulatory enquiries where required.</li><li>Assess whether a Data Protection Impact Assessment (DPIA) is necessary.</li><li>Ensure that it has the necessary rights and permissions to provide Personal Data to MetaLink Vision.</li></ul><p>The Controller remains responsible for determining the purposes and means of processing.</p>"
+  },
+  {
+   "id": "8-processor-obligations",
+   "title": "8. Processor Obligations",
+   "html": "<p>MetaLink Vision agrees to:</p><h3>8.1 Processing on Documented Instructions</h3><p>Process Personal Data only on the Controller's documented instructions, including instructions relating to international transfers, unless required to process the data under applicable law.</p><p>Where legally permitted, MetaLink Vision will inform the Controller if it believes an instruction infringes applicable data protection law.</p><h3>8.2 Confidentiality</h3><p>Ensure that employees, contractors and other authorised personnel who have access to Personal Data are subject to appropriate confidentiality obligations.</p><h3>8.3 Security Measures</h3><p>Implement appropriate technical and organisational measures to protect Personal Data against unauthorised access, accidental loss, destruction, alteration or disclosure.</p><h3>8.4 Compliance</h3><p>Maintain appropriate procedures and controls designed to support compliance with applicable data protection obligations.</p><h3>8.5 Records and Information</h3><p>Provide reasonable information to the Controller to demonstrate compliance with the obligations applicable to MetaLink Vision as Processor.</p>"
+  },
+  {
+   "id": "9-technical-and-organisational-security-measures",
+   "title": "9. Technical and Organisational Security Measures",
+   "html": "<p>MetaLink Vision will implement appropriate security measures based on the nature, scope, context and risks of the processing.</p><p>Depending on the Services and infrastructure deployed, these measures may include:</p><ul><li>User authentication and access controls.</li><li>Role-based access permissions.</li><li>Restricted access to Customer Data.</li><li>Encryption where appropriate.</li><li>Secure infrastructure and hosting arrangements.</li><li>System monitoring and security logging.</li><li>Backup and recovery procedures.</li><li>Incident response procedures.</li><li>Appropriate personnel confidentiality arrangements.</li><li>Periodic review of security controls.</li></ul><p>The applicable technical and organisational measures should be documented in Schedule 2 and updated when material changes are made.</p>"
+  },
+  {
+   "id": "10-sub-processors",
+   "title": "10. Sub-Processors",
+   "html": "<p>The Controller authorises MetaLink Vision to engage Sub-Processors where necessary to provide the Services, subject to the requirements of this section.</p><p>MetaLink Vision will:</p><ul><li>Maintain an up-to-date list of relevant Sub-Processors.</li><li>Ensure Sub-Processors are subject to written contractual data protection obligations providing an appropriate level of protection.</li><li>Remain responsible for its Sub-Processors' performance of their data protection obligations, as required by applicable law.</li><li>Inform the Controller of intended additions or replacements of Sub-Processors.</li><li>Provide the Controller with an opportunity to object to material changes on reasonable data protection grounds.</li></ul><p>Where the Controller objects to a proposed Sub-Processor, the parties will work in good faith to resolve the concern. If no reasonable solution can be agreed, the parties may discuss an appropriate alternative or termination of the affected Services, subject to the applicable agreement.</p><p>A current Sub-Processor list will be made available through MetaLink Vision's website or upon reasonable request.</p>"
+  },
+  {
+   "id": "11-international-data-transfers",
+   "title": "11. International Data Transfers",
+   "html": "<p>MetaLink Vision may process or transfer Personal Data outside the United Kingdom or European Economic Area where necessary to provide the Services.</p><p>Any restricted international transfer will be carried out in accordance with applicable data protection laws.</p><p>Where required, appropriate safeguards may include:</p><ul><li>UK International Data Transfer Agreement (IDTA).</li><li>UK Addendum to the EU Standard Contractual Clauses.</li><li>EU Standard Contractual Clauses (SCCs), where applicable.</li><li>Applicable adequacy regulations or adequacy decisions.</li><li>Other legally recognised transfer mechanisms.</li></ul><p>Where required, the parties will complete relevant transfer assessments and implement supplementary safeguards.</p><p>MetaLink Vision will not make an international transfer of Customer Personal Data contrary to the Controller's documented instructions or applicable law.</p>"
+  },
+  {
+   "id": "12-assistance-with-data-subject-rights",
+   "title": "12. Assistance with Data Subject Rights",
+   "html": "<p>Taking into account the nature of the processing, MetaLink Vision will provide reasonable assistance to enable the Controller to respond to Data Subject requests, including requests relating to:</p><ul><li>Access to Personal Data.</li><li>Rectification of inaccurate information.</li><li>Erasure of Personal Data.</li><li>Restriction of processing.</li><li>Data portability.</li><li>Objection to processing.</li><li>Rights relating to automated decision-making, where applicable.</li></ul><p>If MetaLink Vision receives a request directly from a Data Subject concerning Customer Personal Data, it will, where legally permitted, refer the request to the Controller rather than responding independently.</p><p>The Controller remains responsible for responding to requests within applicable legal time limits.</p>"
+  },
+  {
+   "id": "13-personal-data-breach-notification",
+   "title": "13. Personal Data Breach Notification",
+   "html": "<p>If MetaLink Vision becomes aware of a Personal Data Breach affecting Customer Personal Data, it will notify the Controller without undue delay.</p><p>Where information is available, the notification will include:</p><ul><li>A description of the nature of the breach.</li><li>The categories of Personal Data affected.</li><li>The approximate number of affected Data Subjects, where known.</li><li>The likely consequences of the incident.</li><li>Measures taken or proposed to address the breach.</li><li>Contact details for further information.</li></ul><p>MetaLink Vision will reasonably cooperate with the Controller in investigating the incident, mitigating its effects and meeting applicable reporting obligations.</p><p>The Controller remains responsible for determining whether notification to the Information Commissioner's Office (ICO) or affected individuals is required.</p>"
+  },
+  {
+   "id": "14-assistance-with-data-protection-compliance",
+   "title": "14. Assistance with Data Protection Compliance",
+   "html": "<p>Taking into account the nature of the processing and the information available to MetaLink Vision, we will provide reasonable assistance to the Controller with:</p><ul><li>Security and data protection obligations.</li><li>Personal Data Breach notifications.</li><li>Data Protection Impact Assessments (DPIAs).</li><li>Regulatory consultations where required.</li><li>Information required to demonstrate compliance with applicable data protection obligations.</li></ul><p>Reasonable additional assistance may be subject to agreed charges where permitted by law and the applicable service agreement.</p>"
+  },
+  {
+   "id": "15-ai-powered-features-and-customer-data",
+   "title": "15. AI-Powered Features and Customer Data",
+   "html": "<p>Where the Controller uses AI-powered features within MetaLink Vision, Personal Data may be processed to provide functions such as:</p><ul><li>Lead qualification and scoring.</li><li>Sales and communication analysis.</li><li>Customer interaction summaries.</li><li>Business insights and reporting.</li><li>Automated recommendations.</li><li>AI-assisted customer engagement.</li></ul><p>MetaLink Vision will process Customer Personal Data through these features in accordance with the Controller's documented instructions and applicable data protection laws.</p><p>Where third-party AI providers are used, they will be treated as Sub-Processors where they process Personal Data on MetaLink Vision's behalf.</p><p>MetaLink Vision will not use Customer Personal Data to train general-purpose AI models or for unrelated model development unless the Controller has provided the necessary documented authorisation and the processing is lawful.</p><p>The Controller is responsible for ensuring that its use of AI features is lawful, including providing appropriate transparency to individuals and reviewing decisions where required.</p>"
+  },
+  {
+   "id": "16-data-retention-return-and-deletion",
+   "title": "16. Data Retention, Return and Deletion",
+   "html": "<p>Upon termination or expiry of the Services, the Controller may instruct MetaLink Vision to:</p><ul><li>Return Customer Personal Data in a reasonably available and agreed export format; or</li><li>Securely delete Customer Personal Data.</li></ul><p>Unless applicable law requires retention, MetaLink Vision will delete or return Personal Data in accordance with the Controller's choice.</p><p>Where deletion from backup systems is not immediately practicable, remaining copies will be protected and deleted in accordance with established backup retention cycles. They will not be actively processed for other purposes.</p><p>Any Personal Data retained because of a legal obligation will remain protected and will only be processed for the legally required purpose.</p><p>The applicable data export period and deletion timetable should be specified in the relevant subscription agreement or service documentation.</p>"
+  },
+  {
+   "id": "17-audit-and-inspection-rights",
+   "title": "17. Audit and Inspection Rights",
+   "html": "<p>MetaLink Vision will make available information reasonably necessary to demonstrate compliance with this DPA and applicable Article 28 obligations.</p><p>Where required by applicable law, the Controller or an authorised independent auditor may conduct reasonable audits or inspections.</p><p>Audit arrangements will:</p><ul><li>Be requested with reasonable advance written notice, except where urgent circumstances or applicable law require otherwise.</li><li>Be conducted during reasonable business hours.</li><li>Protect the confidentiality and security of other customers' information.</li><li>Avoid unreasonable disruption to MetaLink Vision's operations.</li><li>Be subject to appropriate confidentiality obligations.</li></ul><p>Where appropriate, MetaLink Vision may provide relevant security documentation, certifications, policies or independent audit reports as an alternative or initial means of demonstrating compliance.</p><p>These arrangements will not remove the Controller's statutory audit and inspection rights.</p>"
+  },
+  {
+   "id": "18-limitation-of-liability",
+   "title": "18. Limitation of Liability",
+   "html": "<p>The liability of each party under this DPA will be governed by the applicable Terms of Service, Master Services Agreement or other signed agreement between the parties, subject to applicable law.</p><p>Nothing in this DPA will exclude or restrict any liability that cannot legally be excluded or restricted, or remove either party's direct statutory obligations under applicable data protection law.</p><p>Any agreed contractual liability limits, exclusions or indemnities should be reviewed and expressly set out in the applicable commercial agreement.</p>"
+  },
+  {
+   "id": "19-changes-to-this-dpa",
+   "title": "19. Changes to This DPA",
+   "html": "<p>MetaLink Vision may update this DPA where necessary to reflect changes in:</p><ul><li>Applicable data protection laws.</li><li>Regulatory requirements.</li><li>Sub-Processors and service providers.</li><li>Technology and security arrangements.</li><li>The Services and operational processes.</li></ul><p>Material changes will be communicated to affected customers through appropriate channels.</p><p>Where an amendment materially changes the parties' contractual rights or obligations, the parties will follow the amendment procedure in their applicable agreement.</p>"
+  },
+  {
+   "id": "20-governing-law-and-jurisdiction",
+   "title": "20. Governing Law and Jurisdiction",
+   "html": "<p>This DPA will be governed by and construed in accordance with the laws of England and Wales.</p><p>Any disputes arising under this DPA will be subject to the exclusive jurisdiction of the courts of England and Wales, unless otherwise required by applicable law.</p>"
+  },
+  {
+   "id": "21-contact-information",
+   "title": "21. Contact Information",
+   "html": "<p>For questions relating to this DPA or data protection matters, please contact:</p><p>MetaLink Vision Limited</p><p>Email: support@metalink.vision</p><p>Website: https://metalink.vision</p><p>Registered Address: Norwich, United Kingdom</p><p>Company Number: 17330389</p><p>Data Protection Contact: support@metalink.vision</p>"
+  },
+  {
+   "id": "22-data-protection-commitment",
+   "title": "22. Data Protection Commitment",
+   "html": "<p>MetaLink Vision is committed to protecting the confidentiality, integrity and security of Customer Personal Data.</p><p>We will continue to review our data protection procedures, security controls and contractual arrangements to support compliance with applicable data protection requirements.</p>"
+  },
+  {
+   "id": "schedule-1-details-of-processing",
+   "title": "SCHEDULE 1 – DETAILS OF PROCESSING",
+   "html": "<p>The parties agree that the following details describe the processing carried out under this DPA.</p><h3>1. Subject Matter</h3><p>Provision of MetaLink Vision's CRM, sales, marketing automation, AI intelligence, analytics and related software services.</p><h3>2. Duration</h3><p>For the duration of the customer's subscription or service agreement, plus any applicable period for data return, deletion or legally required retention.</p><h3>3. Nature and Purpose</h3><p>Collection, recording, organisation, storage, retrieval, consultation, use, analysis, communication, reporting, transfer and deletion of Customer Personal Data to provide the Services.</p><h3>4. Categories of Personal Data</h3><p>May include names, contact details, business information, job titles, communication records, CRM records, sales activity, marketing engagement, support information and other data submitted by the Controller.</p><h3>5. Categories of Data Subjects</h3><p>May include customers, prospects, leads, employees, contractors, suppliers, business contacts, website visitors and marketing subscribers.</p><h3>6. Processing Operations</h3><p>CRM management, lead management, contact management, sales automation, marketing automation, communication management, analytics, AI-assisted analysis, reporting, customer support and technical maintenance.</p><h3>7. Controller Instructions</h3><p>The Controller's instructions are set out in the service agreement, platform configuration, documented requests and other written instructions agreed between the parties.</p>"
+  },
+  {
+   "id": "schedule-2-technical-and-organisational-security-measures",
+   "title": "SCHEDULE 2 – TECHNICAL AND ORGANISATIONAL SECURITY MEASURES",
+   "html": "<p>The parties should document the security measures actually implemented for the Services, including:</p><ul><li>Access control and user permissions.</li><li>Authentication and account security.</li><li>Encryption in transit and at rest, where implemented.</li><li>Infrastructure and hosting security.</li><li>Backup and disaster recovery arrangements.</li><li>System monitoring and security logging.</li><li>Vulnerability and security management.</li><li>Personnel confidentiality and access restrictions.</li><li>Incident response and breach management.</li><li>Data retention and secure deletion procedures.</li></ul><p>The final schedule must accurately describe MetaLink Vision's implemented security controls. It must not claim certifications, encryption standards or security capabilities that have not been verified.</p>"
+  },
+  {
+   "id": "schedule-3-sub-processor-information",
+   "title": "SCHEDULE 3 – SUB-PROCESSOR INFORMATION",
+   "html": "<p>MetaLink Vision will maintain a separate, up-to-date Sub-Processor register.</p><p>For each Sub-Processor, the register should identify:</p><div><table><thead><tr><th>Information</th><th>Details to provide</th></tr></thead><tbody><tr><td>Provider name</td><td>Legal name of the provider</td></tr><tr><td>Service</td><td>Hosting, AI, email, analytics, communication, etc.</td></tr><tr><td>Processing location</td><td>Country or region where data is processed</td></tr><tr><td>Data involved</td><td>Categories of Personal Data accessed</td></tr><tr><td>Transfer mechanism</td><td>Adequacy decision, IDTA, UK Addendum or other applicable safeguard</td></tr></tbody></table></div><p>The current register should be made available to customers through an appropriate website page or upon request.</p><p>© 2026 MetaLink Vision Limited. All rights reserved.</p><dl><div><dt>Company</dt><dd>MetaLink Vision Limited</dd></div><div><dt>Company Number</dt><dd>17330389</dd></div><div><dt>Email</dt><dd><a href=\"mailto:info@metalink.vision\">info@metalink.vision</a></dd></div><div><dt>Support</dt><dd><a href=\"mailto:support@metalink.vision\">support@metalink.vision</a></dd></div><div><dt>Location</dt><dd>Norwich, United Kingdom</dd></div><div><dt>ICO Registration</dt><dd>ZC276671</dd></div><div><dt>Data Protection Contact</dt><dd>MetaLink Vision Limited – info@metalink.vision</dd></div><div><dt>UK Supervisory Authority</dt><dd>Information Commissioner's Office (ICO)</dd></div></dl>"
+  }
+ ]
+}

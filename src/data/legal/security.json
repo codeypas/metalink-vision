@@ -1,0 +1,103 @@
+{
+ "slug": "security",
+ "path": "/security",
+ "title": "Security Policy",
+ "eyebrow": "Legal",
+ "lead": "At MetaLink Vision, security is a fundamental part of our commitment to building reliable, trusted, and intelligent business technology.",
+ "meta": [
+  "Effective 17 November 2026",
+  "Updated 17 November 2026",
+  "MetaLink Vision Limited"
+ ],
+ "seo": {
+  "title": "Security Policy — MetaLink Vision",
+  "description": "Security Policy for MetaLink Vision Limited, in the wording provided by the client."
+ },
+ "sections": [
+  {
+   "id": "protecting-your-data-securing-your-business",
+   "title": "Protecting Your Data. Securing Your Business.",
+   "html": "<p>At MetaLink Vision, security is a fundamental part of our commitment to building reliable, trusted, and intelligent business technology. We understand that businesses rely on our platform to manage customer relationships, sales activities, marketing operations, communications, and business intelligence.</p><p>We are committed to protecting the confidentiality, integrity, and availability of information entrusted to us through our platform and services.</p><p>Our AI-powered Sales CRM, Marketing Automation Platform, Sales Intelligence, Analytics &amp; Reporting, and Communication Solutions are designed with security and data protection principles in mind.</p>"
+  },
+  {
+   "id": "our-security-commitment",
+   "title": "Our Security Commitment",
+   "html": "<p>MetaLink Vision is committed to implementing appropriate technical, organisational, and administrative measures to safeguard customer information against unauthorised access, disclosure, alteration, loss, misuse, or destruction.</p><p>We continually review our security practices and work towards strengthening our systems, processes, and controls in response to evolving cybersecurity risks, technological developments, and industry best practices.</p>"
+  },
+  {
+   "id": "information-security-principles",
+   "title": "Information Security Principles",
+   "html": "<p>Our security approach is guided by the following principles:</p><h3>Confidentiality</h3><p>Protecting customer information and ensuring that data is accessible only to authorised individuals and systems.</p><h3>Integrity</h3><p>Maintaining the accuracy, consistency, and reliability of information while protecting it against unauthorised modification.</p><h3>Availability</h3><p>Supporting reliable access to our platform, applications, and customer information.</p><h3>Accountability</h3><p>Establishing appropriate responsibilities, processes, and controls to support security, transparency, and compliance.</p>"
+  },
+  {
+   "id": "infrastructure-security",
+   "title": "Infrastructure Security",
+   "html": "<p>MetaLink Vision operates using cloud-based infrastructure designed to support the security, performance, and reliability of our services.</p><p>Our infrastructure security practices may include:</p><ul><li>Secure cloud hosting environments</li><li>Network security controls</li><li>Firewall protection</li><li>Infrastructure monitoring</li><li>Access management and permissions</li><li>System configuration and hardening</li><li>Security updates and patch management</li><li>Backup and recovery procedures</li><li>Infrastructure resilience measures</li></ul><p>We regularly review our infrastructure and hosting configurations to help maintain the security and reliability of our services.</p>"
+  },
+  {
+   "id": "access-control-authentication",
+   "title": "Access Control & Authentication",
+   "html": "<p>Access to systems and customer information is restricted to authorised users and personnel based on legitimate business requirements.</p><p>Our access control practices include:</p><ul><li>Role-based access control (RBAC)</li><li>User authentication mechanisms</li><li>Permission-based access to platform features and information</li><li>User account management</li><li>Access restriction and monitoring</li><li>Session management</li><li>Appropriate password security practices</li></ul><p>Customers are responsible for managing their users, assigning appropriate permissions, and maintaining the confidentiality of their account credentials.</p>"
+  },
+  {
+   "id": "data-protection-encryption",
+   "title": "Data Protection & Encryption",
+   "html": "<p>We are committed to protecting personal and business information throughout its lifecycle.</p><p>Our data protection measures may include:</p><ul><li>Encryption of data during transmission using secure communication protocols</li><li>Secure data storage practices</li><li>Access restrictions and permission controls</li><li>Data management and retention procedures</li><li>Backup and recovery mechanisms</li><li>Privacy and data protection safeguards</li><li>Secure handling of personal information</li></ul><p>MetaLink Vision processes personal data in accordance with applicable data protection laws, including the UK GDPR, EU GDPR where applicable, and the Data Protection Act 2018.</p><p>Further details about our personal data practices are available in our Privacy Policy and Data Processing Agreement.</p>"
+  },
+  {
+   "id": "application-security",
+   "title": "Application Security",
+   "html": "<p>Security considerations form part of our software development, maintenance, and deployment processes.</p><p>Our application security practices may include:</p><ul><li>Secure software development principles</li><li>Code review procedures</li><li>Security testing</li><li>Vulnerability identification and remediation</li><li>Dependency monitoring</li><li>Security updates and patches</li><li>Change management procedures</li><li>Application access controls</li></ul><p>We continuously work to identify, assess, and address potential security vulnerabilities within our applications and services.</p>"
+  },
+  {
+   "id": "monitoring-threat-detection",
+   "title": "Monitoring & Threat Detection",
+   "html": "<p>We maintain monitoring processes designed to help identify unusual activity, operational issues, and potential security threats.</p><p>Monitoring activities may include:</p><ul><li>System performance monitoring</li><li>Access and activity logging</li><li>Security event monitoring</li><li>Platform health monitoring</li><li>Operational alerting</li><li>Investigation of suspicious activities</li></ul><p>These processes help us maintain platform stability and identify potential security concerns in a timely manner.</p>"
+  },
+  {
+   "id": "incident-response",
+   "title": "Incident Response",
+   "html": "<p>MetaLink Vision maintains procedures for responding to suspected or confirmed security incidents.</p><p>Our incident response activities may include:</p><ul><li>Identification and reporting of potential incidents.</li><li>Assessment of the incident's nature, scope, and potential impact.</li><li>Appropriate containment measures.</li><li>Investigation and remediation.</li><li>Recovery and restoration of affected systems.</li><li>Review of the incident and implementation of corrective actions.</li><li>Notification of affected customers or relevant authorities where required by applicable law.</li></ul><p>We aim to respond to security incidents promptly and take appropriate measures to minimise potential impact.</p>"
+  },
+  {
+   "id": "backup-business-continuity",
+   "title": "Backup & Business Continuity",
+   "html": "<p>We maintain backup and recovery practices designed to support data protection, operational resilience, and service continuity.</p><p>Business continuity and recovery measures may include:</p><ul><li>Data backup processes</li><li>Recovery procedures</li><li>Infrastructure resilience</li><li>System monitoring</li><li>Disaster recovery planning</li><li>Business continuity procedures</li></ul><p>While we take reasonable steps to maintain service reliability and protect customer information, no technology system can guarantee uninterrupted availability or complete protection against every possible security threat.</p>"
+  },
+  {
+   "id": "third-party-security",
+   "title": "Third-Party Security",
+   "html": "<p>MetaLink Vision may use trusted third-party service providers and technology partners to support the delivery, operation, and improvement of our services.</p><p>These may include:</p><ul><li>Cloud hosting providers</li><li>Communication service providers</li><li>AI and technology providers</li><li>Analytics services</li><li>Infrastructure providers</li><li>Security service providers</li></ul><p>We seek to evaluate relevant providers based on their security, reliability, privacy, and operational practices and implement appropriate contractual protections where required.</p><p>Further information about relevant service providers and data processing arrangements may be provided through our Privacy Policy and Data Processing Agreement.</p>"
+  },
+  {
+   "id": "customer-security-responsibilities",
+   "title": "Customer Security Responsibilities",
+   "html": "<p>Security is a shared responsibility between MetaLink Vision and our customers.</p><p>Customers are responsible for:</p><ul><li>Maintaining the confidentiality of account credentials</li><li>Using strong and unique passwords</li><li>Managing user accounts and permissions appropriately</li><li>Restricting access to authorised personnel</li><li>Maintaining the security of devices used to access the platform</li><li>Ensuring that uploaded and processed information is lawful</li><li>Complying with applicable data protection and privacy laws</li><li>Monitoring account access and user activity where appropriate</li><li>Reporting suspected security incidents or unauthorised access promptly</li></ul><p>Customers should never share account credentials and should notify MetaLink Vision immediately if they suspect their account or information has been compromised.</p>"
+  },
+  {
+   "id": "vulnerability-disclosure",
+   "title": "Vulnerability Disclosure",
+   "html": "<p>We encourage responsible reporting of potential security vulnerabilities affecting MetaLink Vision products, applications, or services.</p><p>If you believe you have identified a security vulnerability, please contact our security team with relevant information to help us investigate.</p><p>Please include:</p><ul><li>A description of the suspected vulnerability</li><li>The affected service, application, or feature</li><li>Steps to reproduce the issue, where applicable</li><li>Relevant screenshots or supporting information</li><li>Your contact details for follow-up</li></ul><p>We request that security vulnerabilities are reported responsibly and that any findings are not publicly disclosed until we have had an opportunity to investigate and address the issue.</p><h3>Security Contact</h3><p>Email: security@metalink.vision</p>"
+  },
+  {
+   "id": "compliance-privacy",
+   "title": "Compliance & Privacy",
+   "html": "<p>Our security and data protection practices are designed to support compliance with applicable laws and regulations, including:</p><ul><li>UK General Data Protection Regulation (UK GDPR)</li><li>EU General Data Protection Regulation (EU GDPR), where applicable</li><li>Data Protection Act 2018</li><li>Privacy and Electronic Communications Regulations (PECR), where applicable</li><li>Applicable international data protection requirements</li></ul><p>Our related policies and documentation include:</p><ul><li>Privacy Policy</li><li>Cookie Policy</li><li>Data Processing Agreement (DPA)</li><li>GDPR Compliance Statement</li></ul>"
+  },
+  {
+   "id": "continuous-improvement",
+   "title": "Continuous Improvement",
+   "html": "<p>Cybersecurity threats and technology continue to evolve. MetaLink Vision is committed to continuously reviewing and improving our security practices.</p><p>We regularly work towards strengthening our:</p><ul><li>Security controls</li><li>Risk management processes</li><li>Infrastructure protections</li><li>Application security</li><li>Data protection procedures</li><li>Operational security practices</li><li>Compliance processes</li></ul><p>Our goal is to provide businesses with a secure, reliable, and trusted platform to manage and grow their operations.</p>"
+  },
+  {
+   "id": "contact-us",
+   "title": "Contact Us",
+   "html": "<p>For security-related questions, concerns, or vulnerability reports, please contact:</p><p>MetaLink Vision Limited</p><p>Website: https://metalink.vision</p><p>Email: support@metalink.vision</p><p>For general enquiries, please visit our website.</p>"
+  },
+  {
+   "id": "security-first",
+   "title": "Security First",
+   "html": "<p>At MetaLink Vision, protecting customer information is more than a technical responsibility — it is a business priority.</p><p>We are committed to safeguarding information, strengthening our security practices, and helping businesses operate with confidence in an increasingly digital world.</p><dl><div><dt>Company</dt><dd>MetaLink Vision Limited</dd></div><div><dt>Company Number</dt><dd>17330389</dd></div><div><dt>Email</dt><dd><a href=\"mailto:info@metalink.vision\">info@metalink.vision</a></dd></div><div><dt>Support</dt><dd><a href=\"mailto:support@metalink.vision\">support@metalink.vision</a></dd></div><div><dt>Location</dt><dd>Norwich, United Kingdom</dd></div><div><dt>ICO Registration</dt><dd>ZC276671</dd></div><div><dt>Data Protection Contact</dt><dd>MetaLink Vision Limited – info@metalink.vision</dd></div><div><dt>UK Supervisory Authority</dt><dd>Information Commissioner's Office (ICO)</dd></div></dl>"
+  }
+ ]
+}

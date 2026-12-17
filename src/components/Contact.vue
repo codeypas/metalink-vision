@@ -45,9 +45,9 @@ function reset() {
 </script>
 
 <template>
-  <section id="contact" class="bg-teal-50/60 section-y">
+  <section id="contact" class="overflow-x-clip bg-teal-50/60 section-y">
     <div class="container-x grid gap-7 lg:grid-cols-12 lg:gap-12">
-      <Reveal class="lg:col-span-5">
+      <Reveal from="left" class="lg:col-span-5">
         <h2 class="text-[1.75rem] leading-[1.12] font-semibold text-teal-900 sm:text-4xl">{{ contact.title }}</h2>
         <p class="mt-4 max-w-lg text-base leading-7 text-muted sm:text-[17px] sm:leading-8">{{ contact.text }}</p>
 
@@ -66,7 +66,7 @@ function reset() {
         </ul>
       </Reveal>
 
-      <Reveal :delay="0.1" class="lg:col-span-7">
+      <Reveal from="right" :delay="0.1" class="lg:col-span-7">
         <div class="relative overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-xl shadow-teal-900/5 sm:p-8">
           <AnimatePresence mode="wait">
             <motion.div

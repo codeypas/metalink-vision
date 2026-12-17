@@ -1,0 +1,108 @@
+{
+ "slug": "integrations",
+ "path": "/legal/integrations",
+ "title": "Third-Party Services & Integrations Policy",
+ "eyebrow": "Legal",
+ "lead": "MetaLink Vision integrates with selected third-party services, platforms, and technology providers to deliver connected business solutions across Sales & Marketing CRM, Marketing Automation, AI Sales Intelligence, Analytics & Reporting, and Communication Management.",
+ "meta": [
+  "Effective 17 November 2026",
+  "Updated 18 November 2026",
+  "MetaLink Vision Limited"
+ ],
+ "seo": {
+  "title": "Third-Party Services & Integrations Policy — MetaLink Vision",
+  "description": "Third-Party Services & Integrations Policy in the wording provided by the client. Listing a service here does not mean that integration is currently available."
+ },
+ "sections": [
+  {
+   "id": "connecting-your-business-empowering-your-operations",
+   "title": "Connecting Your Business. Empowering Your Operations.",
+   "html": "<p>Effective Date: 18 November 2026</p>"
+  },
+  {
+   "id": "introduction",
+   "title": "Introduction",
+   "html": "<p>MetaLink Vision integrates with selected third-party services, platforms, and technology providers to deliver connected business solutions across Sales &amp; Marketing CRM, Marketing Automation, AI Sales Intelligence, Analytics &amp; Reporting, and Communication Management.</p><p>This Third-Party Services &amp; Integrations Policy explains how third-party services interact with MetaLink Vision, how information may be exchanged when integrations are enabled, and the responsibilities of MetaLink Vision, its customers, and external service providers.</p><p>We aim to provide transparency about how integrations operate and how customer information is handled when external services are connected to our platform.</p>"
+  },
+  {
+   "id": "purpose-of-third-party-integrations",
+   "title": "Purpose of Third-Party Integrations",
+   "html": "<p>Our platform is designed to bring sales, marketing, communication, and business intelligence activities together through an integrated business ecosystem.</p><p>Third-party integrations may enable customers to:</p><ul><li>Automate business workflows and processes.</li><li>Synchronise customer and lead information.</li><li>Improve marketing campaign performance.</li><li>Track advertising and website performance.</li><li>Enhance customer communication.</li><li>Generate business insights and reports.</li><li>Connect calendars, email, and productivity tools.</li><li>Streamline sales and customer management activities.</li></ul><p>Integrations may be optional and can be enabled or disabled depending on the customer's subscription, configuration, and business requirements.</p>"
+  },
+  {
+   "id": "supported-third-party-services",
+   "title": "Supported Third-Party Services",
+   "html": "<p>MetaLink Vision may support integrations with or connections to third-party platforms, including but not limited to:</p><h3>Marketing &amp; Analytics Platforms</h3><ul><li>Google Analytics 4 (GA4)</li><li>Google Search Console</li><li>Google Ads</li><li>Meta Ads (Facebook and Instagram)</li><li>LinkedIn Campaign Manager</li></ul><h3>Communication Platforms</h3><ul><li>WhatsApp Business Platform</li><li>Email service providers</li><li>SMS service providers</li><li>Live chat services</li><li>Customer support platforms</li><li>Voice communication services</li></ul><h3>Business &amp; Productivity Tools</h3><ul><li>Google Workspace</li><li>Microsoft 365</li><li>Google Calendar</li><li>Microsoft Outlook Calendar</li><li>Video conferencing platforms</li><li>External CRM systems</li><li>Marketing automation tools</li><li>Payment processors</li><li>Cloud storage providers</li><li>Reporting and business intelligence platforms</li></ul><p>Additional integrations may be introduced, modified, or discontinued as MetaLink Vision evolves.</p><p>The availability of individual integrations may depend on technical compatibility, third-party API access, subscription plans, and provider requirements. Listing a service in this policy does not necessarily mean that the integration is currently available.</p>"
+  },
+  {
+   "id": "customer-controlled-integrations",
+   "title": "Customer-Controlled Integrations",
+   "html": "<p>Customers retain control over whether and when to connect supported third-party services to their MetaLink Vision accounts.</p><p>When configuring an integration, customers may be required to authorise access through the relevant third-party platform.</p><p>Customers are responsible for:</p><ul><li>Authorising integrations through legitimate accounts.</li><li>Reviewing the permissions requested by external services.</li><li>Managing access granted to third-party platforms.</li><li>Maintaining appropriate account security.</li><li>Reviewing relevant third-party terms and privacy policies.</li><li>Ensuring that integration activities comply with applicable laws.</li><li>Disabling integrations that are no longer required.</li></ul><p>MetaLink Vision will not intentionally connect a customer's external account without the required authorisation.</p><p>Customers may revoke integration permissions or disconnect supported services, subject to applicable technical and contractual requirements.</p>"
+  },
+  {
+   "id": "data-sharing-with-third-parties",
+   "title": "Data Sharing with Third Parties",
+   "html": "<p>When customers enable an integration, certain information may be exchanged between MetaLink Vision and the relevant third-party service to provide the requested functionality.</p><p>Depending on the integration, information exchanged may include:</p><ul><li>Contact and customer information.</li><li>Lead and prospect information.</li><li>Company and business details.</li><li>Campaign performance data.</li><li>Customer engagement metrics.</li><li>Email and communication records.</li><li>Calendar events and meeting information.</li><li>Website analytics information.</li><li>Marketing attribution data.</li><li>Relevant configuration and integration metadata.</li></ul><p>The type and amount of information shared depend on the integration, the permissions granted, and the functionality requested by the customer.</p><p>We aim to limit information sharing to what is reasonably necessary to provide the relevant integration functionality.</p><p>Customers should review the permissions and information-sharing requirements of external services before authorising an integration.</p>"
+  },
+  {
+   "id": "marketing-advertising-platforms",
+   "title": "Marketing & Advertising Platforms",
+   "html": "<p>MetaLink Vision may connect with advertising and marketing platforms to help customers manage campaigns, understand performance, and improve marketing activities.</p><h3>Google Services</h3><ul><li>Google Analytics 4</li><li>Google Ads</li><li>Google Search Console</li></ul><h3>Meta Platforms</h3><ul><li>Facebook Ads</li><li>Instagram Ads</li></ul><h3>LinkedIn Services</h3><ul><li>LinkedIn Campaign Manager</li><li>LinkedIn Marketing Solutions</li></ul><p>Information obtained from these platforms may be used to support reporting, marketing analysis, campaign tracking, and business intelligence.</p><p>The use of these services remains subject to the respective providers' terms, privacy policies, API requirements, and applicable advertising policies.</p>"
+  },
+  {
+   "id": "communication-providers",
+   "title": "Communication Providers",
+   "html": "<p>MetaLink Vision may use or integrate with third-party communication services to support customer engagement and business communication.</p><p>These services may include:</p><ul><li>WhatsApp Business Platform.</li><li>Email delivery providers.</li><li>SMS gateways.</li><li>Voice communication services.</li><li>Video conferencing platforms.</li><li>Live chat services.</li></ul><p>Customers are responsible for ensuring that communications sent through these services comply with applicable requirements, including:</p><ul><li>UK GDPR and EU GDPR, where applicable.</li><li>Privacy and Electronic Communications Regulations (PECR), where applicable.</li><li>Marketing consent requirements.</li><li>Anti-spam requirements.</li><li>Relevant telecommunications and consumer protection laws.</li></ul><p>Customers must ensure that they have the appropriate legal basis, permissions, and consent where required before sending marketing or other communications.</p>"
+  },
+  {
+   "id": "ai-external-technologies",
+   "title": "AI & External Technologies",
+   "html": "<p>Certain MetaLink Vision features may use third-party technologies and service providers to support:</p><ul><li>Artificial Intelligence capabilities.</li><li>Automated data analysis.</li><li>Business intelligence and reporting.</li><li>Lead qualification and scoring.</li><li>Communication automation.</li><li>Marketing optimisation.</li><li>AI-powered recommendations and insights.</li><li>Other intelligent platform functionalities.</li></ul><p>Where external AI or technology providers process information on our behalf, we seek to use appropriate contractual, privacy, and security safeguards.</p><p>The information processed will depend on the specific feature, customer configuration, and applicable service arrangements.</p><p>Customers should avoid submitting unnecessary sensitive or confidential information to integrations and AI features unless the relevant functionality and processing arrangements permit it.</p>"
+  },
+  {
+   "id": "third-party-terms-service-availability",
+   "title": "Third-Party Terms & Service Availability",
+   "html": "<p>Third-party services operate independently of MetaLink Vision and may be subject to their own terms, privacy policies, security practices, API requirements, and service availability.</p><p>External providers may:</p><ul><li>Modify their APIs or technical requirements.</li><li>Introduce new access restrictions.</li><li>Change their subscription or pricing arrangements.</li><li>Update their privacy or service policies.</li><li>Temporarily interrupt or discontinue services.</li><li>Restrict or withdraw integration access.</li></ul><p>These changes may affect the availability or functionality of certain integrations.</p><p>MetaLink Vision will make reasonable efforts to maintain compatibility and communicate material integration changes where appropriate.</p><p>However, we cannot guarantee uninterrupted availability of services operated by independent third-party providers.</p>"
+  },
+  {
+   "id": "international-data-transfers",
+   "title": "International Data Transfers",
+   "html": "<p>Some third-party providers may process or store information outside the United Kingdom or European Economic Area.</p><p>Where personal data is transferred internationally, MetaLink Vision will take appropriate steps to comply with applicable data protection requirements.</p><p>Depending on the circumstances, safeguards may include:</p><ul><li>UK International Data Transfer Agreements (IDTAs).</li><li>UK Addendum to the EU Standard Contractual Clauses.</li><li>EU Standard Contractual Clauses (SCCs).</li><li>Adequacy regulations or decisions.</li><li>Other legally recognised transfer mechanisms.</li></ul><p>Further information about relevant international data transfers may be provided in our Privacy Policy and Data Processing Agreement.</p>"
+  },
+  {
+   "id": "data-protection-compliance",
+   "title": "Data Protection & Compliance",
+   "html": "<p>MetaLink Vision is committed to protecting customer information and supporting compliance with applicable data protection requirements, including:</p><ul><li>UK General Data Protection Regulation (UK GDPR).</li><li>EU General Data Protection Regulation (EU GDPR), where applicable.</li><li>Data Protection Act 2018.</li><li>Privacy and Electronic Communications Regulations (PECR), where applicable.</li><li>Applicable international privacy and data protection laws.</li></ul><p>Depending on the integration and the nature of processing, MetaLink Vision and the relevant third-party provider may act as independent controllers, joint controllers, or controller and processor.</p><p>The applicable roles and responsibilities will depend on the specific processing arrangements.</p><p>Where MetaLink Vision engages a third party to process personal data on its behalf, appropriate contractual data protection arrangements will be established where required.</p>"
+  },
+  {
+   "id": "security-permissions",
+   "title": "Security & Permissions",
+   "html": "<p>We take reasonable steps to protect information exchanged through supported integrations.</p><p>Our security practices may include:</p><ul><li>Secure authentication and authorisation mechanisms.</li><li>Restricted access permissions.</li><li>Secure data transmission.</li><li>Access management controls.</li><li>Integration monitoring where appropriate.</li><li>Appropriate configuration and security safeguards.</li></ul><p>Customers are responsible for maintaining the security of their connected accounts and reviewing the permissions granted to external services.</p><p>No integration or external technology can guarantee complete protection against all security risks.</p>"
+  },
+  {
+   "id": "customer-responsibilities",
+   "title": "Customer Responsibilities",
+   "html": "<p>Customers using third-party integrations are responsible for:</p><ul><li>Maintaining valid and authorised third-party accounts.</li><li>Reviewing the terms and privacy policies of external providers.</li><li>Ensuring appropriate permissions are granted.</li><li>Maintaining lawful access to customer and business information.</li><li>Obtaining consent or establishing another appropriate legal basis where required.</li><li>Managing integration credentials securely.</li><li>Monitoring connected accounts and access permissions.</li><li>Disconnecting integrations that are no longer required.</li><li>Ensuring that their use of external services complies with applicable laws.</li></ul><p>Customers should not use integrations to transfer, access, or process information unlawfully or in a manner that breaches third-party service requirements.</p>"
+  },
+  {
+   "id": "limitation-of-responsibility",
+   "title": "Limitation of Responsibility",
+   "html": "<p>Third-party services are operated by independent providers and may be subject to circumstances outside MetaLink Vision's direct control.</p><p>To the extent permitted by applicable law and subject to our contractual obligations, MetaLink Vision is not responsible for independent third-party service interruptions, changes to external platforms, or actions taken by third-party providers.</p><p>Nothing in this policy excludes or limits responsibilities that MetaLink Vision cannot lawfully exclude or limit.</p><p>Customers remain responsible for reviewing third-party terms and ensuring that their use of external services is appropriate for their business requirements.</p>"
+  },
+  {
+   "id": "changes-to-this-policy",
+   "title": "Changes to This Policy",
+   "html": "<p>MetaLink Vision may periodically update this policy to reflect:</p><ul><li>New integrations and technologies.</li><li>Changes to existing integrations.</li><li>Regulatory and legal developments.</li><li>Changes in third-party provider requirements.</li><li>Platform enhancements.</li><li>Operational and business requirements.</li></ul><p>Updated versions will be published on our website with a revised effective date.</p>"
+  },
+  {
+   "id": "contact-us",
+   "title": "Contact Us",
+   "html": "<p>If you have questions about third-party services, integrations, data sharing, or this policy, please contact:</p><p>MetaLink Vision Limited</p><p>Website: https://metalink.vision</p><p>Email: support@metalink.vision</p>"
+  },
+  {
+   "id": "transparency-trust",
+   "title": "Transparency & Trust",
+   "html": "<p>At MetaLink Vision, we believe that transparency is essential when connecting business systems and external technologies.</p><p>We are committed to helping our customers understand how integrations operate, what information may be shared, and how connected services can be used responsibly.</p><p>Our goal is to create a connected, intelligent, and reliable business ecosystem that helps organisations manage their sales, marketing, customer relationships, and business operations with confidence.</p><dl><div><dt>Company</dt><dd>MetaLink Vision Limited</dd></div><div><dt>Company Number</dt><dd>17330389</dd></div><div><dt>Email</dt><dd><a href=\"mailto:info@metalink.vision\">info@metalink.vision</a></dd></div><div><dt>Support</dt><dd><a href=\"mailto:support@metalink.vision\">support@metalink.vision</a></dd></div><div><dt>Location</dt><dd>Norwich, United Kingdom</dd></div><div><dt>ICO Registration</dt><dd>ZC276671</dd></div><div><dt>Data Protection Contact</dt><dd>MetaLink Vision Limited – info@metalink.vision</dd></div><div><dt>UK Supervisory Authority</dt><dd>Information Commissioner's Office (ICO)</dd></div></dl>"
+  }
+ ]
+}

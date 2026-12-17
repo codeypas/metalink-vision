@@ -1,0 +1,128 @@
+{
+ "slug": "privacy",
+ "path": "/privacy",
+ "title": "Privacy Policy",
+ "eyebrow": "Legal",
+ "lead": "MetaLink Vision Limited (\"MetaLink Vision\", \"we\", \"our\" or \"us\") is committed to protecting your privacy and handling your personal information responsibly.",
+ "meta": [
+  "Effective 17 November 2026",
+  "Updated 17 November 2026",
+  "MetaLink Vision Limited"
+ ],
+ "seo": {
+  "title": "Privacy Policy — MetaLink Vision",
+  "description": "Privacy Policy for MetaLink Vision Limited. The notice below is the client wording, followed by additional rights for people outside the United Kingdom."
+ },
+ "sections": [
+  {
+   "id": "dates",
+   "title": "",
+   "html": "<p>Last Updated: 17 November 2026</p>"
+  },
+  {
+   "id": "1-introduction",
+   "title": "1. Introduction",
+   "html": "<p>MetaLink Vision Limited (\"MetaLink Vision\", \"we\", \"our\" or \"us\") is committed to protecting your privacy and handling your personal information responsibly.</p><p>This Privacy Policy explains how we collect, use, process, store, share and protect personal information when you visit our website, contact us, use our software, register for an account or interact with our products and services.</p><p>Our services include AI-powered Customer Relationship Management (CRM), sales intelligence, lead generation, marketing automation, business analytics, AI chatbots and communication automation.</p><p>We process personal information in accordance with applicable data protection legislation, including the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018 and the Privacy and Electronic Communications Regulations (PECR).</p><p>Please read this Privacy Policy carefully to understand how we handle your personal information.</p>"
+  },
+  {
+   "id": "2-who-we-are",
+   "title": "2. Who We Are",
+   "html": "<p>MetaLink Vision Limited is a technology company providing AI-powered business software and CRM solutions to help organisations manage customer relationships, sales activities, marketing operations and business intelligence.</p><h3>Company Information</h3><ul><li>Company Name: MetaLink Vision Limited</li><li>Website: https://metalink.vision</li><li>Privacy Contact: info@metalink.vision</li><li>Registered Address: Norwich, United Kingdom</li></ul><p>For privacy-related enquiries, data protection requests or questions about how we process personal information, please contact us using the details above.</p><p>Depending on the nature of the processing, MetaLink Vision may act as a data controller or a data processor.</p>"
+  },
+  {
+   "id": "3-personal-information-we-collect",
+   "title": "3. Personal Information We Collect",
+   "html": "<p>We may collect different categories of personal information depending on how you interact with our website and services.</p><h3>3.1 Personal and Contact Information</h3><ul><li>Full name</li><li>Business email address</li><li>Telephone number</li><li>Job title and professional role</li><li>Company name</li><li>Business address</li><li>Contact preferences</li></ul><h3>3.2 Account and Customer Information</h3><p>When you register for or use our CRM platform, we may collect:</p><ul><li>Account registration details</li><li>Username and authentication information</li><li>User roles and permissions</li><li>Organisation and subscription information</li><li>Customer and contact records</li><li>Sales leads and business opportunities</li><li>Communication and interaction history</li><li>Tasks, appointments and sales activities</li><li>Customer support requests</li></ul><h3>3.3 CRM and Business Information</h3><p>Depending on how customers configure and use our platform, information may include:</p><ul><li>Lead information and qualification records</li><li>Contact and company profiles</li><li>Sales pipeline information</li><li>Customer relationship history</li><li>Sales performance and activity records</li><li>Marketing campaign engagement</li><li>Customer feedback and support information</li><li>Business reporting and analytics information</li></ul><h3>3.4 Technical and Usage Information</h3><p>When you access our website or software, we may collect:</p><ul><li>IP address</li><li>Browser type and version</li><li>Device information</li><li>Operating system</li><li>Login dates and activity</li><li>Website navigation information</li><li>Usage statistics</li><li>Security and diagnostic logs</li><li>Cookie and similar technology information</li></ul><h3>3.5 Marketing and Communication Information</h3><p>We may collect:</p><ul><li>Newsletter subscription preferences</li><li>Marketing communication preferences</li><li>Email delivery and engagement information</li><li>Campaign interactions</li><li>Website enquiry submissions</li><li>Demo booking information</li><li>Communication history</li></ul><h3>3.6 AI Chatbot and Conversation Information</h3><p>When you interact with our AI-powered chatbots, AI assistants or communication tools, we may process:</p><ul><li>Chat messages and conversation history</li><li>Questions and enquiries</li><li>Contact information voluntarily provided</li><li>Interaction timestamps</li><li>Technical information relating to chatbot usage</li><li>Information provided to request product support or demonstrations</li></ul><p>AI-generated responses and conversation analysis may also be processed to provide the requested functionality.</p><p>Please avoid submitting sensitive personal information through our website chatbot unless specifically required and an appropriate process has been provided.</p>"
+  },
+  {
+   "id": "4-how-we-collect-personal-information",
+   "title": "4. How We Collect Personal Information",
+   "html": "<p>We collect information through different channels, including:</p><ul><li>Directly from you through website forms and enquiries.</li><li>When you register for a MetaLink Vision account.</li><li>When you request a product demonstration or trial.</li><li>When you communicate with our sales or support teams.</li><li>Through our AI chatbot and website communication tools.</li><li>Through your use of our CRM and marketing platform.</li><li>Through integrations and connected third-party services.</li><li>Through cookies and similar technologies, where permitted.</li><li>From business information sources and publicly available professional information, where lawful.</li></ul><p>Where we receive personal information from another source, we will provide the required privacy information where applicable.</p>"
+  },
+  {
+   "id": "5-how-we-use-your-information",
+   "title": "5. How We Use Your Information",
+   "html": "<p>We use personal information for legitimate and clearly defined business purposes, including:</p><ul><li>Providing and operating our website and software.</li><li>Creating and managing customer accounts.</li><li>Delivering CRM and sales management functionality.</li><li>Managing leads, contacts and customer relationships.</li><li>Supporting marketing automation and campaign management.</li><li>Providing AI-powered insights and business analytics.</li><li>Responding to enquiries and demonstration requests.</li><li>Providing technical support and customer service.</li><li>Maintaining platform performance and security.</li><li>Managing subscriptions and payments.</li><li>Improving our products and services.</li><li>Sending important service and account notifications.</li><li>Sending marketing communications where legally permitted.</li><li>Meeting legal, regulatory and contractual obligations.</li></ul><p>We will not use personal information for purposes that are incompatible with the purposes explained in this Privacy Policy without an appropriate legal basis and any required additional information or consent.</p>"
+  },
+  {
+   "id": "6-legal-basis-for-processing",
+   "title": "6. Legal Basis for Processing",
+   "html": "<p>Under UK GDPR, we rely on one or more of the following lawful bases when processing personal information:</p><ul><li>Consent: Where you have freely given permission for a specific processing activity, such as certain marketing communications or optional cookies.</li><li>Contract: Where processing is necessary to provide services, manage accounts or fulfil contractual obligations.</li><li>Legal Obligation: Where we are required to process information to comply with applicable laws and regulations.</li><li>Legitimate Interests: Where processing is necessary for our legitimate business interests, provided those interests are not overridden by your rights and freedoms.</li><li>Vital Interests: Where processing is necessary to protect someone's life in exceptional circumstances.</li></ul><p>Where we rely on legitimate interests, we consider the impact on individuals and their privacy rights.</p>"
+  },
+  {
+   "id": "7-marketing-communications",
+   "title": "7. Marketing Communications",
+   "html": "<p>We may send information about our products, services, platform updates, events and business developments where permitted by applicable law.</p><p>You can opt out of marketing communications at any time by:</p><ul><li>Selecting the unsubscribe link in our marketing emails.</li><li>Updating your communication preferences.</li><li>Contacting us at info@metalink.vision.</li></ul><p>We will respect your marketing preferences and maintain appropriate records of consent, objections and opt-outs.</p><p>Service-related communications, such as account notifications, security alerts and important service updates, may still be sent where necessary.</p>"
+  },
+  {
+   "id": "8-cookies-and-tracking-technologies",
+   "title": "8. Cookies and Tracking Technologies",
+   "html": "<p>Our website may use cookies, pixels, tags and similar technologies to support website functionality and improve user experience.</p><p>These technologies may be used for:</p><ul><li>Essential website functionality.</li><li>Remembering user preferences.</li><li>Website analytics and performance monitoring.</li><li>Understanding visitor behaviour.</li><li>Measuring marketing campaign effectiveness.</li><li>Advertising and conversion tracking.</li></ul><p>Non-essential cookies and tracking technologies will only be activated after obtaining valid consent where required by applicable law.</p><p>You can manage your preferences through our cookie consent banner and Cookie Settings facility.</p><p>For further information, please read our separate Cookie Policy.</p>"
+  },
+  {
+   "id": "9-ai-services-and-automated-processing",
+   "title": "9. AI Services and Automated Processing",
+   "html": "<p>MetaLink Vision provides AI-powered features designed to support business operations, sales intelligence, lead qualification, marketing automation and customer communication.</p><p>Depending on the services used, AI technologies may process information to:</p><ul><li>Analyse customer enquiries and conversations.</li><li>Assist with lead qualification and prioritisation.</li><li>Generate business insights and summaries.</li><li>Support sales and marketing activities.</li><li>Provide automated chatbot responses.</li><li>Identify patterns in customer interactions.</li><li>Assist with business reporting and recommendations.</li></ul><p>AI-generated information may not always be accurate or complete and should be reviewed where appropriate.</p><p>We aim to implement suitable safeguards, transparency measures and human oversight for AI-supported activities.</p><p>Where a decision has legal or similarly significant effects on an individual and is made solely through automated processing, applicable UK GDPR requirements and safeguards will be followed.</p><p>We do not assume that all AI outputs are suitable for making decisions without human review.</p>"
+  },
+  {
+   "id": "10-data-sharing-and-third-party-service-providers",
+   "title": "10. Data Sharing and Third-Party Service Providers",
+   "html": "<p>We do not sell personal information.</p><p>We may share personal information with trusted third-party providers where necessary to operate our business, deliver services or meet legal obligations.</p><p>These providers may include:</p><ul><li>Cloud hosting and infrastructure providers.</li><li>AI and machine learning service providers.</li><li>Website analytics providers.</li><li>Email and communication service providers.</li><li>Payment processing providers.</li><li>Customer support and service management platforms.</li><li>Integration and API service providers.</li><li>Security and monitoring providers.</li></ul><p>Third-party providers are required to process personal information in accordance with applicable contractual and data protection obligations.</p><p>Where we act as a data processor for our business customers, we process their customer data in accordance with their documented instructions and applicable data processing agreements.</p>"
+  },
+  {
+   "id": "11-international-data-transfers",
+   "title": "11. International Data Transfers",
+   "html": "<p>MetaLink Vision may use service providers and infrastructure located in different countries.</p><p>Where personal information is transferred outside the United Kingdom, we will ensure that an appropriate legal transfer mechanism and required safeguards are in place.</p><p>These may include:</p><ul><li>UK adequacy regulations.</li><li>International Data Transfer Agreements (IDTAs).</li><li>UK Addendums to relevant Standard Contractual Clauses.</li><li>Other legally recognised transfer mechanisms.</li></ul><p>We take appropriate steps to ensure that personal information remains protected when transferred internationally.</p>"
+  },
+  {
+   "id": "12-data-security",
+   "title": "12. Data Security",
+   "html": "<p>We implement appropriate technical and organisational measures designed to protect personal information against accidental loss, unauthorised access, misuse, alteration or disclosure.</p><p>Our security measures may include:</p><ul><li>Access controls and user permissions.</li><li>Secure authentication procedures.</li><li>Encryption where appropriate.</li><li>System monitoring and security logging.</li><li>Secure cloud infrastructure.</li><li>Backup and recovery procedures.</li><li>Security updates and vulnerability management.</li><li>Internal access restrictions.</li><li>Staff confidentiality obligations.</li></ul><p>Although we take reasonable steps to protect information, no internet transmission or electronic storage system can be guaranteed to be completely secure.</p>"
+  },
+  {
+   "id": "13-data-retention",
+   "title": "13. Data Retention",
+   "html": "<p>We retain personal information only for as long as necessary to fulfil the purposes for which it was collected, including:</p><ul><li>Providing our services.</li><li>Maintaining customer and user accounts.</li><li>Meeting contractual obligations.</li><li>Complying with legal and regulatory requirements.</li><li>Resolving disputes.</li><li>Maintaining security and preventing fraud.</li></ul><p>Retention periods depend on the type of information, its purpose and applicable legal requirements.</p><p>When information is no longer required, we will securely delete, anonymise or otherwise dispose of it in accordance with our retention procedures.</p><p>Where we process customer data on behalf of a business customer, retention and deletion will also be governed by the relevant customer agreement and Data Processing Agreement.</p>"
+  },
+  {
+   "id": "14-your-data-protection-rights",
+   "title": "14. Your Data Protection Rights",
+   "html": "<p>Under applicable UK data protection law, you may have the right to:</p><ul><li>Access: Request a copy of your personal information.</li><li>Rectification: Request correction of inaccurate or incomplete information.</li><li>Erasure: Request deletion of your personal information in certain circumstances.</li><li>Restriction: Request restriction of certain processing activities.</li><li>Data Portability: Request personal information in a portable format where applicable.</li><li>Object: Object to certain types of processing, including processing based on legitimate interests.</li><li>Withdraw Consent: Withdraw previously provided consent at any time.</li><li>Automated Decision-Making: Exercise applicable rights and safeguards concerning qualifying solely automated decisions.</li></ul><p>These rights are subject to applicable legal conditions and exemptions.</p><p>To exercise your rights, contact:</p><p>Email: info@metalink.vision</p><p>We may need to verify your identity before responding to certain requests.</p><p>We aim to respond within the time limits required by applicable data protection legislation.</p>"
+  },
+  {
+   "id": "15-childrens-privacy",
+   "title": "15. Children's Privacy",
+   "html": "<p>Our services are primarily designed for businesses and professional users and are not directed towards children.</p><p>We do not knowingly collect children's personal information through our services.</p><p>If we become aware that personal information has been collected from a child in circumstances where it should not have been, we will take appropriate steps to investigate and address the matter.</p>"
+  },
+  {
+   "id": "16-third-party-websites-and-integrations",
+   "title": "16. Third-Party Websites and Integrations",
+   "html": "<p>Our website and platform may contain links to external websites, applications and third-party services.</p><p>These services may have their own privacy policies and data processing practices.</p><p>MetaLink Vision is not responsible for the privacy practices of independent third-party websites.</p><p>We recommend reviewing their privacy notices before providing personal information.</p><p>Where you connect third-party services to MetaLink Vision, information may be exchanged as necessary to provide the integration and in accordance with the applicable configuration and permissions.</p>"
+  },
+  {
+   "id": "17-data-breaches",
+   "title": "17. Data Breaches",
+   "html": "<p>We maintain procedures for identifying, assessing and responding to personal data breaches.</p><p>Where a breach occurs, we will investigate the incident and take appropriate steps to minimise its impact.</p><p>Where legally required, we will notify the relevant supervisory authority and affected individuals within the applicable time limits.</p>"
+  },
+  {
+   "id": "18-changes-to-this-privacy-policy",
+   "title": "18. Changes to This Privacy Policy",
+   "html": "<p>We may update this Privacy Policy from time to time to reflect changes in our business, products, technology, data processing practices or legal requirements.</p><p>Any updates will be published on this page with a revised Last Updated date.</p><p>We encourage you to review this page periodically.</p>"
+  },
+  {
+   "id": "19-contact-us",
+   "title": "19. Contact Us",
+   "html": "<p>If you have questions, concerns or requests relating to this Privacy Policy or the handling of your personal information, please contact us:</p><p>MetaLink Vision Limited</p><p>Website: https://metalink.vision</p><p>Email: info@metalink.vision</p><p>Address: Norwich, United Kingdom</p>"
+  },
+  {
+   "id": "20-complaints-and-the-information-commissioners-office",
+   "title": "20. Complaints and the Information Commissioner's Office",
+   "html": "<p>If you are unhappy with how we handle your personal information, you can contact us first so that we have an opportunity to investigate and resolve your concerns.</p><p>You also have the right to complain to the UK Information Commissioner's Office (ICO).</p><p>Information Commissioner's Office (ICO)</p><p>Website: https://ico.org.uk/</p><p>You can find information about your data protection rights and how to submit a complaint on the ICO website.</p><p>MetaLink Vision Limited</p><p>Smarter CRM. Clearer Vision.</p><p>© 2026 MetaLink Vision Limited. All rights reserved.</p><dl><div><dt>Company</dt><dd>MetaLink Vision Limited</dd></div><div><dt>Company Number</dt><dd>17330389</dd></div><div><dt>Email</dt><dd><a href=\"mailto:info@metalink.vision\">info@metalink.vision</a></dd></div><div><dt>Support</dt><dd><a href=\"mailto:support@metalink.vision\">support@metalink.vision</a></dd></div><div><dt>Location</dt><dd>Norwich, United Kingdom</dd></div><div><dt>ICO Registration</dt><dd>ZC276671</dd></div><div><dt>Data Protection Contact</dt><dd>MetaLink Vision Limited – info@metalink.vision</dd></div><div><dt>UK Supervisory Authority</dt><dd>Information Commissioner's Office (ICO)</dd></div></dl>"
+  },
+  {
+   "id": "additional-jurisdictions",
+   "title": "Additional jurisdictions",
+   "html": "<p>The sections above are the privacy notice as provided for the United Kingdom. The following section is additional. It does not replace that notice. It records rights and contacts for people in other places, and facts taken from the ICO registration.</p><p>MetaLink Vision Limited is registered with the Information Commissioner's Office. Data protection fee reference ZC276671, registered 16 October 2026, expires 15 October 2027. MetaLink Vision Limited has not appointed a named Data Protection Officer. The data protection contact is MetaLink Vision Limited at info@metalink.vision.</p><p>Where other laws apply, including EU GDPR, India's Digital Personal Data Protection Act 2023 (DPDP Act), US state privacy laws, Canada's PIPEDA, Australia's Privacy Act 1988 and Brazil's LGPD, we honour the rights those laws give you.</p><p>We do not share personal information for cross-context behavioural advertising. You can reject marketing cookies in Cookie settings. Global Privacy Control is honoured as an opt-out of sale or sharing under US state privacy laws.</p><p>United States, including California (CCPA/CPRA). You can ask to know, delete and correct personal information, and to opt out of sale or sharing and of certain uses of sensitive personal information. We do not sell or share personal information as those terms are defined, and we do not use sensitive personal information to infer characteristics. We will not discriminate against you for exercising these rights. We aim to respond within 45 days and will tell you if we need another 45 days. You may use an authorised agent. Appeal a refusal by replying to our decision email with the subject \"Privacy appeal\"; we will reply with the reason and, where a state provides it, how to contact the attorney general. GPC is honoured as an opt-out signal. The look-back period for a request to know is 12 months unless your state requires longer.</p><p>India (DPDP Act 2023). You may ask for a summary of personal data we process and the processing activities, for correction and erasure where the Act provides those rights, and for nomination of another person to exercise your rights if you die or become unable to do so, once that process is available. You may withdraw consent where consent was the basis. Raise a grievance with <mark>[TO CONFIRM]</mark> India DPDP grievance officer name, designation, email and postal address. You may also complain to the Data Protection Board of India.</p><p>Canada (PIPEDA). You may ask for access and correction and challenge our compliance. Write to info@metalink.vision. You may also contact the Office of the Privacy Commissioner of Canada at https://www.priv.gc.ca.</p><p>Australia (Privacy Act 1988). You may ask for access and correction. If you are not satisfied, contact us first and then the Office of the Australian Information Commissioner at https://www.oaic.gov.au.</p><p>Brazil (LGPD). You may ask for confirmation that we process your data, access, correction, anonymisation, blocking or deletion of unnecessary data, portability, information about who we share data with, and withdrawal of consent. You may complain to the Autoridade Nacional de Proteção de Dados (ANPD). A Brazil representative, if one is required: <mark>[TO CONFIRM]</mark>.</p><p>EU representative (EU GDPR Article 27), if one must be appointed: <mark>[TO CONFIRM]</mark> EU Article 27 representative, if required.</p><p>Payment processing: <mark>[TO CONFIRM]</mark> payment processor, if any. Email delivery: <mark>[TO CONFIRM]</mark> email delivery provider. Contracting entity, region and backups: <mark>[TO CONFIRM]</mark> hosting region, backup locations and sub-processor regions.</p><p>Cross-border transfers use a lawful tool where UK or EU law requires one, including the UK International Data Transfer Agreement (IDTA), the UK Addendum to the EU Standard Contractual Clauses, or another mechanism the law recognises.</p>"
+  }
+ ]
+}

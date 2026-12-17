@@ -3,7 +3,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { motion } from 'motion-v'
 import { results } from '../data/content'
-import { stagger, staggerItem } from '../composables/motion'
+import { effects, stagger, staggerItem } from '../composables/motion'
 import SectionHeading from './SectionHeading.vue'
 
 const shown = ref(results.stats.map(() => 0))
@@ -36,7 +36,8 @@ onMounted(() => {
     },
     { threshold: 0.4 },
   )
-  if (strip.value) io.observe(strip.value)
+  const el = strip.value?.$el ?? strip.value
+  if (el instanceof Element) io.observe(el)
 })
 onBeforeUnmount(() => {
   io?.disconnect()
@@ -47,14 +48,24 @@ onBeforeUnmount(() => {
 <template>
   <section id="results" class="relative overflow-hidden bg-[linear-gradient(135deg,#002a33_0%,#00404d_55%,#005463_100%)] section-y text-white">
     <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(50rem_25rem_at_90%_0%,rgb(43_181_196/0.10),transparent)]" />
+    <!-- AI "scan" light sweeping across the panel -->
+    <div aria-hidden="true" class="animate-scan pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-teal-400/[0.07] to-transparent" />
     <div class="container-x relative">
       <SectionHeading dark :title="results.title" />
 
       <!-- Counters: 2 x 2 on phones, one row from tablet up -->
-      <dl ref="strip" class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <div
+      <motion.dl
+        ref="strip"
+        :variants="stagger"
+        initial="hidden"
+        whileInView="show"
+        :inViewOptions="{ once: true, margin: '-40px' }"
+        class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      >
+        <motion.div
           v-for="(s, i) in results.stats"
           :key="s.label"
+          :variants="effects.flip"
           class="rounded-3xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur sm:p-6"
         >
           <dt class="sr-only">{{ s.label }}</dt>
@@ -63,8 +74,8 @@ onBeforeUnmount(() => {
             <span class="sr-only">{{ s.value }}{{ s.suffix }}</span>
             <span class="mt-1 block text-sm leading-snug text-white/75">{{ s.label }}</span>
           </dd>
-        </div>
-      </dl>
+        </motion.div>
+      </motion.dl>
 
       <!-- Benefits: short chips that pop in -->
       <motion.ul

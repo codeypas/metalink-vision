@@ -26,7 +26,7 @@ const split = (i) =>
     <div class="container-x">
       <SectionHeading title="Why Choose METALINK VISION?" />
 
-      <SwipeRow :items="features" :item-class="span" label="Platform features" grid="mt-7 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3" v-slot="{ item: f, index: i }">
+      <SwipeRow effect="tilt" :items="features" :item-class="span" label="Platform features" grid="mt-7 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3" v-slot="{ item: f, index: i }">
         <div
           class="spotlight group h-full overflow-hidden rounded-3xl border border-line bg-white p-5 transition-[translate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5 sm:p-7"
           @pointermove="spotlight"

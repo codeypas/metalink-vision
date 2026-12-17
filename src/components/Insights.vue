@@ -1,11 +1,17 @@
 <script setup>
 // Latest CRM articles from the MetaLink blog, in the blog's card style. Links open the blog in a new tab.
+import { motion } from 'motion-v'
 import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
 import { insights } from '../data/content'
 import SectionHeading from './SectionHeading.vue'
 import AppLink from './AppLink.vue'
 import Reveal from './Reveal.vue'
 import SwipeRow from './SwipeRow.vue'
+
+const wipe = {
+  hidden: { scale: 1.18, clipPath: 'inset(100% 0% 0% 0%)' },
+  show: { scale: 1, clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.1, ease: [0.16, 1, 0.3, 1] } },
+}
 </script>
 
 <template>
@@ -20,17 +26,20 @@ import SwipeRow from './SwipeRow.vue'
         </Reveal>
       </div>
 
-      <SwipeRow :items="insights.items" from="md" label="Blog articles" grid="mt-6 md:gap-5 md:grid-cols-3" v-slot="{ item: a }">
+      <SwipeRow effect="focus" :items="insights.items" from="md" label="Blog articles" grid="mt-6 md:gap-5 md:grid-cols-3" v-slot="{ item: a }">
         <AppLink
           :to="a.href"
           class="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/10"
         >
+          <!-- The image wipes up when its card's list says "show" (SwipeRow). It must not watch itself:
+               a fully clipped image never counts as in view, so it would never animate or lazy-load. -->
           <div class="aspect-[16/9] overflow-hidden bg-teal-50">
-            <img
+            <motion.img
+              :variants="wipe"
               :src="a.image"
               alt=""
               loading="lazy"
-              class="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+              class="size-full object-cover"
             />
           </div>
           <div class="flex flex-1 flex-col p-5 sm:p-6">
