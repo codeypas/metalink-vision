@@ -29,7 +29,7 @@ const btns = computed(() =>
         <p v-if="label" class="relative font-display text-lg font-medium text-white/85 sm:text-xl">{{ label }}</p>
         <h2 class="relative mx-auto max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl" :class="label ? 'mt-2' : ''">{{ title }}</h2>
         <p v-for="(t, i) in texts" :key="i" class="relative mx-auto mt-4 max-w-2xl text-base leading-7 text-white/80 sm:text-lg">{{ t }}</p>
-        <p v-if="tagline" class="relative mt-5 font-display text-sm font-semibold tracking-wide text-white/90 sm:text-base">{{ tagline }}</p>
+        <p v-if="tagline" class="relative mt-5 font-ui text-sm font-semibold tracking-wide text-white/90 sm:text-base">{{ tagline }}</p>
         <div class="relative mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
           <template v-for="(b, i) in btns" :key="b.label">
             <Magnetic v-if="i === 0">

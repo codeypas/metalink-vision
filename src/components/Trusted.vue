@@ -20,7 +20,7 @@ const tilt = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2']
       <div class="lg:col-span-5">
         <Reveal>
           <p class="eyebrow">{{ trusted.eyebrow }}</p>
-          <h2 class="mt-3 text-[1.85rem] leading-tight font-semibold tracking-tight text-teal-900 sm:text-4xl lg:text-[2.5rem]">
+          <h2 class="mt-3 text-[2rem] leading-[1.1] font-semibold text-teal-900 sm:text-[2.6rem] lg:text-[3rem]">
             {{ trusted.title }}
           </h2>
           <p class="mt-4 text-base leading-7 text-muted [text-align:left] sm:text-[17px] sm:leading-8">{{ trusted.text }}</p>
@@ -57,7 +57,7 @@ const tilt = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2']
       <div class="grid items-center gap-4 sm:grid-cols-[1fr_auto_1.15fr] lg:col-span-7">
         <!-- Before: scattered tools -->
         <Reveal :delay="0.1" class="h-full">
-          <div class="flex h-full flex-col rounded-2xl border border-dashed border-line bg-teal-50/50 p-5">
+          <div class="flex h-full flex-col rounded-3xl border border-dashed border-line bg-teal-50/50 p-5">
             <p class="text-xs font-semibold tracking-[0.14em] text-muted uppercase">Today</p>
             <p class="mt-1 font-display text-base font-semibold text-teal-900">Five tools, no full picture</p>
             <ul class="mt-5 flex flex-wrap gap-2">
@@ -89,11 +89,11 @@ const tilt = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2']
 
         <!-- After: one platform -->
         <Reveal :delay="0.3" class="h-full">
-          <div class="relative flex h-full flex-col overflow-hidden rounded-2xl bg-teal-900 p-5 text-white shadow-2xl shadow-teal-900/25">
+          <div class="relative flex h-full flex-col overflow-hidden rounded-3xl bg-teal-900 p-5 text-white shadow-2xl shadow-teal-900/25">
             <div aria-hidden="true" class="absolute -top-16 -right-16 size-48 rounded-full bg-teal-400/20 blur-2xl" />
             <div class="relative flex items-center gap-2.5">
               <span class="grid h-9 w-14 place-items-center rounded-lg bg-white"><img src="/images/logo-mark.png" alt="" class="h-6 w-auto" width="280" height="120" /></span>
-              <span class="font-display text-sm font-semibold tracking-wide">METALINK <span class="text-teal-400">VISION</span></span>
+              <span class="font-ui text-sm font-semibold tracking-wide">METALINK <span class="text-teal-400">VISION</span></span>
             </div>
             <p class="relative mt-3 font-display text-base font-semibold">One platform, every step</p>
             <ul class="relative mt-4 grid grid-cols-2 gap-2.5">

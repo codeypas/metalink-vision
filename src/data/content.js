@@ -7,9 +7,10 @@ import {
   Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb,
 } from 'lucide-vue-next'
 
-// Placeholder demo video: swap for your real product walkthrough when ready.
-export const DEMO_VIDEO_URL =
-  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'
+// Product walkthrough (served from public/videos). Loads only when the visitor presses play.
+export const DEMO_VIDEO_URL = '/videos/metalink-demo.mp4'
+export const DEMO_VIDEO_POSTER = '/images/demo-poster.jpg'
+export const DEMO_VIDEO_LENGTH = '6:45'
 
 // `menu` turns a nav item into a dropdown (see Navbar.vue).
 // `match` lists the pages that light the item up as "current".
@@ -17,8 +18,7 @@ export const nav = [
   { label: 'Home', href: '/', match: ['/'] },
   { label: 'Features', href: '/features', menu: 'features', match: ['/features', '/ai-sales', '/ai-sales-intelligence', '/marketing-ai'] },
   { label: 'Solutions', href: '/solutions', match: ['/solutions'] },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Resources', href: '/resources' },
+  { label: 'Insights', href: 'https://metalink.blog/insight' },
   { label: 'About', href: '/about', match: ['/about'] },
   { label: 'Contact', href: '#contact' },
 ]
@@ -49,7 +49,7 @@ export const heroFlow = {
 }
 
 export const trusted = {
-  eyebrow: 'Why METALINK VISION',
+  eyebrow: 'One platform',
   title: 'Grow your business with less manual work',
   text: 'Finding leads, talking to customers, understanding your sales and tracking revenue all happen in one place, so nothing slips between tools.',
   points: [
@@ -119,6 +119,37 @@ export const results = {
   ],
   closing:
     'METALINK VISION helps businesses grow faster and work more efficiently, using AI, automation and better conversations with customers.',
+}
+
+// Latest CRM articles from the MetaLink blog (metalink.blog/insight). Images are copies in public/images/insights.
+export const insights = {
+  blog: 'https://metalink.blog/insight',
+  items: [
+    {
+      tag: 'CRM',
+      title: 'Traditional CRM vs AI-Powered CRM: What Is Your Business Missing?',
+      text: 'The key differences between the two, and how an AI CRM helps you manage B2B leads.',
+      image: '/images/insights/ai-crm-vs-traditional.jpg',
+      read: '6 min read',
+      href: 'https://metalink.blog/insight/traditional-crm-vs-ai-powered-crm-what-is-your-business-missing',
+    },
+    {
+      tag: 'Business Growth',
+      title: 'Why Are Your Leads Not Converting Into Customers?',
+      text: 'Eight common conversion problems, and how CRM, lead scoring, follow-ups and AI fix them.',
+      image: '/images/insights/leads-not-converting.jpg',
+      read: '6 min read',
+      href: 'https://metalink.blog/insight/why-are-your-leads-not-converting-into-customers',
+    },
+    {
+      tag: 'Business Growth',
+      title: 'Businesses Struggling to Generate Leads? How to Fix It',
+      text: 'Why lead generation stalls, and practical fixes using SEO, content, CRM, automation and AI.',
+      image: '/images/insights/struggling-to-generate-leads.jpg',
+      read: '4 min read',
+      href: 'https://metalink.blog/insight/businesses-struggling-to-generate-leads-how-to-fix-it',
+    },
+  ],
 }
 
 export const contact = {

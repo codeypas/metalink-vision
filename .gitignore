@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original source of public/videos/metalink-demo.mp4 (kept locally, not committed twice)
+metalink video.mp4

@@ -23,7 +23,7 @@ const split = (i) =>
 <template>
   <section id="features" class="bg-teal-50/60 section-y">
     <div class="container-x">
-      <SectionHeading title="Why Choose METALINK VISION?" />
+      <SectionHeading eyebrow="Why teams choose us" title="Why Choose METALINK VISION?" />
 
       <motion.ul
         :variants="stagger"
@@ -36,7 +36,7 @@ const split = (i) =>
           v-for="(f, i) in features"
           :key="f.title"
           :variants="staggerItem"
-          class="spotlight group overflow-hidden rounded-2xl border border-line bg-white p-5 transition-[translate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5 sm:p-7"
+          class="spotlight group overflow-hidden rounded-3xl border border-line bg-white p-5 transition-[translate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5 sm:p-7"
           :class="span(i)"
           @pointermove="spotlight"
         >

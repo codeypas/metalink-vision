@@ -7,23 +7,23 @@ import Reveal from './Reveal.vue'
 </script>
 
 <template>
-  <section id="results" class="relative overflow-hidden bg-teal-900 section-y text-white">
+  <section id="results" class="relative overflow-hidden bg-[linear-gradient(135deg,#002a33_0%,#00404d_55%,#005463_100%)] section-y text-white">
     <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(50rem_25rem_at_90%_0%,rgb(43_181_196/0.10),transparent)]" />
     <div class="container-x relative">
-      <SectionHeading dark :title="results.title" :text="results.intro" />
+      <SectionHeading dark eyebrow="Results" :title="results.title" :text="results.intro" />
 
       <motion.ul
         :variants="stagger"
         initial="hidden"
         whileInView="show"
         :inViewOptions="{ once: true, margin: '-60px' }"
-        class="mt-7 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 xl:grid-cols-4"
+        class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
         <motion.li
           v-for="r in results.items"
           :key="r.title"
           :variants="staggerItem"
-          class="spotlight spotlight-dark group bg-teal-900 p-6 transition-colors duration-500 hover:bg-teal-800 sm:p-7"
+          class="spotlight spotlight-dark group rounded-3xl border border-white/10 bg-white/[0.05] p-6 backdrop-blur transition-[background-color,border-color,translate] duration-500 hover:-translate-y-1 hover:border-teal-400/40 hover:bg-white/[0.09] sm:p-7"
           @pointermove="spotlight"
         >
           <span class="grid size-10 place-items-center rounded-lg bg-white/10 text-teal-400 transition group-hover:bg-brand-600 group-hover:text-white">

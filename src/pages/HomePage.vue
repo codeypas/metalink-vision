@@ -7,6 +7,7 @@ import Ecosystem from '../components/Ecosystem.vue'
 import HowItWorks from '../components/HowItWorks.vue'
 import Industries from '../components/Industries.vue'
 import Results from '../components/Results.vue'
+import Insights from '../components/Insights.vue'
 import CtaBand from '../components/CtaBand.vue'
 import Contact from '../components/Contact.vue'
 </script>
@@ -21,6 +22,7 @@ import Contact from '../components/Contact.vue'
     <HowItWorks />
     <Industries />
     <Results />
+    <Insights />
     <CtaBand />
     <Contact />
   </div>

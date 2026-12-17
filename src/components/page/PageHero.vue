@@ -71,7 +71,7 @@ const scale = useTransform(scrollYProgress, [0, 0.5], [0.95, 1])
         :animate="{ opacity: 1, y: 0 }"
         :transition="{ duration: 1, delay: 0.5, ease: easeOut }"
       >
-        <div class="overflow-hidden rounded-xl border border-line bg-white shadow-[0_40px_120px_-30px_rgb(0_56_63/0.45)] sm:rounded-2xl">
+        <div class="overflow-hidden rounded-xl border border-line bg-white shadow-[0_40px_120px_-30px_rgb(0_56_63/0.45)] sm:rounded-3xl">
           <div class="flex items-center gap-2 border-b border-line bg-teal-50 px-4 py-2.5">
             <span class="size-2.5 rounded-full bg-[#ff5f57]" />
             <span class="size-2.5 rounded-full bg-[#febc2e]" />

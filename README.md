@@ -12,7 +12,7 @@ This repository is ready to hand over: copy it into a branch of the main codebas
 |---|---|
 | **Stack** | Vue 3 (`<script setup>`), Vue Router 4, Vite 8, Tailwind CSS v4 |
 | **Animation** | Motion for Vue (`motion-v`), Lenis smooth scrolling |
-| **Icons / fonts** | Lucide (`lucide-vue-next`), Inter + Poppins self-hosted via `@fontsource` |
+| **Icons / fonts** | Lucide (`lucide-vue-next`); Playfair Display (headings), Inter (body), Poppins (small UI labels), all self-hosted via `@fontsource` |
 | **Output** | Static files in `dist/` (no server code) |
 | **Node** | `^20.19` or `>=22.12` (required by Vite 8) |
 | **Hosting** | Render static site, see [`render.yaml`](render.yaml) |
@@ -43,7 +43,9 @@ npm run lint       # oxlint
 | `/marketing-ai` | Marketing AI platform | `FeaturePage.vue` + `pages.marketingAi` |
 | `/solutions` | Problems we solve | `FeaturePage.vue` + `pages.solutions` |
 | `/about` | About METALINK VISION | `FeaturePage.vue` + `pages.about` |
-| anything else | "Coming soon" (Pricing, Resources, legal pages) or "Page not found" | `src/pages/ComingSoonPage.vue` |
+| anything else | "Coming soon" (legal pages) or "Page not found" | `src/pages/ComingSoonPage.vue` |
+
+The main menu has no links to unbuilt pages: **Insights** opens the MetaLink blog. Pricing is not linked until that page exists.
 
 ### Home page sections (in order)
 
@@ -51,12 +53,13 @@ npm run lint       # oxlint
 |---|---|---|
 | Hero | `Hero.vue` (+ `HeroEngine`, `HeroFlowCard`, `HeroTicker`) | Headline, CTAs, and an animated diagram around the **MetaLink Vision Platform** hub (logo mark). The six cards are the Features-menu items (`featureMenu` in `pages.js`) and link to their pages. A live ticker under the hub cycles the AI features at work (`heroFlow.tasks` in `content.js`). Side-by-side from 1280px, stacked below. |
 | Less manual work | `Trusted.vue` | Copy + benefits on the left; "Today: five tools" vs "One platform" before/after on the right. |
-| Demo video | `VideoShowcase.vue` | Poster + play button; loads the video only on click. |
+| Demo video | `VideoShowcase.vue` | Product walkthrough (`public/videos/metalink-demo.mp4`, 6:45, ~65 MB) with its opening frame as the cover (`public/images/demo-poster.jpg`). Downloads only when the visitor presses play. |
 | Why choose | `Features.vue` | Feature cards. |
 | Ecosystem | `Ecosystem.vue` | Tabs that auto-advance every 6 s until clicked. |
 | How it works | `HowItWorks.vue` | Steps with a timeline that fills on scroll. |
 | Industries | `Industries.vue` | Industry cards. |
-| Results | `Results.vue` | Outcome cards on dark teal. |
+| Results | `Results.vue` | Outcome cards as glass panels on a dark teal gradient. |
+| Insights | `Insights.vue` | Three CRM articles from the MetaLink blog (`insights` in `content.js`, images in `public/images/insights/`); links open metalink.blog in a new tab. |
 | Closing banner | `CtaBand.vue` | Coral-red CTA band (also used on Features pages). |
 | Contact | `Contact.vue` | Demo / sales request form (see **Before launch**). |
 
@@ -86,8 +89,10 @@ src/
 ### Conventions
 
 - **Copy lives in data files, not components.** Change text in `src/data/content.js` (home) or `src/data/pages.js` (feature pages); components only handle layout and animation.
-- **Brand colours** are tokens in `src/index.css` (`@theme`): deep teal `teal-900 #00404d` and logo cyan `brand-400 #00c2d1`, with `brand-600 #007a86` for buttons (white text passes WCAG AA). Use the tokens, not hex values.
-- **Links**: use `AppLink.vue`. It routes internal pages without a reload, leaves `#anchors` and `mailto:` as normal links, and on the not-found page sends `#contact` to `/#contact`.
+- **Design language** follows the MetaLink blog (metalink.blog/insight): serif headlines, pill buttons, small coral section labels (`eyebrow` utility), rounded-3xl cards, generous spacing; colours stay MetaLink teal/cyan.
+- **Brand colours** are tokens in `src/index.css` (`@theme`): deep teal `teal-900 #00404d`, logo cyan `brand-400 #00c2d1`, `brand-600 #007a86`, and coral accent `coral-600 #c2412c`. Use the tokens, not hex values.
+- **Paragraphs are left-aligned** site-wide (no justification or hyphenation) for readability.
+- **Links**: use `AppLink.vue`. It routes internal pages without a reload, leaves `#anchors` and `mailto:` as normal links, opens external `https://` links (the blog) in a new tab, and on the not-found page sends `#contact` to `/#contact`.
 - **Scrolling** goes through `scrollToTarget()` in `composables/motion.js` so it works with Lenis and the fixed header.
 - **Motion** respects the visitor's "reduce motion" setting site-wide (`MotionConfig` in `App.vue` + CSS media query).
 - **Adding a feature page**: add an object to `pages.js` (`meta`, `hero`, `sections`, `cta`, `interest`), export it in `pages`, and add one `page('/url', 'key')` line in `router.js`.
@@ -118,9 +123,9 @@ On another host, the same rules apply: build with `npm run build`, serve `dist/`
 
 1. **Connect the contact form.** `src/components/Contact.vue` (`onSubmit`, marked `TODO`) currently fakes a 700 ms delay and shows "Thank you". POST the form data to the CRM lead endpoint. The server must validate every field again and rate-limit; the browser only checks lengths and a honeypot (`website` field).
    If the endpoint is on another domain, add it to `connect-src` (and `form-action` if posting directly) in the CSP in `vite.config.js`.
-2. **Replace the demo video.** `DEMO_VIDEO_URL` in `src/data/content.js` points to a public Google sample clip as a placeholder. Use the real product walkthrough and update `media-src` in the CSP if it is hosted elsewhere.
+2. **Consider hosting the demo video on a CDN.** The real walkthrough is in `public/videos/` (~65 MB, under GitHub's 100 MB limit). It works as is; for faster starts, a video host or CDN is better. If moved, update `DEMO_VIDEO_URL` in `src/data/content.js` and `media-src` in the CSP (`vite.config.js`).
 3. **Build the legal pages.** Privacy Policy, Cookie Policy, Terms, DPA, etc. currently show "Coming soon". The contact form's consent checkbox and the cookie banner link to them.
-4. **Pricing and Resources pages** also show "Coming soon".
+4. **Pricing page** is not built and not linked from the menu; add it to `router.js` and the nav when ready.
 5. **Analytics / marketing tags.** None are loaded. The cookie banner stores consent in `localStorage` (`mlv-cookie-consent`: `{ functional, analytics, marketing, version, at }`) and treats Global Privacy Control as a refusal of analytics and marketing. Load any tag only after checking that value, and add its domains to the CSP.
 6. **Remove `react-version-backup.tar.gz`** (source of the earlier React version) once it is no longer needed.
 

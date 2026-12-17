@@ -8,6 +8,9 @@ import '@fontsource/inter/600.css'
 import '@fontsource/poppins/500.css'
 import '@fontsource/poppins/600.css'
 import '@fontsource/poppins/700.css'
+import '@fontsource/playfair-display/600.css'
+import '@fontsource/playfair-display/700.css'
+import '@fontsource/playfair-display/700-italic.css'
 import './index.css'
 
 createApp(App).use(router).mount('#root')

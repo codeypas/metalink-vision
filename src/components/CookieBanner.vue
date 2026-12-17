@@ -62,7 +62,7 @@ function save(value) {
       v-if="show"
       role="dialog"
       aria-label="Cookies on this site"
-      class="fixed inset-x-3 bottom-3 z-[60] max-h-[80dvh] overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-2xl shadow-teal-900/15 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-sm"
+      class="fixed inset-x-3 bottom-3 z-[60] max-h-[80dvh] overflow-y-auto rounded-3xl border border-line bg-white p-5 shadow-2xl shadow-teal-900/15 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-sm"
       :initial="{ opacity: 0, y: 24 }"
       :animate="{ opacity: 1, y: 0 }"
       :exit="{ opacity: 0, y: 24 }"

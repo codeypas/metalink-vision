@@ -16,7 +16,8 @@ const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
     <div class="container-x grid gap-7 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-5">
         <Reveal class="lg:sticky lg:top-32">
-          <h2 class="text-[1.85rem] leading-tight font-semibold tracking-tight text-teal-900 sm:text-4xl lg:text-[2.6rem]">
+          <p class="eyebrow">How it works</p>
+          <h2 class="mt-3 text-[2rem] leading-[1.1] font-semibold text-teal-900 sm:text-[2.6rem] lg:text-[3rem]">
             How METALINK VISION Works
           </h2>
           <a href="#contact" class="btn-primary group mt-5">
@@ -37,10 +38,10 @@ const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
         <li v-for="(s, i) in steps" :key="s.title" class="relative pb-4 pl-16 last:pb-0 sm:pb-5">
           <span
             aria-hidden="true"
-            class="absolute top-4 left-0 grid size-11 place-items-center rounded-full border-4 border-teal-50 bg-teal-900 font-display text-sm font-semibold text-white"
+            class="absolute top-4 left-0 grid size-11 place-items-center rounded-full border-4 border-teal-50 bg-teal-900 font-ui text-sm font-semibold text-white"
           >{{ i + 1 }}</span>
           <Reveal :delay="0.05">
-            <div class="rounded-2xl border border-line bg-white p-5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1 hover:shadow-lg hover:shadow-teal-900/5 sm:p-6">
+            <div class="rounded-3xl border border-line bg-white p-5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1 hover:shadow-lg hover:shadow-teal-900/5 sm:p-6">
               <h3 class="text-lg font-semibold text-teal-900"><span class="sr-only">{{ i + 1 }}. </span>{{ s.title }}</h3>
               <p class="mt-1.5 text-[15px] leading-7 text-muted">{{ s.text }}</p>
             </div>

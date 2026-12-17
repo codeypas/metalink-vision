@@ -27,11 +27,11 @@ const pad = (i) => String(i + 1).padStart(2, '0')
     >
       <span
         aria-hidden="true"
-        class="absolute top-3 left-0 grid size-8 place-items-center rounded-full border-4 border-teal-50 font-display text-[11px] font-semibold"
+        class="absolute top-3 left-0 grid size-8 place-items-center rounded-full border-4 border-teal-50 font-ui text-[11px] font-semibold"
         :class="i === items.length - 1 ? 'bg-brand-600 text-white' : 'bg-teal-900 text-white'"
       >{{ pad(i) }}</span>
       <div class="rounded-xl border border-line bg-white px-4 py-3 transition-[border-color,box-shadow] duration-300 hover:border-teal-400/60 hover:shadow-md hover:shadow-teal-900/5">
-        <h4 class="font-display text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase">{{ s.title }}</h4>
+        <h4 class="font-ui text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase">{{ s.title }}</h4>
         <p class="mt-0.5 text-[15px] text-ink">{{ s.text }}</p>
       </div>
     </motion.li>

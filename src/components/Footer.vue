@@ -14,14 +14,13 @@ const columns = [
       { label: 'AI Sales Intelligence', href: '/ai-sales-intelligence' },
       { label: 'Marketing AI', href: '/marketing-ai' },
       { label: 'Solutions', href: '/solutions' },
-      { label: 'Pricing', href: '/pricing' },
     ],
   },
   {
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Resources', href: '/resources' },
+      { label: 'Insights blog', href: 'https://metalink.blog/insight' },
       { label: 'Contact', href: '#contact' },
       { label: 'info@metalink.vision', href: 'mailto:info@metalink.vision', mail: true },
       { label: 'support@metalink.vision', href: 'mailto:support@metalink.vision', mail: true },
@@ -55,7 +54,7 @@ const openCookieSettings = () => window.dispatchEvent(new Event('mlv:cookie-sett
 </script>
 
 <template>
-  <footer class="relative overflow-hidden bg-teal-900 text-white">
+  <footer class="relative overflow-hidden bg-teal-950 text-white">
     <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(40rem_20rem_at_0%_0%,rgb(43_181_196/0.12),transparent)]" />
 
     <div class="container-x relative pt-12 pb-8 sm:pt-14">
@@ -64,7 +63,7 @@ const openCookieSettings = () => window.dispatchEvent(new Event('mlv:cookie-sett
         <Reveal class="lg:col-span-4">
           <AppLink to="/" aria-label="METALINK VISION home" class="inline-flex items-center gap-2">
             <img src="/images/logo-mark.png" alt="" class="h-11 w-16 object-cover object-center" />
-            <span class="font-display text-xl font-semibold tracking-wide">METALINK <span class="text-teal-400">VISION</span></span>
+            <span class="font-ui text-xl font-semibold tracking-wide">METALINK <span class="text-teal-400">VISION</span></span>
           </AppLink>
           <p class="mt-4 max-w-sm text-sm leading-6 text-white/70">
             Smarter CRM. Clearer Vision. One platform for lead capture, AI qualification, omnichannel follow-up, pipeline and revenue reporting.

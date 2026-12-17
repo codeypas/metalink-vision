@@ -67,7 +67,7 @@ const proofIcons = [
         <span class="block">{{ hero.titleLine1 }}</span>
         <span class="block">
           {{ hero.titleStart }}
-          <span class="bg-gradient-to-r from-brand-600 to-[#0096a3] bg-clip-text text-transparent">{{ hero.titleHighlight }}</span>
+          <span class="bg-gradient-to-r from-brand-600 to-[#0096a3] bg-clip-text pr-1 text-transparent italic">{{ hero.titleHighlight }}</span>
         </span>
       </motion.h1>
 

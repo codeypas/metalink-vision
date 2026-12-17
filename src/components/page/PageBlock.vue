@@ -100,7 +100,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
   <!-- Checklist card -->
   <motion.div
     v-else-if="b.type === 'checklist'"
-    class="rounded-2xl border p-5 sm:p-6"
+    class="rounded-3xl border p-5 sm:p-6"
     :class="panel"
     :initial="{ opacity: 0, y: 24 }"
     :whileInView="{ opacity: 1, y: 0 }"
@@ -164,7 +164,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
     <motion.ul class="grid gap-4" :class="cardGrid.cls" :variants="stagger" initial="hidden" whileInView="show" :inViewOptions="inView">
       <motion.li v-for="(c, i) in b.items" :key="c.title" :variants="staggerItem" :class="spanOf(cardGrid, i)" class="h-full">
         <article
-          class="spotlight group h-full rounded-2xl border transition-[translate,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1"
+          class="spotlight group h-full rounded-3xl border transition-[translate,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1"
           :class="[
             dark ? 'spotlight-dark border-white/10 bg-white/[0.04] hover:border-teal-400/40' : 'border-line bg-white hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5',
             b.compact ? 'flex gap-4 p-5' : b.small ? 'p-5' : 'p-5 sm:p-6',
@@ -224,7 +224,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
   </div>
 
   <!-- Lead temperature (HOT / WARM / COLD) -->
-  <div v-else-if="b.type === 'temps'" class="rounded-2xl border border-line bg-white p-5 sm:p-6">
+  <div v-else-if="b.type === 'temps'" class="rounded-3xl border border-line bg-white p-5 sm:p-6">
     <h3 class="text-base font-semibold text-teal-900 sm:text-lg">{{ b.title }}</h3>
     <ul class="mt-4 space-y-3">
       <li v-for="(t, i) in b.items" :key="t.level" class="rounded-xl border border-line p-4 transition-colors duration-300 hover:bg-teal-50/60">
@@ -232,7 +232,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
           <span class="grid size-9 place-items-center rounded-lg" :class="temps[t.level].tone">
             <component :is="temps[t.level].icon" class="size-4.5" aria-hidden="true" />
           </span>
-          <span class="font-display text-sm font-semibold tracking-wide text-teal-900">{{ t.level }}</span>
+          <span class="font-ui text-sm font-semibold tracking-wide text-teal-900">{{ t.level }}</span>
           <span class="ml-auto text-sm text-muted">{{ t.text }}</span>
         </div>
         <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-teal-50" aria-hidden="true">
@@ -262,7 +262,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
     >
       <motion.li v-for="p in b.items" :key="p.from" :variants="staggerItem">
         <!-- Card version -->
-        <div v-if="b.grid" class="group h-full overflow-hidden rounded-2xl border border-line bg-white transition-shadow duration-500 hover:shadow-xl hover:shadow-teal-900/5">
+        <div v-if="b.grid" class="group h-full overflow-hidden rounded-3xl border border-line bg-white transition-shadow duration-500 hover:shadow-xl hover:shadow-teal-900/5">
           <div class="p-4">
             <span class="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">Signal</span>
             <p class="mt-1 !text-left font-medium text-teal-900">{{ p.from }}</p>
@@ -274,7 +274,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
         </div>
         <!-- Row version -->
         <div v-else class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-4 transition-colors duration-300 hover:border-teal-400/60 sm:flex-row sm:items-center sm:gap-4">
-          <span class="shrink-0 font-display text-sm font-semibold text-teal-900 sm:w-28">{{ p.from }}</span>
+          <span class="shrink-0 font-ui text-sm font-semibold text-teal-900 sm:w-28">{{ p.from }}</span>
           <ArrowRight class="hidden size-4 shrink-0 text-brand-600 sm:block" aria-hidden="true" />
           <span class="text-sm text-muted">{{ p.to }}</span>
         </div>
@@ -292,7 +292,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
     class="h-full"
   >
     <!-- AI recommendation -->
-    <div v-if="b.ai" class="relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-teal-800 to-brand-600 p-5 text-white shadow-xl shadow-teal-900/15 sm:p-6">
+    <div v-if="b.ai" class="relative h-full overflow-hidden rounded-3xl bg-gradient-to-br from-teal-900 via-teal-800 to-brand-600 p-5 text-white shadow-xl shadow-teal-900/15 sm:p-6">
       <div aria-hidden="true" class="absolute -right-10 -bottom-16 size-48 rounded-full bg-teal-400/20 blur-2xl" />
       <span class="relative inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-teal-400 ring-1 ring-white/15">
         <Sparkles class="size-3.5" aria-hidden="true" />{{ b.label }}
@@ -301,7 +301,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
       <p v-if="b.text" class="relative mt-3 text-sm leading-6 text-white/75">{{ b.text }}</p>
     </div>
     <!-- Quote -->
-    <figure v-else-if="b.quote" class="relative h-full rounded-2xl border border-line bg-white p-6 sm:p-8">
+    <figure v-else-if="b.quote" class="relative h-full rounded-3xl border border-line bg-white p-6 sm:p-8">
       <Quote class="size-8 text-brand-400" aria-hidden="true" />
       <figcaption class="mt-4 text-sm font-semibold text-brand-600">{{ b.label }}</figcaption>
       <blockquote class="mt-2 font-display text-xl leading-snug font-semibold text-teal-900 sm:text-2xl">{{ b.title }}</blockquote>
@@ -323,13 +323,13 @@ const pad = (i) => String(i + 1).padStart(2, '0')
   <!-- Problem → solution cards -->
   <motion.ul v-else-if="b.type === 'problems'" class="grid gap-4 sm:gap-5" :class="problemGrid.cls" :variants="stagger" initial="hidden" whileInView="show" :inViewOptions="inView">
     <motion.li v-for="(p, i) in b.items" :key="p.title" :variants="staggerItem" :class="spanOf(problemGrid, i)">
-      <article class="spotlight group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[translate,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5" @pointermove="spotlight">
+      <article class="spotlight group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-[translate,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5" @pointermove="spotlight">
         <div class="flex-1 p-5 sm:p-6">
           <div class="flex items-center justify-between">
             <span class="grid size-10 place-items-center rounded-xl bg-teal-50 text-teal-900 transition-colors duration-500 group-hover:bg-teal-900 group-hover:text-white">
               <component :is="p.icon" class="size-5" aria-hidden="true" />
             </span>
-            <span class="font-display text-sm font-semibold text-teal-600/40">{{ pad(i) }}</span>
+            <span class="font-ui text-sm font-semibold text-teal-600/40">{{ pad(i) }}</span>
           </div>
           <h3 class="mt-4 text-base font-semibold text-teal-900 sm:text-lg">{{ p.title }}</h3>
           <p class="mt-1.5 text-sm leading-6 text-muted" :class="p.text.length < 90 ? '!text-left' : ''">{{ p.text }}</p>
@@ -357,7 +357,7 @@ const pad = (i) => String(i + 1).padStart(2, '0')
     <motion.div
       v-for="(col, ci) in b.columns"
       :key="col.title"
-      class="rounded-2xl p-5 sm:p-6"
+      class="rounded-3xl p-5 sm:p-6"
       :class="ci === 0 ? 'border border-white/10 bg-white/[0.04]' : 'bg-white text-teal-900 shadow-xl shadow-black/10'"
       :initial="{ opacity: 0, y: 24 }"
       :whileInView="{ opacity: 1, y: 0 }"

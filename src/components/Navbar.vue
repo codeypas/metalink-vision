@@ -187,7 +187,7 @@ function onLogo() {
         @pointerenter="openMenu(menu)"
       >
         <div class="container-x pt-2">
-          <div class="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-line bg-white shadow-2xl shadow-teal-900/10">
+          <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-white shadow-2xl shadow-teal-900/10">
             <AnimatePresence mode="wait" :initial="false">
               <motion.div
                 :key="menu"
@@ -282,7 +282,7 @@ function onLogo() {
             <template v-if="item.menu">
               <button
                 type="button"
-                class="flex w-full items-center justify-between py-4 font-display text-lg font-medium"
+                class="flex w-full items-center justify-between py-4 font-ui text-lg font-medium"
                 :class="isCurrent(item) ? 'text-brand-600' : 'text-teal-900'"
                 :aria-expanded="mobileSub === item.menu"
                 @click="mobileSub = mobileSub === item.menu ? null : item.menu"
@@ -322,7 +322,7 @@ function onLogo() {
             <AppLink
               v-else
               :to="item.href"
-              class="flex items-center gap-2 py-4 font-display text-lg font-medium"
+              class="flex items-center gap-2 py-4 font-ui text-lg font-medium"
               :class="isCurrent(item) ? 'text-brand-600' : 'text-teal-900'"
               @click="open = false"
             >
