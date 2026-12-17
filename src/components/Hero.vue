@@ -7,6 +7,7 @@ import Magnetic from './Magnetic.vue'
 import AppLink from './AppLink.vue'
 import HeroFlowCard from './HeroFlowCard.vue'
 import HeroEngine from './HeroEngine.vue'
+import HeroTicker from './HeroTicker.vue'
 
 // Desktop diagram is drawn in a 1000 x 360 box; the HTML cards and SVG lines share it,
 // so the box keeps that aspect ratio and nothing stretches.
@@ -96,15 +97,13 @@ const proofIcons = [
         </motion.div>
 
         <!-- Hub + labels -->
-        <span class="absolute top-0 left-1/2 -translate-x-1/2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase shadow-xs">
-          {{ heroFlow.top }}
+        <span class="absolute top-0 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-xs font-semibold text-teal-900 shadow-xs">
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_rgb(0_194_209)]" />{{ heroFlow.hub }}
         </span>
         <div class="absolute top-1/2 left-1/2 aspect-square w-[19%] -translate-x-1/2 -translate-y-1/2">
           <HeroEngine />
         </div>
-        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase shadow-xs">
-          {{ heroFlow.bottom }}
-        </span>
+        <HeroTicker :tasks="heroFlow.tasks" class="absolute bottom-0 left-1/2 -translate-x-1/2" />
 
         <!-- Connectors (above the hub so the ports sit on its ring) -->
         <svg aria-hidden="true" viewBox="0 0 1000 360" class="pointer-events-none absolute inset-0 z-10 size-full overflow-visible" fill="none">
@@ -183,9 +182,11 @@ const proofIcons = [
         </ul>
         <div class="flex flex-col items-center">
           <span aria-hidden="true" class="h-8 w-0.5 bg-gradient-to-b from-teal-900 to-brand-600" />
-          <span class="rounded-full border border-line bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase">{{ heroFlow.top }}</span>
+          <span class=" inline-flex items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-xs font-semibold text-teal-900 shadow-xs">
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_rgb(0_194_209)]" />{{ heroFlow.hub }}
+        </span>
           <div class="my-6 size-40"><HeroEngine /></div>
-          <span class="rounded-full border border-line bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase">{{ heroFlow.bottom }}</span>
+          <HeroTicker :tasks="heroFlow.tasks" />
           <span aria-hidden="true" class="h-8 w-0.5 bg-gradient-to-b from-brand-600 to-brand-400" />
         </div>
         <ul class="grid gap-3 sm:grid-cols-3">

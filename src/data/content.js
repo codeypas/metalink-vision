@@ -33,27 +33,38 @@ export const hero = {
   proof: 'Websites, ads, WhatsApp, email, SMS and calls in one place',
 }
 
-// Hero diagram: where leads come from -> the AI engine -> what you get.
+// Hero diagram: where leads come from -> MetaLink AI -> what you get.
 export const heroFlow = {
-  top: 'Automate',
-  bottom: 'Optimise',
+  hub: 'MetaLink AI',
+  // Rotates under the hub to show the AI at work.
+  tasks: ['Scoring a new lead', 'Routing it to the right rep', 'Sending a WhatsApp follow-up', 'Updating your forecast'],
   inputs: [
-    { icon: Globe, title: 'Website & Ads', sub: 'Capture & track', tone: 'from-teal-900 to-teal-600' },
-    { icon: MessagesSquare, title: 'WhatsApp, Email & SMS', sub: 'Send & engage', tone: 'from-brand-600 to-brand-400' },
-    { icon: PhoneCall, title: 'Calls & Social', sub: 'Attract & convert', tone: 'from-teal-600 to-teal-400' },
+    { icon: Globe, title: 'Website & Ads', sub: 'Forms, landing pages, ad clicks', tone: 'from-teal-900 to-teal-600' },
+    { icon: MessagesSquare, title: 'WhatsApp, Email & SMS', sub: 'Every message in one inbox', tone: 'from-brand-600 to-brand-400' },
+    { icon: PhoneCall, title: 'Calls & Social', sub: 'Calls logged, DMs captured', tone: 'from-teal-600 to-teal-400' },
   ],
   outputs: [
-    { icon: Target, title: 'Qualified Leads', sub: 'Score & prioritise', tone: 'from-brand-600 to-brand-400' },
-    { icon: Send, title: 'Smart Follow-ups', sub: 'Nurture & engage', tone: 'from-teal-900 to-teal-600' },
-    { icon: TrendingUp, title: 'Revenue Growth', sub: 'Analyse & scale', tone: 'from-[#c2412c] to-[#e0664f]' },
+    { icon: Target, title: 'Qualified Leads', sub: 'Hot, warm or cold, instantly', tone: 'from-brand-600 to-brand-400' },
+    { icon: Send, title: 'Smart Follow-ups', sub: 'Right message, right channel', tone: 'from-teal-900 to-teal-600' },
+    { icon: TrendingUp, title: 'Revenue Growth', sub: 'Live pipeline and forecast', tone: 'from-[#c2412c] to-[#e0664f]' },
   ],
 }
 
 export const trusted = {
+  eyebrow: 'Why METALINK VISION',
   title: 'Grow your business with less manual work',
-  paragraphs: [
-    'METALINK VISION helps businesses cut down on manual work and get more out of every conversation with a customer. Finding leads, talking to customers, understanding your sales and tracking revenue all happen in one place, so nothing gets lost between tools.',
-    'It brings together a CRM, marketing automation, messaging on every channel, reports and AI suggestions. Your team works faster, sees exactly where every deal stands, and spends less time on repetitive tasks, so you can grow without adding more admin.',
+  text: 'Finding leads, talking to customers, understanding your sales and tracking revenue all happen in one place, so nothing slips between tools.',
+  points: [
+    'Your team works faster, with less repetitive admin',
+    'See exactly where every deal stands',
+    'CRM, automation, messaging, reports and AI together',
+  ],
+  before: ['Spreadsheets', 'Separate inbox', 'Email tool', 'WhatsApp on staff phones', 'Reporting sheets'],
+  pillars: [
+    { icon: Magnet, title: 'Find leads' },
+    { icon: MessagesSquare, title: 'Talk to customers' },
+    { icon: ChartNoAxesCombined, title: 'Understand sales' },
+    { icon: TrendingUp, title: 'Track revenue' },
   ],
 }
 
