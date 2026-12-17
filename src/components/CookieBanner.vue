@@ -27,6 +27,7 @@ let timer
 
 // Footer "Cookie settings" reopens the banner with the saved choices.
 function openSettings() {
+  clearTimeout(timer) // don't let the first-visit timer pop it open again after this is saved
   try {
     const saved = JSON.parse(store.get(KEY) || '{}')
     Object.assign(prefs, { functional: !!saved.functional, analytics: !!saved.analytics, marketing: !!saved.marketing })
@@ -48,7 +49,9 @@ onBeforeUnmount(() => {
 
 const all = (v) => ({ functional: v, analytics: v, marketing: v })
 function save(value) {
-  store.set(KEY, JSON.stringify({ ...value, version: '2026-11-17', at: Date.now() }))
+  // Global Privacy Control is a legal opt-out: it overrides "Accept all" for analytics and marketing.
+  const choice = gpc ? { ...value, analytics: false, marketing: false } : value
+  store.set(KEY, JSON.stringify({ ...choice, version: '2026-11-17', at: Date.now() }))
   show.value = false
 }
 </script>
@@ -80,7 +83,13 @@ function save(value) {
         </li>
         <li v-for="o in optional" :key="o.id" class="flex items-start justify-between gap-4 text-sm">
           <label :for="`ck-${o.id}`"><span class="font-medium text-teal-900">{{ o.label }}</span><span class="block text-xs text-muted">{{ o.text }}</span></label>
-          <input :id="`ck-${o.id}`" v-model="prefs[o.id]" type="checkbox" class="mt-1 size-4 accent-teal-900" />
+          <input
+            :id="`ck-${o.id}`"
+            v-model="prefs[o.id]"
+            type="checkbox"
+            :disabled="gpc && o.id !== 'functional'"
+            class="mt-1 size-4 accent-teal-900 disabled:opacity-50"
+          />
         </li>
       </ul>
 

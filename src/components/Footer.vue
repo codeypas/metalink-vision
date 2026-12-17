@@ -70,10 +70,10 @@ const openCookieSettings = () => window.dispatchEvent(new Event('mlv:cookie-sett
             Smarter CRM. Clearer Vision. One platform for lead capture, AI qualification, omnichannel follow-up, pipeline and revenue reporting.
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <a href="#contact" class="btn-primary group py-2.5">
+            <AppLink to="#contact" class="btn-primary group py-2.5">
               Book a free demo <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-            </a>
-            <a href="#contact" class="btn-ghost-dark py-2.5">Talk to sales</a>
+            </AppLink>
+            <AppLink to="#contact" class="btn-ghost-dark py-2.5">Talk to sales</AppLink>
           </div>
           <!-- On phones the emails sit here, where they fit on one line. -->
           <ul class="mt-6 space-y-1 sm:hidden">

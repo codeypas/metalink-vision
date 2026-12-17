@@ -146,8 +146,8 @@ function onLogo() {
       </nav>
 
       <div class="hidden items-center gap-2 xl:flex" @pointerenter="scheduleClose">
-        <a href="#contact" class="btn-secondary py-2.5">Book a free demo</a>
-        <a href="#contact" class="btn-primary py-2.5">Talk to sales</a>
+        <AppLink to="#contact" class="btn-secondary py-2.5">Book a free demo</AppLink>
+        <AppLink to="#contact" class="btn-primary py-2.5">Talk to sales</AppLink>
       </div>
 
       <!-- Mobile toggle -->
@@ -207,7 +207,7 @@ function onLogo() {
                       {{ featureMenu.overview.label }}
                       <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                     </AppLink>
-                    <a href="#contact" class="btn relative mt-6 bg-white text-teal-900 hover:bg-brand-50" @click="close">Book a free demo</a>
+                    <AppLink to="#contact" class="btn relative mt-6 bg-white text-teal-900 hover:bg-brand-50" @click="close">Book a free demo</AppLink>
                   </div>
                   <div class="p-4">
                     <ul class="grid grid-cols-3 gap-1">
@@ -246,7 +246,7 @@ function onLogo() {
                         <span class="block text-sm font-semibold text-teal-900">{{ x.title }}</span>
                         <span class="block text-xs text-muted">{{ x.text }}</span>
                       </AppLink>
-                      <a href="#contact" class="btn-primary ml-auto py-2.5" @click="close">Talk to sales</a>
+                      <AppLink to="#contact" class="btn-primary ml-auto py-2.5" @click="close">Talk to sales</AppLink>
                     </div>
                   </div>
                 </div>
@@ -332,8 +332,8 @@ function onLogo() {
           </motion.li>
         </ul>
         <div class="container-x grid gap-3 pb-8">
-          <a href="#contact" class="btn-secondary w-full" @click="open = false">Book a free demo</a>
-          <a href="#contact" class="btn-primary w-full" @click="open = false">Talk to sales</a>
+          <AppLink to="#contact" class="btn-secondary w-full" @click="open = false">Book a free demo</AppLink>
+          <AppLink to="#contact" class="btn-primary w-full" @click="open = false">Talk to sales</AppLink>
         </div>
       </motion.nav>
     </AnimatePresence>

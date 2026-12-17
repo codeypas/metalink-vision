@@ -145,8 +145,8 @@ function reset() {
                 <input type="checkbox" required name="consent" class="mt-0.5 size-4 shrink-0 accent-teal-900" />
                 <span>
                   I agree to be contacted by METALINK VISION about my enquiry, and I have read the
-                  <a href="/privacy" class="font-medium text-teal-900 underline">Privacy Policy</a> and
-                  <a href="/terms" class="font-medium text-teal-900 underline">Terms of Service</a>. <span class="text-red-600">*</span>
+                  <a href="/privacy" target="_blank" rel="noopener" class="font-medium text-teal-900 underline">Privacy Policy</a> and
+                  <a href="/terms" target="_blank" rel="noopener" class="font-medium text-teal-900 underline">Terms of Service</a>. <span class="text-red-600">*</span>
                 </span>
               </label>
 

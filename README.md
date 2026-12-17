@@ -22,7 +22,7 @@ npm run build && npm run preview   # production build at http://localhost:4173
 | `/solutions` | Problems We Solve (sales + marketing) |
 | `/about` | About MetaLink Vision |
 
-Pricing, Resources and the legal pages are not built yet; their links open the home page for now.
+Pricing, Resources and the legal pages are not built yet; their links show a "coming soon" page for now.
 
 **Hosting:** this is a single-page app, so the server must send `index.html` for every path
 (e.g. `/ai-sales`). `npm run dev` and `npm run preview` already do this. On Netlify add a
