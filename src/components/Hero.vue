@@ -96,7 +96,7 @@ const proofIcons = [
       </motion.div>
 
       <!-- Diagram: desktop -->
-      <div class="relative mx-auto mt-14 hidden aspect-[1000/360] max-w-6xl xl:block">
+      <div class="relative mx-auto mt-12 hidden aspect-[1000/360] max-w-6xl xl:block">
         <!-- Input cards -->
         <motion.div
           v-for="(n, i) in inputs"

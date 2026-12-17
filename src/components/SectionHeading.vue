@@ -17,7 +17,7 @@ defineProps({
     </Reveal>
     <Reveal :delay="0.04" :class="eyebrow ? 'mt-3' : ''">
       <h2
-        class="text-[2rem] leading-[1.1] font-semibold sm:text-[2.6rem] lg:text-[3rem]"
+        class="text-[1.75rem] leading-[1.12] font-semibold sm:text-4xl lg:text-[2.6rem]"
         :class="dark ? 'text-white' : 'text-teal-900'"
       >
         {{ title }}

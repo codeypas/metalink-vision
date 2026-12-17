@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './pages/HomePage.vue'
 import FeaturePage from './pages/FeaturePage.vue'
 import ComingSoonPage from './pages/ComingSoonPage.vue'
+import PricingPage from './pages/PricingPage.vue'
+import { pricing } from './data/content'
 import { pages } from './data/pages'
 
 // Home page title/description come from index.html.
@@ -27,7 +29,8 @@ export const router = createRouter({
     page('/marketing-ai', 'marketingAi'),
     page('/solutions', 'solutions'),
     page('/about', 'about'),
-    // Pages not built yet (pricing, resources, legal) and unknown links.
+    { path: '/pricing', component: PricingPage, meta: pricing.meta },
+    // Pages not built yet (legal) and unknown links.
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',

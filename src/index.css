@@ -64,7 +64,7 @@
 
 /* One consistent, compact vertical rhythm for every section */
 @utility section-y {
-  @apply py-14 sm:py-16 lg:py-20;
+  @apply py-12 sm:py-14 lg:py-16;
 }
 
 @utility container-x {

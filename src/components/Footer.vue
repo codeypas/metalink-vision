@@ -14,6 +14,7 @@ const columns = [
       { label: 'AI Sales Intelligence', href: '/ai-sales-intelligence' },
       { label: 'Marketing AI', href: '/marketing-ai' },
       { label: 'Solutions', href: '/solutions' },
+      { label: 'Pricing', href: '/pricing' },
     ],
   },
   {

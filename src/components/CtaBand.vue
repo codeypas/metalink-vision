@@ -16,21 +16,26 @@ const props = defineProps({
 })
 
 const texts = computed(() => [].concat(props.text || []))
+// Title only (home page): one compact row on desktop, title left and buttons right.
+const row = computed(() => !props.label && !texts.value.length && !props.tagline)
 const btns = computed(() =>
   props.buttons.map((b) => (typeof b === 'string' ? { label: b, to: '#contact' } : { to: '#contact', ...b })),
 )
 </script>
 
 <template>
-  <section class="section-y">
+  <section class="py-6 sm:py-8">
     <div class="container-x">
-      <Reveal class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#c2412c] to-[#9c2f1c] px-6 py-10 text-center text-white sm:px-12 sm:py-12">
+      <Reveal
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-coral-600 to-coral-700 px-6 py-8 text-center text-white sm:px-10"
+        :class="row ? 'lg:flex lg:items-center lg:justify-between lg:gap-8 lg:py-9 lg:text-left' : 'sm:py-10'"
+      >
         <div aria-hidden="true" class="absolute -top-24 -left-24 size-72 rounded-full bg-white/10 blur-3xl" />
         <p v-if="label" class="relative font-display text-lg font-medium text-white/85 sm:text-xl">{{ label }}</p>
-        <h2 class="relative mx-auto max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl" :class="label ? 'mt-2' : ''">{{ title }}</h2>
-        <p v-for="(t, i) in texts" :key="i" class="relative mx-auto mt-4 max-w-2xl text-base leading-7 text-white/80 sm:text-lg">{{ t }}</p>
+        <h2 class="relative mx-auto max-w-3xl text-[1.65rem] leading-tight font-semibold sm:text-3xl lg:text-[2.25rem]" :class="[label ? 'mt-2' : '', row ? 'lg:mx-0' : '']">{{ title }}</h2>
+        <p v-for="(t, i) in texts" :key="i" class="relative mx-auto mt-3 max-w-2xl text-base leading-7 text-white/80">{{ t }}</p>
         <p v-if="tagline" class="relative mt-5 font-ui text-sm font-semibold tracking-wide text-white/90 sm:text-base">{{ tagline }}</p>
-        <div class="relative mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+        <div class="relative mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap" :class="row ? 'lg:mt-0 lg:shrink-0' : ''">
           <template v-for="(b, i) in btns" :key="b.label">
             <Magnetic v-if="i === 0">
               <AppLink :to="b.to" class="btn group w-full bg-white px-6 py-3.5 text-[#9c2f1c] hover:bg-[#fbe4df] sm:w-auto">

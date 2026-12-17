@@ -18,6 +18,7 @@ export const nav = [
   { label: 'Home', href: '/', match: ['/'] },
   { label: 'Features', href: '/features', menu: 'features', match: ['/features', '/ai-sales', '/ai-sales-intelligence', '/marketing-ai'] },
   { label: 'Solutions', href: '/solutions', match: ['/solutions'] },
+  { label: 'Pricing', href: '/pricing', match: ['/pricing'] },
   { label: 'Insights', href: 'https://metalink.blog/insight' },
   { label: 'About', href: '/about', match: ['/about'] },
   { label: 'Contact', href: '#contact' },
@@ -156,11 +157,37 @@ export const contact = {
   text: 'Share your details once. We create a lead in MetaLink Vision CRM, qualify it with AI, assign a specialist, and follow up with next steps.',
   details: [
     { label: 'Company', value: 'MetaLink Vision Limited' },
-    { label: 'Company Number', value: '17330389' },
     { label: 'Email', value: 'info@metalink.vision', href: 'mailto:info@metalink.vision' },
     { label: 'Support', value: 'support@metalink.vision', href: 'mailto:support@metalink.vision' },
     { label: 'Location', value: 'Norwich, United Kingdom' },
   ],
   countries: ['India', 'United Arab Emirates', 'United States', 'United Kingdom', 'Singapore', 'Australia', 'Canada', 'Saudi Arabia', 'Other'],
   products: ['Full platform overview', 'AI Sales CRM', 'AI Sales Intelligence', 'Marketing AI'],
+}
+
+// Pricing page (same plans and wording as metalink.vision/pricing).
+export const pricing = {
+  meta: {
+    title: 'Pricing — MetaLink Vision AI CRM & Marketing Platform',
+    description: 'Choose a MetaLink Vision plan that fits your team. Talk to sales about CRM, Marketing AI, and Sales Intelligence.',
+  },
+  titleStart: 'Plans built for growing',
+  titleHighlight: 'revenue teams',
+  text: 'Starter, Growth, and Scale. Tell us how you work and we will recommend the right fit. Price on request.',
+  features: [
+    'Lead and contact capture',
+    'Pipeline visibility',
+    'AI lead qualification',
+    'Email, WhatsApp and SMS follow-up',
+    'Marketing journeys',
+    'Sales intelligence and forecasting',
+    'Integrations agreed at setup',
+    'Guided onboarding',
+  ],
+  // `includes` lists the indexes of `features` each plan has.
+  plans: [
+    { name: 'Starter', text: 'For small teams capturing leads and running first follow-ups.', includes: [0, 1, 7] },
+    { name: 'Growth', text: 'For teams that need qualification, automation, and pipeline visibility.', includes: [0, 1, 2, 3, 4, 7], featured: 'Most teams start here' },
+    { name: 'Scale', text: 'For organisations that want intelligence, integrations, and onboarding with our team.', includes: [0, 1, 2, 3, 4, 5, 6, 7] },
+  ],
 }

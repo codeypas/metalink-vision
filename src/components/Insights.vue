@@ -26,7 +26,7 @@ import Reveal from './Reveal.vue'
         initial="hidden"
         whileInView="show"
         :inViewOptions="{ once: true, margin: '-60px' }"
-        class="mt-10 grid gap-5 md:grid-cols-3"
+        class="mt-8 grid gap-5 md:grid-cols-3"
       >
         <motion.li v-for="a in insights.items" :key="a.href" :variants="staggerItem">
           <AppLink

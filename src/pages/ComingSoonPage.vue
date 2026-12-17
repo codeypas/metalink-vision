@@ -1,5 +1,5 @@
 <script setup>
-// Shown for pages that are not built yet (Pricing, Resources, legal pages) and for unknown links,
+// Shown for pages that are not built yet (legal pages) and for unknown links,
 // instead of silently sending visitors to the home page.
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
@@ -10,7 +10,7 @@ import AppLink from '../components/AppLink.vue'
 
 const route = useRoute()
 const known = {
-  pricing: 'Pricing', resources: 'Resources', privacy: 'Privacy Policy', cookies: 'Cookie Policy',
+  privacy: 'Privacy Policy', cookies: 'Cookie Policy',
   terms: 'Terms of Service', 'acceptable-use': 'Acceptable Use', dpa: 'Data Processing Agreement',
   security: 'Security', 'data-protection': 'Data protection', integrations: 'Integrations',
 }

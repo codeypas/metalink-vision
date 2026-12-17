@@ -43,9 +43,10 @@ npm run lint       # oxlint
 | `/marketing-ai` | Marketing AI platform | `FeaturePage.vue` + `pages.marketingAi` |
 | `/solutions` | Problems we solve | `FeaturePage.vue` + `pages.solutions` |
 | `/about` | About METALINK VISION | `FeaturePage.vue` + `pages.about` |
+| `/pricing` | Starter, Growth and Scale plans (price on request) with a feature comparison and the contact form | `PricingPage.vue` + `pricing` in `content.js` |
 | anything else | "Coming soon" (legal pages) or "Page not found" | `src/pages/ComingSoonPage.vue` |
 
-The main menu has no links to unbuilt pages: **Insights** opens the MetaLink blog. Pricing is not linked until that page exists.
+The main menu has no links to unbuilt pages. **Insights** opens the MetaLink blog in a new tab.
 
 ### Home page sections (in order)
 
@@ -53,7 +54,7 @@ The main menu has no links to unbuilt pages: **Insights** opens the MetaLink blo
 |---|---|---|
 | Hero | `Hero.vue` (+ `HeroEngine`, `HeroFlowCard`, `HeroTicker`) | Headline, CTAs, and an animated diagram around the **MetaLink Vision Platform** hub (logo mark). The six cards are the Features-menu items (`featureMenu` in `pages.js`) and link to their pages. A live ticker under the hub cycles the AI features at work (`heroFlow.tasks` in `content.js`). Side-by-side from 1280px, stacked below. |
 | Less manual work | `Trusted.vue` | Copy + benefits on the left; "Today: five tools" vs "One platform" before/after on the right. |
-| Demo video | `VideoShowcase.vue` | Product walkthrough (`public/videos/metalink-demo.mp4`, 6:45, ~65 MB) with its opening frame as the cover (`public/images/demo-poster.jpg`). Downloads only when the visitor presses play. |
+| Demo video | `VideoShowcase.vue` | Product walkthrough (`public/videos/metalink-demo.mp4`, 6:45, ~65 MB) with its opening frame as the cover (`public/images/demo-poster.jpg`). Starts playing muted when at least 60% of it is on screen and pauses when it scrolls away above or below (or the tab is hidden). "Tap for sound" unmutes. If the visitor pauses it, it stays paused until they scroll away and back. No autoplay with reduced motion or data saver on: a play button is shown instead, and nothing downloads until then. |
 | Why choose | `Features.vue` | Feature cards. |
 | Ecosystem | `Ecosystem.vue` | Tabs that auto-advance every 6 s until clicked. |
 | How it works | `HowItWorks.vue` | Steps with a timeline that fills on scroll. |
@@ -125,9 +126,8 @@ On another host, the same rules apply: build with `npm run build`, serve `dist/`
    If the endpoint is on another domain, add it to `connect-src` (and `form-action` if posting directly) in the CSP in `vite.config.js`.
 2. **Consider hosting the demo video on a CDN.** The real walkthrough is in `public/videos/` (~65 MB, under GitHub's 100 MB limit). It works as is; for faster starts, a video host or CDN is better. If moved, update `DEMO_VIDEO_URL` in `src/data/content.js` and `media-src` in the CSP (`vite.config.js`).
 3. **Build the legal pages.** Privacy Policy, Cookie Policy, Terms, DPA, etc. currently show "Coming soon". The contact form's consent checkbox and the cookie banner link to them.
-4. **Pricing page** is not built and not linked from the menu; add it to `router.js` and the nav when ready.
+4. **Pricing amounts.** `/pricing` shows "Price on request" for every plan, as the live site does. Add figures in `pricing.plans` in `content.js` if that changes.
 5. **Analytics / marketing tags.** None are loaded. The cookie banner stores consent in `localStorage` (`mlv-cookie-consent`: `{ functional, analytics, marketing, version, at }`) and treats Global Privacy Control as a refusal of analytics and marketing. Load any tag only after checking that value, and add its domains to the CSP.
-6. **Remove `react-version-backup.tar.gz`** (source of the earlier React version) once it is no longer needed.
 
 ---
 
@@ -145,7 +145,7 @@ On another host, the same rules apply: build with `npm run build`, serve `dist/`
 
 Run on `npm run build && npm run preview`:
 
-1. **Responsive**: 375, 390, 768, 1024, 1440 px. No sideways scrolling.
+1. **Responsive**: 320, 360, 375, 414, 768, 1024, 1280, 1440, 1920 px on every page. No sideways scrolling (checked automatically at handover).
 2. **Hero**: the six Features-menu cards slide in, lines draw into the hub and pulses flow out, the ticker under the hub changes every ~2.6 s, and each card opens its page. Below 1280px the diagram is stacked.
 3. **Navigation**: Features dropdown (desktop hover / click, Esc closes), mobile menu opens, locks scroll and closes on navigation. Page changes fade without a reload.
 4. **Anchors**: every "Book a free demo" / "Talk to sales" glides to the form, including from a feature page and from a "Coming soon" page (goes to the home page form).
@@ -153,5 +153,6 @@ Run on `npm run build && npm run preview`:
 6. **Form**: empty submit is blocked; a full submit shows "Thank you!"; "Send another request" resets it.
 7. **Cookie banner**: appears after ~1 s on first visit; Accept / Reject / Settings work; footer "Cookie settings" reopens it. Reset with `localStorage.removeItem('mlv-cookie-consent')`.
 8. **Reduced motion** (OS setting): movement is toned down, content still appears.
-9. **Deep links**: open `/ai-sales` and `/#contact` directly in a new tab on the deployed site.
-10. **Lighthouse** (mobile) on the preview build.
+9. **Video**: scroll to it and it plays muted; scroll past or back up and it pauses; "Tap for sound" turns sound on.
+10. **Deep links**: open `/ai-sales`, `/pricing` and `/#contact` directly in a new tab on the deployed site.
+11. **Lighthouse** (mobile) on the preview build.
