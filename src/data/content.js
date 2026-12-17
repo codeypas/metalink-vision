@@ -4,7 +4,7 @@ import {
   Magnet, Zap, MessagesSquare, ChartNoAxesCombined, BrainCircuit, Megaphone, Infinity as InfinityIcon,
   Building2, Briefcase, Rocket, Cpu, GraduationCap, Stethoscope, Factory,
   Filter, Users, Workflow, LineChart, Target, Bot, TrendingUp,
-  Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb,
+  Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb, Globe, PhoneCall, Send,
 } from 'lucide-vue-next'
 
 // Placeholder demo video: swap for your real product walkthrough when ready.
@@ -24,16 +24,30 @@ export const nav = [
 ]
 
 export const hero = {
-  eyebrow: 'Smarter CRM. Clearer Vision.',
-  titleStart: 'AI-Powered CRM, Sales & Marketing Automation Platform for',
-  titleHighlight: 'Revenue Growth',
+  badge: 'AI-Powered CRM, Sales & Marketing Automation',
+  titleLine1: 'Capture Every Lead.',
+  titleStart: 'Grow Your',
+  titleHighlight: 'Revenue.',
   description:
-    'METALINK VISION helps businesses capture leads, automate customer follow-up, run sales and improve marketing from one AI-powered platform. Convert more leads, save your team time and grow revenue.',
+    'METALINK VISION captures leads, qualifies them with AI and follows up on every channel automatically, so your team converts more and grows revenue from one platform.',
+  proof: 'Websites, ads, WhatsApp, email, SMS and calls in one place',
 }
 
-export const channels = [
-  'Websites', 'Ads', 'WhatsApp', 'Email', 'SMS', 'Calls', 'Live Chat', 'Social Media', 'Events', 'Referrals',
-]
+// Hero diagram: where leads come from -> the AI engine -> what you get.
+export const heroFlow = {
+  top: 'Automate',
+  bottom: 'Optimise',
+  inputs: [
+    { icon: Globe, title: 'Website & Ads', sub: 'Capture & track', tone: 'from-teal-900 to-teal-600' },
+    { icon: MessagesSquare, title: 'WhatsApp, Email & SMS', sub: 'Send & engage', tone: 'from-brand-600 to-brand-400' },
+    { icon: PhoneCall, title: 'Calls & Social', sub: 'Attract & convert', tone: 'from-teal-600 to-teal-400' },
+  ],
+  outputs: [
+    { icon: Target, title: 'Qualified Leads', sub: 'Score & prioritise', tone: 'from-brand-600 to-brand-400' },
+    { icon: Send, title: 'Smart Follow-ups', sub: 'Nurture & engage', tone: 'from-teal-900 to-teal-600' },
+    { icon: TrendingUp, title: 'Revenue Growth', sub: 'Analyse & scale', tone: 'from-[#c2412c] to-[#e0664f]' },
+  ],
+}
 
 export const trusted = {
   title: 'Grow your business with less manual work',

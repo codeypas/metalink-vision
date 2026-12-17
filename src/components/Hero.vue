@@ -1,171 +1,197 @@
 <script setup>
-import { ref } from 'vue'
-import { motion, useScroll, useTransform } from 'motion-v'
-import { ArrowRight, Check, MessageCircle, BrainCircuit, Send } from 'lucide-vue-next'
-import { hero, channels, contact } from '../data/content'
+import { motion } from 'motion-v'
+import { ArrowRight, Mail, MessageCircle, Phone, Play, Sparkles } from 'lucide-vue-next'
+import { hero, heroFlow } from '../data/content'
 import { easeOut, fadeUp } from '../composables/motion'
 import Magnetic from './Magnetic.vue'
+import AppLink from './AppLink.vue'
+import HeroFlowCard from './HeroFlowCard.vue'
+import HeroEngine from './HeroEngine.vue'
 
-// Decorative product notifications floating over the dashboard screenshot.
-const floaters = [
-  { icon: MessageCircle, title: 'New lead captured', sub: 'via WhatsApp', pos: 'left-[-2%] top-[18%]', tone: 'bg-emerald-50 text-emerald-600', delay: 1.1 },
-  { icon: BrainCircuit, title: 'AI qualified', sub: 'High intent · prioritised', pos: 'right-[-3%] top-[38%]', tone: 'bg-teal-100 text-teal-600', delay: 1.3 },
-  { icon: Send, title: 'Follow-up sent', sub: 'Automated · Email + SMS', pos: 'left-[6%] bottom-[-6%]', tone: 'bg-brand-100 text-brand-600', delay: 1.5 },
+// Desktop diagram is drawn in a 1000 x 360 box; the HTML cards and SVG lines share it,
+// so the box keeps that aspect ratio and nothing stretches.
+const rows = [60, 180, 300] // vertical centre of each card
+const pct = (y) => `${(y / 360) * 100}%`
+const inPaths = [
+  'M282 60 C 350 60, 340 150, 410 150',
+  'M282 180 L 410 180',
+  'M282 300 C 350 300, 340 210, 410 210',
 ]
+const outPaths = [
+  'M590 150 C 660 150, 650 60, 712 60',
+  'M590 180 L 712 180',
+  'M590 210 C 660 210, 650 300, 712 300',
+]
+const ports = [150, 180, 210]
 
-const section = ref(null)
-const picked = ref(null)
-
-// Dashboard tilts flat as the hero scrolls away.
-const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] })
-const rotateX = useTransform(scrollYProgress, [0, 0.45], [18, 0])
-const scale = useTransform(scrollYProgress, [0, 0.45], [0.94, 1])
-
-// Tells the contact form which product was picked.
-function choose(p) {
-  picked.value = p
-  window.dispatchEvent(new CustomEvent('mlv:interest', { detail: p }))
-}
+const proofIcons = [
+  { icon: MessageCircle, tone: 'bg-teal-900' },
+  { icon: Mail, tone: 'bg-brand-600' },
+  { icon: Phone, tone: 'bg-teal-600' },
+]
 </script>
 
 <template>
-  <section id="top" ref="section" class="relative overflow-hidden pt-24 pb-8 sm:pt-28 lg:pb-10">
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-teal-50 via-white to-white pt-28 pb-12 sm:pt-32 lg:pb-16">
     <!-- Background -->
-    <div aria-hidden="true" class="bg-grid absolute inset-0 -z-10" />
-    <div aria-hidden="true" class="absolute top-[-10rem] left-1/2 -z-10 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(43_181_196/0.10),transparent)]" />
+    <div aria-hidden="true" class="bg-grid absolute inset-0" />
+    <div aria-hidden="true" class="absolute top-[-12rem] left-1/2 h-[38rem] w-[64rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(0_194_209/0.14),transparent)]" />
+    <div aria-hidden="true" class="absolute top-1/3 -left-40 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_194_209/0.10),transparent)]" />
+    <div aria-hidden="true" class="absolute top-1/2 -right-40 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_122_134/0.10),transparent)]" />
 
-    <div class="container-x text-center">
-      <motion.p v-bind="fadeUp(0)" class="eyebrow">{{ hero.eyebrow }}</motion.p>
+    <div class="relative container-x text-center">
+      <motion.p v-bind="fadeUp(0)" class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-brand-600 shadow-xs backdrop-blur sm:text-sm">
+        <Sparkles class="size-4" aria-hidden="true" />
+        {{ hero.badge }}
+      </motion.p>
 
       <motion.h1
         v-bind="fadeUp(0.1)"
-        class="mx-auto mt-4 max-w-5xl text-[2.1rem] leading-[1.12] font-semibold tracking-tight text-teal-900 sm:text-5xl lg:text-[3.6rem] lg:leading-[1.08]"
+        class="mx-auto mt-5 max-w-4xl text-[2.4rem] leading-[1.08] font-bold tracking-tight text-teal-900 sm:text-6xl lg:text-[4.25rem]"
       >
-        {{ hero.titleStart }}
-        <span class="relative inline-block whitespace-nowrap text-brand-600">
-          {{ hero.titleHighlight }}
-          <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" class="absolute -bottom-1 left-0 h-2.5 w-full text-brand-400/60 sm:-bottom-2 sm:h-3">
-            <motion.path
-              d="M2 9 C 60 3, 150 2, 298 7"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="5"
-              stroke-linecap="round"
-              :initial="{ pathLength: 0 }"
-              :animate="{ pathLength: 1 }"
-              :transition="{ duration: 0.9, delay: 0.8, ease: easeOut }"
-            />
-          </svg>
+        <span class="block">{{ hero.titleLine1 }}</span>
+        <span class="block">
+          {{ hero.titleStart }}
+          <span class="bg-gradient-to-r from-brand-600 to-[#0096a3] bg-clip-text text-transparent">{{ hero.titleHighlight }}</span>
         </span>
       </motion.h1>
 
-      <motion.p v-bind="fadeUp(0.2)" class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+      <motion.p v-bind="fadeUp(0.2)" class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted [text-align:center] sm:text-lg">
         {{ hero.description }}
       </motion.p>
 
-      <!-- Quick picker: preselects the form's product field -->
-      <motion.div v-bind="fadeUp(0.28)" class="mt-6">
-        <p class="text-sm font-medium text-teal-900">What would you like to explore?</p>
-        <ul class="mt-3 flex flex-wrap justify-center gap-2">
-          <li v-for="p in contact.products" :key="p">
-            <motion.button
-              type="button"
-              :whileHover="{ y: -2 }"
-              :whilePress="{ scale: 0.96 }"
-              :aria-pressed="picked === p"
-              class="flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors duration-300"
-              :class="picked === p ? 'border-teal-900 bg-teal-900 text-white' : 'border-line bg-white text-teal-900 hover:border-teal-600'"
-              @click="choose(p)"
-            >
-              <span
-                class="grid size-4 place-items-center rounded-full border transition-colors duration-300"
-                :class="picked === p ? 'border-teal-400 bg-teal-400' : 'border-line'"
-              >
-                <Check v-if="picked === p" class="size-3 text-teal-900" :stroke-width="3" aria-hidden="true" />
-              </span>
-              {{ p }}
-            </motion.button>
-          </li>
-        </ul>
-      </motion.div>
-
-      <motion.div v-bind="fadeUp(0.36)" class="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+      <motion.div v-bind="fadeUp(0.3)" class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
         <Magnetic>
-          <a href="#contact" class="btn-primary group w-full px-6 py-3.5 text-[15px] sm:w-auto">
+          <AppLink to="#contact" class="btn-primary group w-full px-6 py-3.5 text-[15px] sm:w-auto">
             Book a free demo <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-          </a>
+          </AppLink>
         </Magnetic>
-        <a href="#contact" class="btn-secondary px-6 py-3.5 text-[15px]">Talk to sales</a>
+        <AppLink to="#demo-video" class="btn-secondary group px-6 py-3.5 text-[15px]">
+          <Play class="size-4 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" /> See how it works
+        </AppLink>
       </motion.div>
-    </div>
 
-    <!-- Product window -->
-    <div class="container-x mt-10 sm:mt-12" style="perspective: 1400px">
-      <motion.div
-        class="relative mx-auto max-w-6xl"
-        :style="{ rotateX, scale, transformOrigin: 'center top' }"
-        :initial="{ opacity: 0, y: 60 }"
-        :animate="{ opacity: 1, y: 0 }"
-        :transition="{ duration: 1, delay: 0.45, ease: easeOut }"
-      >
-        <div class="overflow-hidden rounded-xl border border-line bg-white shadow-[0_40px_120px_-30px_rgb(0_56_63/0.45)] sm:rounded-2xl">
-          <div class="flex items-center gap-2 border-b border-line bg-teal-50 px-4 py-2.5">
-            <span class="size-2.5 rounded-full bg-[#ff5f57]" />
-            <span class="size-2.5 rounded-full bg-[#febc2e]" />
-            <span class="size-2.5 rounded-full bg-[#28c840]" />
-            <span class="ml-3 hidden truncate rounded-md border border-line bg-white px-3 py-0.5 text-xs text-muted sm:block">
-              METALINK VISION CRM · Dashboard
-            </span>
-          </div>
-          <img
-            src="/images/crm-dashboard.png"
-            alt="METALINK VISION CRM dashboard showing leads, opportunities, pipeline and AI insights"
-            class="block w-full"
-            width="1907"
-            height="828"
-            fetchpriority="high"
-          />
-        </div>
+      <motion.div v-bind="fadeUp(0.38)" class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <span class="flex -space-x-2" aria-hidden="true">
+          <span v-for="p in proofIcons" :key="p.tone" class="grid size-8 place-items-center rounded-full border-2 border-white text-white shadow-sm" :class="p.tone">
+            <component :is="p.icon" class="size-3.5" />
+          </span>
+        </span>
+        <span class="text-sm font-medium text-ink/80">{{ hero.proof }}</span>
+      </motion.div>
 
+      <!-- Diagram: desktop -->
+      <div class="relative mx-auto mt-14 hidden aspect-[1000/360] max-w-6xl lg:block">
+        <!-- Input cards -->
         <motion.div
-          v-for="(f, i) in floaters"
-          :key="f.title"
-          aria-hidden="true"
-          class="absolute hidden md:block"
-          :class="f.pos"
-          :initial="{ opacity: 0, scale: 0.8, y: 10 }"
-          :animate="{ opacity: 1, scale: 1, y: 0 }"
-          :transition="{ duration: 0.6, delay: f.delay, ease: easeOut }"
+          v-for="(n, i) in heroFlow.inputs"
+          :key="n.title"
+          class="absolute left-0 w-[26%] -translate-y-1/2"
+          :style="{ top: pct(rows[i]) }"
+          :initial="{ opacity: 0, x: -24 }"
+          :animate="{ opacity: 1, x: 0 }"
+          :transition="{ duration: 0.7, delay: 0.55 + i * 0.1, ease: easeOut }"
         >
-          <div
-            class="animate-float flex items-center gap-3 rounded-xl border border-line bg-white/95 py-2.5 pr-5 pl-2.5 text-left shadow-xl shadow-teal-900/10 backdrop-blur"
-            :style="{ animationDelay: `${i * 1.2}s` }"
-          >
-            <span class="grid size-9 place-items-center rounded-lg" :class="f.tone"><component :is="f.icon" class="size-4.5" /></span>
-            <span>
-              <span class="block text-sm font-semibold text-teal-900">{{ f.title }}</span>
-              <span class="block text-xs text-muted">{{ f.sub }}</span>
-            </span>
-          </div>
+          <HeroFlowCard :node="n" />
         </motion.div>
-      </motion.div>
-    </div>
 
-    <!-- Channel marquee -->
-    <div class="mt-10 sm:mt-12">
-      <p class="text-center text-sm font-medium text-muted">Capture and engage leads across every channel</p>
-      <div class="relative mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-        <ul class="animate-marquee flex w-max gap-3 hover:[animation-play-state:paused]">
-          <li
-            v-for="(c, i) in [...channels, ...channels]"
-            :key="i"
-            :aria-hidden="i >= channels.length ? 'true' : undefined"
-            class="rounded-full border border-line bg-white px-5 py-2 font-display text-sm font-medium whitespace-nowrap text-teal-900"
-          >
-            {{ c }}
-          </li>
-        </ul>
+        <!-- Hub + labels -->
+        <span class="absolute top-0 left-1/2 -translate-x-1/2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase shadow-xs">
+          {{ heroFlow.top }}
+        </span>
+        <div class="absolute top-1/2 left-1/2 aspect-square w-[19%] -translate-x-1/2 -translate-y-1/2">
+          <HeroEngine />
+        </div>
+        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase shadow-xs">
+          {{ heroFlow.bottom }}
+        </span>
+
+        <!-- Connectors (above the hub so the ports sit on its ring) -->
+        <svg aria-hidden="true" viewBox="0 0 1000 360" class="pointer-events-none absolute inset-0 z-10 size-full overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="hero-in" gradientUnits="userSpaceOnUse" x1="282" y1="0" x2="410" y2="0">
+              <stop offset="0" stop-color="#00404d" />
+              <stop offset="1" stop-color="#007a86" />
+            </linearGradient>
+            <linearGradient id="hero-out" gradientUnits="userSpaceOnUse" x1="590" y1="0" x2="712" y2="0">
+              <stop offset="0" stop-color="#007a86" />
+              <stop offset="1" stop-color="#00c2d1" />
+            </linearGradient>
+          </defs>
+
+          <g v-for="(d, i) in inPaths" :key="`in-${i}`">
+            <motion.path
+              :d="d"
+              stroke="url(#hero-in)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              :initial="{ pathLength: 0 }"
+              :animate="{ pathLength: 1 }"
+              :transition="{ duration: 0.8, delay: 0.8 + i * 0.1, ease: easeOut }"
+            />
+            <path :d="d" stroke="#bff6fa" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 37" class="animate-flow" />
+            <circle :cx="282" :cy="rows[i]" r="5" fill="white" stroke="#00404d" stroke-width="2.5" />
+          </g>
+
+          <g v-for="(d, i) in outPaths" :key="`out-${i}`">
+            <motion.path
+              :d="d"
+              stroke="url(#hero-out)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              :initial="{ pathLength: 0 }"
+              :animate="{ pathLength: 1 }"
+              :transition="{ duration: 0.8, delay: 1.2 + i * 0.1, ease: easeOut }"
+            />
+            <path :d="d" stroke="#bff6fa" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 37" class="animate-flow" />
+            <motion.path
+              :d="`M703 ${rows[i] - 7} L712 ${rows[i]} L703 ${rows[i] + 7}`"
+              stroke="#00c2d1"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              :initial="{ opacity: 0 }"
+              :animate="{ opacity: 1 }"
+              :transition="{ duration: 0.3, delay: 1.9 + i * 0.1 }"
+            />
+          </g>
+
+          <template v-for="y in ports" :key="y">
+            <circle cx="410" :cy="y" r="5" fill="white" stroke="#007a86" stroke-width="2.5" />
+            <circle cx="590" :cy="y" r="5" fill="white" stroke="#007a86" stroke-width="2.5" />
+          </template>
+        </svg>
+
+        <!-- Output cards -->
+        <motion.div
+          v-for="(n, i) in heroFlow.outputs"
+          :key="n.title"
+          class="absolute right-0 w-[26%] -translate-y-1/2"
+          :style="{ top: pct(rows[i]) }"
+          :initial="{ opacity: 0, x: 24 }"
+          :animate="{ opacity: 1, x: 0 }"
+          :transition="{ duration: 0.7, delay: 1.3 + i * 0.1, ease: easeOut }"
+        >
+          <HeroFlowCard :node="n" />
+        </motion.div>
       </div>
+
+      <!-- Diagram: phones and tablets, stacked top to bottom -->
+      <motion.div v-bind="fadeUp(0.45)" class="mx-auto mt-12 max-w-3xl lg:hidden">
+        <ul class="grid gap-3 sm:grid-cols-3">
+          <li v-for="n in heroFlow.inputs" :key="n.title"><HeroFlowCard :node="n" class="h-full" /></li>
+        </ul>
+        <div class="flex flex-col items-center">
+          <span aria-hidden="true" class="h-8 w-0.5 bg-gradient-to-b from-teal-900 to-brand-600" />
+          <span class="rounded-full border border-line bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase">{{ heroFlow.top }}</span>
+          <div class="my-6 size-40"><HeroEngine /></div>
+          <span class="rounded-full border border-line bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand-600 uppercase">{{ heroFlow.bottom }}</span>
+          <span aria-hidden="true" class="h-8 w-0.5 bg-gradient-to-b from-brand-600 to-brand-400" />
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-3">
+          <li v-for="n in heroFlow.outputs" :key="n.title"><HeroFlowCard :node="n" class="h-full" /></li>
+        </ul>
+      </motion.div>
     </div>
   </section>
 </template>

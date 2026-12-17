@@ -48,8 +48,8 @@ Pricing, Resources and the legal pages are not built yet; their links show a "co
 2. **Mobile / tablet**: DevTools (Cmd+Opt+I) → device toolbar (Cmd+Shift+M). Check iPhone SE (375), iPhone 14 (390), iPad (768), and 1024 / 1440 widths. There should be no sideways scrolling.
 3. **Dropdown menus (desktop)**: hover **Features** or **Solutions**. A panel drops down smoothly, the highlight pill slides between menu items, and moving between the two menus swaps the content. Esc or moving the mouse away closes it.
 4. **Menu (mobile)**: tap ☰ → menu opens; tap Features / Solutions to expand the sub-list; tap a link → it closes and scrolls to the section.
-5. **Hero quick-picker**: click one of the "What would you like to explore?" chips, then scroll to the form. *Interested Product / Service* is already filled in.
-6. **Hover effects**: move the mouse over the dashboard (it tilts), the Book a free demo button (it follows the cursor slightly), and any card (soft light follows the cursor).
+5. **Hero diagram**: on desktop the input cards slide in from the left, lines draw into the glowing *AI Engine*, then flow out to the result cards with a moving pulse. On phones and tablets the same cards stack above and below the engine. Copy lives in `hero` / `heroFlow` in `src/data/content.js`.
+6. **Hover effects**: move the mouse over the Book a free demo button (it follows the cursor slightly), the hero diagram cards (they lift), and any card (soft light follows the cursor).
 7. **Smooth scroll**: scroll with mouse wheel or trackpad. It should glide, and the thin teal bar under the menu shows how far down the page you are.
 8. **Video**: click the play button in "See METALINK VISION in action", and the demo video plays with controls.
 9. **Platform tabs**: "Complete Revenue Growth Ecosystem" switches tabs on its own every 6 s; clicking a tab stops the auto-switching.

@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
 import { CircleCheck, Mail, MapPin, Send } from 'lucide-vue-next'
 import { contact } from '../data/content'
@@ -27,11 +27,6 @@ const sent = ref(false)
 const busy = ref(false)
 const country = ref('')
 const interest = ref(props.defaultInterest)
-
-// Hero quick-picker preselects the product field.
-const onInterest = (e) => (interest.value = e.detail)
-onMounted(() => window.addEventListener('mlv:interest', onInterest))
-onBeforeUnmount(() => window.removeEventListener('mlv:interest', onInterest))
 
 async function onSubmit(e) {
   const data = Object.fromEntries(new FormData(e.currentTarget))
