@@ -10,7 +10,7 @@ import AppLink from './AppLink.vue'
 <template>
   <section id="industries" class="section-y">
     <div class="container-x">
-      <SectionHeading eyebrow="Industries" title="Industries We Serve" />
+      <SectionHeading title="Industries We Serve" />
 
       <motion.ul
         :variants="stagger"

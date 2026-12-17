@@ -19,8 +19,7 @@ const tilt = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2']
       <!-- Copy -->
       <div class="lg:col-span-5">
         <Reveal>
-          <p class="eyebrow">{{ trusted.eyebrow }}</p>
-          <h2 class="mt-3 text-[2rem] leading-[1.1] font-semibold text-teal-900 sm:text-[2.6rem] lg:text-[3rem]">
+          <h2 class="text-[2rem] leading-[1.1] font-semibold text-teal-900 sm:text-[2.6rem] lg:text-[3rem]">
             {{ trusted.title }}
           </h2>
           <p class="mt-4 text-base leading-7 text-muted [text-align:left] sm:text-[17px] sm:leading-8">{{ trusted.text }}</p>

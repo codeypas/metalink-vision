@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { motion } from 'motion-v'
 import { Play } from 'lucide-vue-next'
 import { DEMO_VIDEO_URL, DEMO_VIDEO_POSTER, DEMO_VIDEO_LENGTH } from '../data/content'
@@ -8,22 +8,34 @@ import SectionHeading from './SectionHeading.vue'
 const video = ref(null)
 const playing = ref(false)
 
+const frame = ref(null)
+
 function start() {
   playing.value = true
   video.value?.play()
 }
+
+// Pause when the video scrolls mostly out of view, or the visitor switches tabs.
+// Controls stay visible, so they can resume where they left off.
+const pause = () => video.value?.pause()
+const onVisibility = () => document.hidden && pause()
+let io
+onMounted(() => {
+  io = new IntersectionObserver(([e]) => e.intersectionRatio < 0.25 && pause(), { threshold: [0, 0.25] })
+  if (frame.value) io.observe(frame.value)
+  document.addEventListener('visibilitychange', onVisibility)
+})
+onBeforeUnmount(() => {
+  io?.disconnect()
+  document.removeEventListener('visibilitychange', onVisibility)
+})
 </script>
 
 <template>
   <section id="demo-video" class="relative overflow-hidden bg-teal-900 section-y">
     <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(60rem_30rem_at_50%_0%,rgb(43_181_196/0.12),transparent)]" />
     <div class="container-x relative">
-      <SectionHeading
-        dark
-        eyebrow="Product tour"
-        title="See METALINK VISION in action"
-        text="A short walkthrough of leads, pipeline, conversations and reports in METALINK VISION."
-      />
+      <SectionHeading dark title="METALINK VISION IN ACTION" />
 
       <motion.div
         class="relative mx-auto mt-7 max-w-6xl"
@@ -32,7 +44,7 @@ function start() {
         :inViewOptions="{ once: true, margin: '-80px' }"
         :transition="{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }"
       >
-        <div class="relative aspect-video overflow-hidden rounded-3xl border border-white/15 bg-teal-950 shadow-2xl shadow-black/40">
+        <div ref="frame" class="relative aspect-video overflow-hidden rounded-3xl border border-white/15 bg-teal-950 shadow-2xl shadow-black/40">
           <video
             ref="video"
             :src="DEMO_VIDEO_URL"

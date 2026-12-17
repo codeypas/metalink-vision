@@ -10,7 +10,7 @@ import Reveal from './Reveal.vue'
   <section id="results" class="relative overflow-hidden bg-[linear-gradient(135deg,#002a33_0%,#00404d_55%,#005463_100%)] section-y text-white">
     <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(50rem_25rem_at_90%_0%,rgb(43_181_196/0.10),transparent)]" />
     <div class="container-x relative">
-      <SectionHeading dark eyebrow="Results" :title="results.title" :text="results.intro" />
+      <SectionHeading dark :title="results.title" :text="results.intro" />
 
       <motion.ul
         :variants="stagger"

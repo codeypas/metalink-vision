@@ -13,7 +13,7 @@ import Reveal from './Reveal.vue'
   <section id="insights" class="bg-teal-50/60 section-y">
     <div class="container-x">
       <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <SectionHeading eyebrow="Insights" title="Ideas to grow your pipeline" text="Practical reads on CRM, lead generation and conversion from the MetaLink blog." />
+        <SectionHeading title="Ideas to grow your pipeline" />
         <Reveal :delay="0.1" class="shrink-0">
           <AppLink :to="insights.blog" class="btn-secondary group">
             Read the blog <ArrowUpRight class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

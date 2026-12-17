@@ -49,7 +49,6 @@ export const heroFlow = {
 }
 
 export const trusted = {
-  eyebrow: 'One platform',
   title: 'Grow your business with less manual work',
   text: 'Finding leads, talking to customers, understanding your sales and tracking revenue all happen in one place, so nothing slips between tools.',
   points: [

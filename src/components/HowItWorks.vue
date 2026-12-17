@@ -16,8 +16,7 @@ const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
     <div class="container-x grid gap-7 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-5">
         <Reveal class="lg:sticky lg:top-32">
-          <p class="eyebrow">How it works</p>
-          <h2 class="mt-3 text-[2rem] leading-[1.1] font-semibold text-teal-900 sm:text-[2.6rem] lg:text-[3rem]">
+          <h2 class="text-[2rem] leading-[1.1] font-semibold text-teal-900 sm:text-[2.6rem] lg:text-[3rem]">
             How METALINK VISION Works
           </h2>
           <a href="#contact" class="btn-primary group mt-5">

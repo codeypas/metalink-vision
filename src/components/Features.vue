@@ -23,7 +23,7 @@ const split = (i) =>
 <template>
   <section id="features" class="bg-teal-50/60 section-y">
     <div class="container-x">
-      <SectionHeading eyebrow="Why teams choose us" title="Why Choose METALINK VISION?" />
+      <SectionHeading title="Why Choose METALINK VISION?" />
 
       <motion.ul
         :variants="stagger"

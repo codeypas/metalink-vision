@@ -39,7 +39,7 @@ function pick(i) {
 <template>
   <section id="ecosystem" class="section-y">
     <div class="container-x">
-      <SectionHeading eyebrow="The platform" title="Complete Revenue Growth Ecosystem" />
+      <SectionHeading title="Complete Revenue Growth Ecosystem" />
 
       <div class="mt-7 grid gap-6 lg:grid-cols-12 lg:gap-8">
         <!-- Tab list: horizontal scroll on mobile, vertical on desktop -->
