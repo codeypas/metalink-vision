@@ -3,7 +3,7 @@
 import {
   Magnet, Zap, MessagesSquare, ChartNoAxesCombined, BrainCircuit, Megaphone, Infinity as InfinityIcon,
   Building2, Briefcase, Rocket, Cpu, GraduationCap, Stethoscope, Factory,
-  Filter, Users, Workflow, LineChart, Target, Bot, TrendingUp,
+  Target, TrendingUp,
   Clock, Gauge, Repeat, Smile, CircleCheck, Lightbulb,
 } from 'lucide-vue-next'
 
@@ -29,8 +29,7 @@ export const hero = {
   titleLine1: 'Capture Every Lead.',
   titleStart: 'Grow Your',
   titleHighlight: 'Revenue.',
-  description:
-    'METALINK VISION captures leads, qualifies them with AI and follows up on every channel automatically, so your team converts more and grows revenue from one platform.',
+  description: 'Capture leads, let AI qualify them, and follow up on every channel, all from one platform.',
   proof: 'Websites, ads, WhatsApp, email, SMS and calls in one place',
 }
 
@@ -51,7 +50,7 @@ export const heroFlow = {
 
 export const trusted = {
   title: 'Grow your business with less manual work',
-  text: 'Finding leads, talking to customers, understanding your sales and tracking revenue all happen in one place, so nothing slips between tools.',
+  text: 'Leads, conversations, sales and revenue in one place, so nothing slips between tools.',
   points: [
     'Your team works faster, with less repetitive admin',
     'See exactly where every deal stands',
@@ -67,58 +66,54 @@ export const trusted = {
 }
 
 export const features = [
-  { icon: Magnet, title: 'AI-Powered Lead Management', text: 'Capture leads from websites, ads, WhatsApp, email, and social channels. Automatically score, qualify, and prioritize prospects to improve conversion rates.' },
-  { icon: Zap, title: 'Smart Sales Automation', text: 'Automate lead assignments, follow-ups, reminders, and pipeline workflows. Help your sales team close more deals with less manual effort.' },
-  { icon: MessagesSquare, title: 'Omnichannel Customer Engagement', text: 'Manage WhatsApp, Email, SMS, Calls, and Live Chat from one platform. Give customers quick, consistent replies on every channel.' },
-  { icon: ChartNoAxesCombined, title: 'Real-Time Business Intelligence', text: 'Track sales, marketing performance, revenue, and customer engagement on live dashboards that show what to do next.' },
-  { icon: BrainCircuit, title: 'AI Sales Intelligence', text: 'Analyze customer conversations, detect sentiment, identify objections, and predict which deals will close.' },
-  { icon: Megaphone, title: 'Marketing Automation', text: 'Run automated campaigns, nurture leads, and improve customer journeys to win more qualified opportunities and revenue.' },
-  { icon: InfinityIcon, title: 'Complete Revenue Management', text: 'Manage the complete customer lifecycle from lead acquisition to deal closure, revenue tracking, and business growth.' },
+  { icon: Magnet, title: 'AI Lead Management', text: 'Capture, score and prioritise leads from every channel.' },
+  { icon: Zap, title: 'Smart Sales Automation', text: 'Assignments, follow-ups and reminders on autopilot.' },
+  { icon: MessagesSquare, title: 'Omnichannel Inbox', text: 'WhatsApp, email, SMS, calls and chat in one place.' },
+  { icon: ChartNoAxesCombined, title: 'Live Business Intelligence', text: 'Real-time dashboards for sales, marketing and revenue.' },
+  { icon: BrainCircuit, title: 'AI Sales Intelligence', text: 'Sentiment, objections and win predictions from every chat.' },
+  { icon: Megaphone, title: 'Marketing Automation', text: 'Campaigns and nurture journeys that run themselves.' },
+  { icon: InfinityIcon, title: 'Complete Revenue Management', text: 'One view from first lead to closed revenue.' },
 ]
 
-
-export const ecosystem = [
-  { icon: Filter, title: 'Lead Generation', text: 'Bring in leads from online and offline sources. Their details are saved and tracked automatically.', tags: ['Online sources', 'Offline sources', 'Automatic data entry', 'Tracking'] },
-  { icon: Users, title: 'Customer Relationship Management', text: 'Keep contacts, companies, deals, activities and your sales pipeline together in one CRM.', tags: ['Contacts', 'Companies', 'Opportunities', 'Activities', 'Sales pipelines'] },
-  { icon: Workflow, title: 'Marketing Automation', text: 'Send personal campaigns, set up automatic follow-up sequences, and keep many prospects warm at once.', tags: ['Personal campaigns', 'Follow-up sequences', 'Lead nurturing'] },
-  { icon: Bot, title: 'AI Sales Intelligence', text: 'AI scores your leads, reads customer mood, spots objections, predicts which deals will close and suggests what to do next.', tags: ['Lead scoring', 'Customer mood', 'Objections', 'Deal prediction', 'Next steps'] },
-  { icon: LineChart, title: 'Analytics & Reporting', text: 'See how leads move through each stage of sales and marketing, and where you can improve.', tags: ['Funnel stages', 'Clear reports', 'Team performance'] },
-]
 
 export const steps = [
-  { title: 'Capture Leads', text: 'Collect leads from websites, ads, social media, WhatsApp, emails, events, and referrals.' },
-  { title: 'Qualify with AI', text: 'AI scores each lead by how interested they are, so you know who to contact first.' },
-  { title: 'Automate Engagement', text: 'Send personal follow-ups by email, WhatsApp, SMS and other channels automatically.' },
-  { title: 'Manage Opportunities', text: 'Follow each deal through every stage of your pipeline and always know where it stands.' },
-  { title: 'Analyze Performance', text: 'Check customer activity, campaign results, team performance and revenue in one place.' },
-  { title: 'Improve and Grow', text: 'Use AI suggestions and forecasts to convert more leads and get more from your spend.' },
+  { title: 'Capture', text: 'Leads from websites, ads, social, WhatsApp and events.' },
+  { title: 'Qualify with AI', text: 'AI scores interest, so you call the hottest first.' },
+  { title: 'Engage', text: 'Personal follow-ups on every channel, automatically.' },
+  { title: 'Close', text: 'Every deal tracked through your pipeline.' },
+  { title: 'Analyse', text: 'Activity, campaigns, team and revenue in one view.' },
+  { title: 'Grow', text: 'AI suggestions and forecasts help you convert more.' },
 ]
 
 export const industries = [
-  { icon: Building2, title: 'Real Estate', text: 'Manage inquiries, automate follow-ups, and convert more property leads.' },
-  { icon: Briefcase, title: 'Professional Services', text: 'Track prospects, win new clients faster, and stay in touch with existing ones.' },
-  { icon: Rocket, title: 'Marketing Agencies', text: 'Manage campaigns, leads, reporting, and client performance from one platform.' },
-  { icon: Cpu, title: 'SaaS & Technology Companies', text: 'Win more customers and run sales at a bigger scale with AI and automation.' },
-  { icon: GraduationCap, title: 'Education & Training', text: 'Simplify admissions, student engagement, and enrollment workflows.' },
-  { icon: Stethoscope, title: 'Healthcare & Clinics', text: 'Improve patient communication, appointment management, and lead conversion.' },
-  { icon: Factory, title: 'B2B Enterprises', text: 'Manage long sales cycles with automatic follow-ups and AI forecasts.' },
+  { icon: Building2, title: 'Real Estate', text: 'Turn more property enquiries into viewings.' },
+  { icon: Briefcase, title: 'Professional Services', text: 'Win clients faster and keep them close.' },
+  { icon: Rocket, title: 'Marketing Agencies', text: 'Campaigns, leads and client reports together.' },
+  { icon: Cpu, title: 'SaaS & Technology', text: 'Scale sales with AI and automation.' },
+  { icon: GraduationCap, title: 'Education & Training', text: 'Simpler admissions and enrolment follow-ups.' },
+  { icon: Stethoscope, title: 'Healthcare & Clinics', text: 'Better patient replies and bookings.' },
+  { icon: Factory, title: 'B2B Enterprises', text: 'Long sales cycles, never a missed follow-up.' },
 ]
 
 export const results = {
   title: 'What You Can Expect',
-  intro: 'Real, measurable improvements from automating your sales and marketing and making decisions based on your own data.',
-  items: [
-    { icon: Clock, title: 'Faster Lead Response', text: 'Reply to new leads straight away and never miss a sale.' },
-    { icon: Gauge, title: 'Higher Sales Productivity', text: 'Automate repetitive tasks so your team can focus on closing deals.' },
-    { icon: Target, title: 'Increased Conversion Rates', text: 'Turn more leads into customers with lead scoring and timely follow-ups.' },
-    { icon: Repeat, title: 'Reduced Manual Work', text: 'Let automation handle routine work and keep everything in one system.' },
-    { icon: Smile, title: 'Happier Customers', text: 'Give every customer quick, personal and consistent replies on any channel.' },
-    { icon: TrendingUp, title: 'Better Marketing Returns', text: 'See which campaigns work, improve them, and get more back from your marketing spend.' },
-    { icon: CircleCheck, title: 'Predictable Revenue Growth', text: 'See your full pipeline, forecasts and business performance at any time.' },
-    { icon: Lightbulb, title: 'Smarter Business Decisions', text: 'Use AI suggestions and live reports to make decisions you can trust.' },
+  // Product facts, not customer claims: safe to animate as counters.
+  stats: [
+    { value: 6, suffix: '', label: 'channels in one inbox' },
+    { value: 24, suffix: '/7', label: 'automated follow-ups' },
+    { value: 100, suffix: '%', label: 'of leads scored by AI' },
+    { value: 1, suffix: '', label: 'view from lead to revenue' },
   ],
-  closing:
-    'METALINK VISION helps businesses grow faster and work more efficiently, using AI, automation and better conversations with customers.',
+  items: [
+    { icon: Clock, title: 'Faster lead response' },
+    { icon: Gauge, title: 'Higher productivity' },
+    { icon: Target, title: 'More conversions' },
+    { icon: Repeat, title: 'Less manual work' },
+    { icon: Smile, title: 'Happier customers' },
+    { icon: TrendingUp, title: 'Better marketing returns' },
+    { icon: CircleCheck, title: 'Predictable revenue' },
+    { icon: Lightbulb, title: 'Smarter decisions' },
+  ],
 }
 
 // Latest CRM articles from the MetaLink blog (metalink.blog/insight). Images are copies in public/images/insights.
@@ -154,7 +149,7 @@ export const insights = {
 
 export const contact = {
   title: 'Start your MetaLink Vision journey',
-  text: 'Share your details once. We create a lead in MetaLink Vision CRM, qualify it with AI, assign a specialist, and follow up with next steps.',
+  text: 'Tell us about your team. A specialist will reply within one business day.',
   details: [
     { label: 'Company', value: 'MetaLink Vision Limited' },
     { label: 'Email', value: 'info@metalink.vision', href: 'mailto:info@metalink.vision' },

@@ -50,17 +50,18 @@ The main menu has no links to unbuilt pages. **Insights** opens the MetaLink blo
 
 ### Home page sections (in order)
 
+Copy rule: home cards are a title plus **one short line** (about 10 words). Longer explanations belong on the feature pages. Long card lists use `SwipeRow.vue`: a swipe carousel with dots on phones, a normal grid from `sm` (or `md`) up.
+
 | Section | Component | What it does |
 |---|---|---|
-| Hero | `Hero.vue` (+ `HeroEngine`, `HeroFlowCard`, `HeroTicker`) | Headline, CTAs, and an animated diagram around the **MetaLink Vision Platform** hub (logo mark). The six cards are the Features-menu items (`featureMenu` in `pages.js`) and link to their pages. A live ticker under the hub cycles the AI features at work (`heroFlow.tasks` in `content.js`). Side-by-side from 1280px, stacked below. |
+| Hero | `Hero.vue` (+ `HeroEngine`, `HeroFlowCard`, `HeroTicker`) | Headline, CTAs, and an animated diagram around the **MetaLink Vision Platform** hub (logo mark). The six cards are the Features-menu items (`featureMenu` in `pages.js`) and link to their pages. A live ticker under the hub cycles the AI features at work (`heroFlow.tasks` in `content.js`). Side-by-side from 1280px, stacked on tablets. On phones the hub comes first, then the six items as a compact 3 x 2 icon grid. |
 | Less manual work | `Trusted.vue` | Copy + benefits on the left; "Today: five tools" vs "One platform" before/after on the right. |
 | Demo video | `VideoShowcase.vue` | Product walkthrough (`public/videos/metalink-demo.mp4`, 6:45, ~65 MB) with its opening frame as the cover (`public/images/demo-poster.jpg`). Starts playing muted when at least 60% of it is on screen and pauses when it scrolls away above or below (or the tab is hidden). "Tap for sound" unmutes. If the visitor pauses it, it stays paused until they scroll away and back. No autoplay with reduced motion or data saver on: a play button is shown instead, and nothing downloads until then. |
-| Why choose | `Features.vue` | Feature cards. |
-| Ecosystem | `Ecosystem.vue` | Tabs that auto-advance every 6 s until clicked. |
-| How it works | `HowItWorks.vue` | Steps with a timeline that fills on scroll. |
-| Industries | `Industries.vue` | Industry cards. |
-| Results | `Results.vue` | Outcome cards as glass panels on a dark teal gradient. |
-| Insights | `Insights.vue` | Three CRM articles from the MetaLink blog (`insights` in `content.js`, images in `public/images/insights/`); links open metalink.blog in a new tab. |
+| Why choose | `Features.vue` | Feature cards (title + one line). Swipe row on phones. |
+| How it works | `HowItWorks.vue` | Desktop: timeline that fills on scroll. Phones/tablets: numbered stepper showing one step at a time, auto-advancing every 3.5 s while on screen until tapped. |
+| Industries | `Industries.vue` | Industry cards. Swipe row on phones. |
+| Results | `Results.vue` | Four counters that count up once in view (`results.stats`: product facts, not customer claims), then benefit chips. |
+| Insights | `Insights.vue` | Three CRM articles from the MetaLink blog (`insights` in `content.js`, images in `public/images/insights/`); links open metalink.blog in a new tab. Swipe row below 768px. |
 | Closing banner | `CtaBand.vue` | Coral-red CTA band (also used on Features pages). |
 | Contact | `Contact.vue` | Demo / sales request form (see **Before launch**). |
 

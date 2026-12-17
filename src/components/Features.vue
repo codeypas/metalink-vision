@@ -2,8 +2,9 @@
 import { motion } from 'motion-v'
 import { ChevronRight } from 'lucide-vue-next'
 import { features } from '../data/content'
-import { stagger, staggerItem, spotlight } from '../composables/motion'
+import { spotlight } from '../composables/motion'
 import SectionHeading from './SectionHeading.vue'
+import SwipeRow from './SwipeRow.vue'
 
 const leads = [
   { name: 'Website form', score: 92, hot: true },
@@ -25,19 +26,9 @@ const split = (i) =>
     <div class="container-x">
       <SectionHeading title="Why Choose METALINK VISION?" />
 
-      <motion.ul
-        :variants="stagger"
-        initial="hidden"
-        whileInView="show"
-        :inViewOptions="{ once: true, margin: '-60px' }"
-        class="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-      >
-        <motion.li
-          v-for="(f, i) in features"
-          :key="f.title"
-          :variants="staggerItem"
-          class="spotlight group overflow-hidden rounded-3xl border border-line bg-white p-5 transition-[translate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5 sm:p-7"
-          :class="span(i)"
+      <SwipeRow :items="features" :item-class="span" label="Platform features" grid="mt-7 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3" v-slot="{ item: f, index: i }">
+        <div
+          class="spotlight group h-full overflow-hidden rounded-3xl border border-line bg-white p-5 transition-[translate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-900/5 sm:p-7"
           @pointermove="spotlight"
         >
           <div class="relative" :class="split(i)">
@@ -45,12 +36,12 @@ const split = (i) =>
               <span class="grid size-11 place-items-center rounded-xl bg-teal-900 text-white transition-colors duration-500 group-hover:bg-brand-600">
                 <component :is="f.icon" class="size-5" aria-hidden="true" />
               </span>
-              <h3 class="mt-5 text-lg font-semibold text-teal-900">{{ f.title }}</h3>
+              <h3 class="mt-4 text-lg font-semibold text-teal-900 sm:mt-5">{{ f.title }}</h3>
               <p class="mt-2 text-[15px] leading-relaxed text-muted">{{ f.text }}</p>
             </div>
 
             <!-- Lead score visual -->
-            <div v-if="i === 0" aria-hidden="true" class="mt-6 space-y-2.5 rounded-xl border border-line bg-white p-4">
+            <div v-if="i === 0" aria-hidden="true" class="mt-5 space-y-2.5 rounded-xl border border-line bg-white p-4">
               <div v-for="(l, j) in leads" :key="l.name" class="flex items-center gap-3 text-xs">
                 <span class="w-28 shrink-0 truncate font-medium text-teal-900">{{ l.name }}</span>
                 <div class="h-2 flex-1 overflow-hidden rounded-full bg-teal-50">
@@ -68,7 +59,7 @@ const split = (i) =>
             </div>
 
             <!-- Lifecycle visual -->
-            <div v-if="i === last" aria-hidden="true" class="mt-6 flex flex-wrap items-center gap-2">
+            <div v-if="i === last" aria-hidden="true" class="mt-5 flex flex-wrap items-center gap-2">
               <motion.span
                 v-for="(s, j) in stages"
                 :key="s"
@@ -86,8 +77,8 @@ const split = (i) =>
               </motion.span>
             </div>
           </div>
-        </motion.li>
-      </motion.ul>
+        </div>
+      </SwipeRow>
     </div>
   </section>
 </template>

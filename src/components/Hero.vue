@@ -86,7 +86,7 @@ const proofIcons = [
         </AppLink>
       </motion.div>
 
-      <motion.div v-bind="fadeUp(0.38)" class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <motion.div v-bind="fadeUp(0.38)" class="mt-6 hidden items-center justify-center gap-3 sm:flex">
         <span class="flex -space-x-2" aria-hidden="true">
           <span v-for="p in proofIcons" :key="p.tone" class="grid size-8 place-items-center rounded-full border-2 border-white text-white shadow-sm" :class="p.tone">
             <component :is="p.icon" class="size-3.5" />
@@ -189,8 +189,38 @@ const proofIcons = [
         </motion.div>
       </div>
 
-      <!-- Diagram: phones, tablets and small laptops (below 1280px), stacked top to bottom -->
-      <motion.div v-bind="fadeUp(0.45)" class="mx-auto mt-12 max-w-4xl xl:hidden">
+      <!-- Diagram: phones (below 640px). Hub first, then the six features as compact icon tiles. -->
+      <motion.div v-bind="fadeUp(0.45)" class="mt-8 sm:hidden">
+        <div class="flex flex-col items-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1 text-xs font-semibold text-teal-900 shadow-xs">
+            <span aria-hidden="true" class="size-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_rgb(0_194_209)]" />{{ featureMenu.title }}
+          </span>
+          <div class="my-4 size-32"><HeroEngine /></div>
+          <HeroTicker :tasks="heroFlow.tasks" />
+        </div>
+        <ul class="mt-5 grid grid-cols-3 gap-2.5">
+          <motion.li
+            v-for="(n, i) in cards"
+            :key="n.title"
+            :initial="{ opacity: 0, scale: 0.9 }"
+            :animate="{ opacity: 1, scale: 1 }"
+            :transition="{ duration: 0.5, delay: 0.6 + i * 0.06, ease: easeOut }"
+          >
+            <AppLink
+              :to="n.to"
+              class="flex h-full flex-col items-center gap-2 rounded-2xl border border-line bg-white/90 px-1.5 py-3 text-center shadow-xs transition active:scale-95"
+            >
+              <span class="grid size-10 place-items-center rounded-xl bg-gradient-to-br text-white" :class="n.tone">
+                <component :is="n.icon" class="size-5" aria-hidden="true" />
+              </span>
+              <span class="text-[12px] leading-tight font-semibold text-teal-900">{{ n.title }}</span>
+            </AppLink>
+          </motion.li>
+        </ul>
+      </motion.div>
+
+      <!-- Diagram: tablets and small laptops (640-1279px), stacked top to bottom -->
+      <motion.div v-bind="fadeUp(0.45)" class="mx-auto mt-12 hidden max-w-4xl sm:block xl:hidden">
         <ul class="grid gap-3 sm:grid-cols-3">
           <li v-for="n in inputs" :key="n.title"><HeroFlowCard :node="n" class="h-full" /></li>
         </ul>
@@ -209,7 +239,7 @@ const proofIcons = [
       </motion.div>
 
       <!-- Platform summary + overview link (same as the Features menu) -->
-      <motion.p v-bind="fadeUp(0.5)" class="mx-auto mt-8 max-w-xl text-sm leading-6 text-muted [hyphens:none] [text-align:center] xl:mt-10">
+      <motion.p v-bind="fadeUp(0.5)" class="mx-auto mt-6 max-w-xl text-sm sm:mt-8 leading-6 text-muted [hyphens:none] [text-align:center] xl:mt-10">
         {{ featureMenu.text }}
         <AppLink :to="featureMenu.overview.to" class="group ml-1 inline-flex items-center gap-1 font-semibold text-brand-600 hover:text-teal-900">
           {{ featureMenu.overview.label }}

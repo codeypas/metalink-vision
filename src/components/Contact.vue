@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
-import { CircleCheck, Mail, MapPin, Send } from 'lucide-vue-next'
+import { CircleCheck, Mail, Send } from 'lucide-vue-next'
 import { contact } from '../data/content'
 import Reveal from './Reveal.vue'
 
@@ -63,7 +63,6 @@ function reset() {
 
         <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
           <li class="flex items-center gap-2"><Mail class="size-4 text-teal-600" aria-hidden="true" /> Reply within one business day</li>
-          <li class="flex items-center gap-2"><MapPin class="size-4 text-teal-600" aria-hidden="true" /> Norwich, UK</li>
         </ul>
       </Reveal>
 
