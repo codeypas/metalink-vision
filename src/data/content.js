@@ -30,7 +30,7 @@ export const hero = {
   titleStart: 'Grow Your',
   titleHighlight: 'Revenue.',
   description: 'Capture leads, let AI qualify them, and follow up on every channel, all from one platform.',
-  proof: 'Websites, ads, WhatsApp, email, SMS and calls in one place',
+  proof: 'All your CRM solutions in one place',
 }
 
 // Hero diagram: the six Features-menu items (featureMenu in pages.js) around the MetaLink hub.
