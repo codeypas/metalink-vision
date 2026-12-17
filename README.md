@@ -1,80 +1,152 @@
-# METALINK VISION — Website (Vue 3)
+# METALINK VISION — Marketing Website
 
-Vue 3 + Vue Router + Vite + Tailwind CSS v4 + Motion for Vue (`motion-v`, animations) + Lenis (smooth scroll) + Lucide (`lucide-vue-next`, icons).
+Redesigned marketing website for **METALINK VISION**, the AI-powered CRM, sales and marketing automation platform. It is a fast, animated single-page app (Vue 3 + Vite), currently deployed on **Render** as a static site.
 
-## Run it
+This repository is ready to hand over: copy it into a branch of the main codebase, review, then merge into the live site.
+
+---
+
+## At a glance
+
+| | |
+|---|---|
+| **Stack** | Vue 3 (`<script setup>`), Vue Router 4, Vite 8, Tailwind CSS v4 |
+| **Animation** | Motion for Vue (`motion-v`), Lenis smooth scrolling |
+| **Icons / fonts** | Lucide (`lucide-vue-next`), Inter + Poppins self-hosted via `@fontsource` |
+| **Output** | Static files in `dist/` (no server code) |
+| **Node** | `^20.19` or `>=22.12` (required by Vite 8) |
+| **Hosting** | Render static site, see [`render.yaml`](render.yaml) |
+| **Licences** | All dependencies, icons and fonts are MIT / ISC / OFL (free for commercial use). Logo and screenshots in `public/images/` belong to METALINK VISION. |
+
+---
+
+## Run it locally
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
-npm run build && npm run preview   # production build at http://localhost:4173
+npm run dev        # http://localhost:5173 (hot reload)
+npm run build      # production build into dist/
+npm run preview    # serve dist/ at http://localhost:4173
+npm run lint       # oxlint
 ```
+
+---
 
 ## Pages
 
-| URL | Page |
+| URL | Page | Source |
+|---|---|---|
+| `/` | Home | `src/pages/HomePage.vue` |
+| `/features` | Platform features (overview) | `FeaturePage.vue` + `pages.features` |
+| `/ai-sales` | AI Sales CRM | `FeaturePage.vue` + `pages.aiSales` |
+| `/ai-sales-intelligence` | AI Sales Intelligence & Analytics | `FeaturePage.vue` + `pages.salesIntelligence` |
+| `/marketing-ai` | Marketing AI platform | `FeaturePage.vue` + `pages.marketingAi` |
+| `/solutions` | Problems we solve | `FeaturePage.vue` + `pages.solutions` |
+| `/about` | About METALINK VISION | `FeaturePage.vue` + `pages.about` |
+| anything else | "Coming soon" (Pricing, Resources, legal pages) or "Page not found" | `src/pages/ComingSoonPage.vue` |
+
+### Home page sections (in order)
+
+| Section | Component | What it does |
+|---|---|---|
+| Hero | `Hero.vue` (+ `HeroEngine`, `HeroFlowCard`, `HeroTicker`) | Headline, CTAs, and an animated diagram: lead sources → **MetaLink AI** hub (logo mark) → outcomes. A live ticker under the hub cycles what the AI is doing. Stacks vertically below 1024px. |
+| Less manual work | `Trusted.vue` | Copy + benefits on the left; "Today: five tools" vs "One platform" before/after on the right. |
+| Demo video | `VideoShowcase.vue` | Poster + play button; loads the video only on click. |
+| Why choose | `Features.vue` | Feature cards. |
+| Ecosystem | `Ecosystem.vue` | Tabs that auto-advance every 6 s until clicked. |
+| How it works | `HowItWorks.vue` | Steps with a timeline that fills on scroll. |
+| Industries | `Industries.vue` | Industry cards. |
+| Results | `Results.vue` | Outcome cards on dark teal. |
+| Closing banner | `CtaBand.vue` | Coral-red CTA band (also used on Features pages). |
+| Contact | `Contact.vue` | Demo / sales request form (see **Before launch**). |
+
+---
+
+## Project structure
+
+```
+index.html                 Page shell, default <title> and meta description
+render.yaml                Render static-site settings (build, rewrites, headers)
+vite.config.js             Vite + Vue + Tailwind; adds the Content Security Policy to production builds
+public/                    Served as-is: favicon, logo, dashboard screenshots
+src/
+  main.js                  App entry, fonts, global CSS
+  router.js                Routes + per-page <title>/<meta description>
+  App.vue                  Layout, page transitions, smooth scrolling, #hash scrolling
+  index.css                Tailwind theme: brand colours, fonts, buttons, keyframes
+  data/
+    content.js             ALL home page copy (hero, sections, nav, contact options)
+    pages.js               ALL Features-menu page copy + the Features dropdown
+  pages/                   HomePage, FeaturePage (template for all feature pages), ComingSoonPage
+  components/              Home sections, Navbar, Footer, CookieBanner, shared helpers
+    page/                  Building blocks for FeaturePage (hero, sticky table of contents, sections, blocks, timeline)
+  composables/motion.js    Shared easing, fade/stagger presets, scroll helpers
+```
+
+### Conventions
+
+- **Copy lives in data files, not components.** Change text in `src/data/content.js` (home) or `src/data/pages.js` (feature pages); components only handle layout and animation.
+- **Brand colours** are tokens in `src/index.css` (`@theme`): deep teal `teal-900 #00404d` and logo cyan `brand-400 #00c2d1`, with `brand-600 #007a86` for buttons (white text passes WCAG AA). Use the tokens, not hex values.
+- **Links**: use `AppLink.vue`. It routes internal pages without a reload, leaves `#anchors` and `mailto:` as normal links, and on the not-found page sends `#contact` to `/#contact`.
+- **Scrolling** goes through `scrollToTarget()` in `composables/motion.js` so it works with Lenis and the fixed header.
+- **Motion** respects the visitor's "reduce motion" setting site-wide (`MotionConfig` in `App.vue` + CSS media query).
+- **Adding a feature page**: add an object to `pages.js` (`meta`, `hero`, `sections`, `cta`, `interest`), export it in `pages`, and add one `page('/url', 'key')` line in `router.js`.
+
+---
+
+## Deployment (Render)
+
+The site is a **Render Static Site**:
+
+| Setting | Value |
 |---|---|
-| `/` | Home |
-| `/features` | Platform Features (overview of all features) |
-| `/ai-sales` | AI Sales CRM |
-| `/ai-sales-intelligence` | AI Sales Intelligence & Analytics |
-| `/marketing-ai` | Marketing AI Platform |
-| `/solutions` | Problems We Solve (sales + marketing) |
-| `/about` | About MetaLink Vision |
+| Build command | `npm ci && npm run build` |
+| Publish directory | `dist` |
+| Environment | `NODE_VERSION = 22.12.0` |
+| Rewrite rule | `/*` → `/index.html` (**required**: without it, opening `/ai-sales` directly returns 404) |
+| Headers | `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security`, `Permissions-Policy`; long cache on `/assets/*` |
 
-Pricing, Resources and the legal pages are not built yet; their links show a "coming soon" page for now.
+All of this is written down in [`render.yaml`](render.yaml). If the Render service was created by hand in the dashboard, check its **Redirects/Rewrites** and **Headers** tabs match. To manage it from the file instead, create a Blueprint from this repo in Render.
 
-**Hosting:** this is a single-page app, so the server must send `index.html` for every path
-(e.g. `/ai-sales`). `npm run dev` and `npm run preview` already do this. On Netlify add a
-`_redirects` file with `/* /index.html 200`; on Vercel add a rewrite of `/(.*)` to `/index.html`.
+Each push to the connected branch triggers a new deploy.
 
-## Where things live
+On another host, the same rules apply: build with `npm run build`, serve `dist/`, and rewrite unknown paths to `/index.html` (Netlify: `_redirects` with `/* /index.html 200`; Vercel: rewrite `/(.*)` to `/index.html`).
 
-| What | File |
-|---|---|
-| Home page text (copied from metalink.vision) | `src/data/content.js` |
-| Features-menu pages text + Features dropdown | `src/data/pages.js` |
-| Page routes | `src/router.js` |
-| Demo video URL (placeholder, replace later) | `DEMO_VIDEO_URL` in `src/data/content.js` |
-| Logo / dashboard image | `public/images/` |
-| Brand colours & fonts | `src/index.css` (`@theme`) |
-| Home sections | `src/components/*.vue` (order set in `src/pages/HomePage.vue`) |
-| Features-menu page template | `src/pages/FeaturePage.vue` + `src/components/page/*.vue` |
-| Shared animation settings | `src/composables/motion.js` |
+---
 
-## How to test
+## Before launch (open items for the main codebase)
 
-1. **Desktop**: open http://localhost:5173 in Chrome. Scroll top to bottom: the dashboard tilts flat, cards fade in, the "How it works" line fills as you scroll.
-2. **Mobile / tablet**: DevTools (Cmd+Opt+I) → device toolbar (Cmd+Shift+M). Check iPhone SE (375), iPhone 14 (390), iPad (768), and 1024 / 1440 widths. There should be no sideways scrolling.
-3. **Dropdown menus (desktop)**: hover **Features** or **Solutions**. A panel drops down smoothly, the highlight pill slides between menu items, and moving between the two menus swaps the content. Esc or moving the mouse away closes it.
-4. **Menu (mobile)**: tap ☰ → menu opens; tap Features / Solutions to expand the sub-list; tap a link → it closes and scrolls to the section.
-5. **Hero diagram**: on desktop the input cards slide in from the left, lines draw into the glowing *AI Engine*, then flow out to the result cards with a moving pulse. On phones and tablets the same cards stack above and below the engine. Copy lives in `hero` / `heroFlow` in `src/data/content.js`.
-6. **Hover effects**: move the mouse over the Book a free demo button (it follows the cursor slightly), the hero diagram cards (they lift), and any card (soft light follows the cursor).
-7. **Smooth scroll**: scroll with mouse wheel or trackpad. It should glide, and the thin teal bar under the menu shows how far down the page you are.
-8. **Video**: click the play button in "See METALINK VISION in action", and the demo video plays with controls.
-9. **Platform tabs**: "Complete Revenue Growth Ecosystem" switches tabs on its own every 6 s; clicking a tab stops the auto-switching.
-10. **Form**: submit empty, and the browser blocks it on required fields. Fill everything and tick consent to see the "Thank you!" message, then "Send another request" resets it. (No data is sent yet: see the TODO in `Contact.vue`.)
-11. **Cookie banner**: appears bottom-left after about 1 s. Accept or Reject hides it. To see it again, run `localStorage.removeItem('mlv-cookie-consent')` in the console and reload.
-12. **Reduced motion**: macOS System Settings → Accessibility → Display → Reduce motion. Reload and the movement is toned down.
-13. **Features dropdown (desktop)**: hover **Features**. The panel shows "The MetaLink Vision Platform", *Overview of all features*, *Book a free demo*, six cards (AI Sales CRM, AI Sales Intelligence, Marketing AI, Solutions, Platform Overview, About MetaLink Vision), *Problems we solve*, *Why MetaLink Vision* and *Talk to sales*. Click any card and the page fades over to it without a reload.
-14. **Features pages**: open each URL in the table above. Check that:
-    - the title rises in word by word, and the screenshot tilts flat as you scroll;
-    - the bar under the hero sticks below the menu, highlights the section you are reading, and glides to a section when clicked (on phones it scrolls sideways);
-    - on split sections the heading stays in place on the left while the cards scroll (desktop);
-    - the "Book a free demo" buttons glide to the form, and the form already has that page's product selected;
-    - on `/solutions`, hovering a problem card turns its "We solve it" panel dark;
-    - "Features" in the menu shows a small dot while you are on any Features page.
-15. **Lighthouse**: DevTools → Lighthouse → Mobile → Analyze (run it on `npm run preview`, not dev).
+1. **Connect the contact form.** `src/components/Contact.vue` (`onSubmit`, marked `TODO`) currently fakes a 700 ms delay and shows "Thank you". POST the form data to the CRM lead endpoint. The server must validate every field again and rate-limit; the browser only checks lengths and a honeypot (`website` field).
+   If the endpoint is on another domain, add it to `connect-src` (and `form-action` if posting directly) in the CSP in `vite.config.js`.
+2. **Replace the demo video.** `DEMO_VIDEO_URL` in `src/data/content.js` points to a public Google sample clip as a placeholder. Use the real product walkthrough and update `media-src` in the CSP if it is hosted elsewhere.
+3. **Build the legal pages.** Privacy Policy, Cookie Policy, Terms, DPA, etc. currently show "Coming soon". The contact form's consent checkbox and the cookie banner link to them.
+4. **Pricing and Resources pages** also show "Coming soon".
+5. **Analytics / marketing tags.** None are loaded. The cookie banner stores consent in `localStorage` (`mlv-cookie-consent`: `{ functional, analytics, marketing, version, at }`) and treats Global Privacy Control as a refusal of analytics and marketing. Load any tag only after checking that value, and add its domains to the CSP.
+6. **Remove `react-version-backup.tar.gz`** (source of the earlier React version) once it is no longer needed.
 
-## Previous React version
+---
 
-`react-version-backup.tar.gz` holds the React source this was converted from. Delete it once you no longer need it.
+## Security & privacy
 
-## Security & privacy notes
+- **Content Security Policy** is injected into `index.html` at build time (`vite.config.js`). It allows only this site's own scripts, styles, fonts and images, plus the demo-video host. New third-party services must be added there or they will be blocked.
+- **Security headers** that cannot be set from the page are set by Render (see Deployment).
+- **Fonts are self-hosted**, so no visitor data goes to Google before consent.
+- **No secrets** are in this repo, and none are needed to build it.
+- Run `npm audit` before merging (0 known vulnerabilities at handover).
 
-- **Fonts** are served from this site (`@fontsource`), not Google Fonts, so no visitor data goes to Google before cookie consent.
-- **Content Security Policy** is added to the production build in `vite.config.js`. If you add a new outside service (real video host, analytics, chat widget), add its domain there or it will be blocked.
-- **Also set these as server headers when hosting** (they can't be set from the page): `X-Frame-Options: DENY` (or CSP `frame-ancestors 'none'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`.
-- **Contact form** limits field lengths in the browser. When it is connected to the CRM, the server must validate every field again and rate-limit submissions.
-- **Before launch:** build the Privacy Policy, Terms and Cookie Policy pages. The form's consent box links to them, and right now they show "coming soon".
-- Check dependencies any time with `npm audit` (currently 0 known vulnerabilities).
+---
+
+## QA checklist
+
+Run on `npm run build && npm run preview`:
+
+1. **Responsive**: 375, 390, 768, 1024, 1440 px. No sideways scrolling.
+2. **Hero**: cards slide in, lines draw into the MetaLink AI hub, pulses flow out to the result cards, the ticker under the hub changes every ~2.6 s. On phones and tablets the diagram is stacked.
+3. **Navigation**: Features dropdown (desktop hover / click, Esc closes), mobile menu opens, locks scroll and closes on navigation. Page changes fade without a reload.
+4. **Anchors**: every "Book a free demo" / "Talk to sales" glides to the form, including from a feature page and from a "Coming soon" page (goes to the home page form).
+5. **Feature pages**: sticky "on this page" bar highlights the section in view; the contact form has that page's product preselected.
+6. **Form**: empty submit is blocked; a full submit shows "Thank you!"; "Send another request" resets it.
+7. **Cookie banner**: appears after ~1 s on first visit; Accept / Reject / Settings work; footer "Cookie settings" reopens it. Reset with `localStorage.removeItem('mlv-cookie-consent')`.
+8. **Reduced motion** (OS setting): movement is toned down, content still appears.
+9. **Deep links**: open `/ai-sales` and `/#contact` directly in a new tab on the deployed site.
+10. **Lighthouse** (mobile) on the preview build.

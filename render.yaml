@@ -1,0 +1,39 @@
+# Render Blueprint for the METALINK VISION marketing site (static site).
+# Documents the Render settings this site needs. If the Render service was set up by hand in the
+# dashboard, these settings must match it; Render only applies this file to services created
+# or synced as a Blueprint.
+services:
+  - type: web
+    name: metalink-vision
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0 # Vite 8 needs Node ^20.19 or >=22.12
+    # Single-page app: every unknown path (e.g. /ai-sales) must return index.html.
+    # Render serves real files (JS, CSS, images) first, so this only catches page URLs.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      # Built files have content hashes in their names, so they can be cached for a year.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
